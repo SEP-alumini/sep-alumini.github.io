@@ -1,4 +1,4 @@
-name: Check Clapp coverflow
+name: Check alumni pages and preservation
 on:
   workflow_dispatch:
 permissions:
@@ -12,6 +12,8 @@ jobs:
         with:
           sparse-checkout: |
             docs/sep/bob
+            docs/sep/jon
+            docs/sep/prof
             docs/assets
             tests
       - uses: actions/setup-node@v4
@@ -20,8 +22,12 @@ jobs:
       - run: npm install --no-save playwright@1.66.0
       - run: npx playwright install --with-deps chromium
       - run: node tests/clapp-coverflow.cjs
+      - run: node tests/alumni-homepage.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: clapp-browser-check
-          path: clapp-*.png
+          path: |
+            clapp-*.png
+            alumni-*.png
+            preservation-*.png

@@ -1,0 +1,34 @@
+To: support@yourdomainhost.com
+Subject: RE: Good Web hosting service for advanced CGI?
+Has anyone told you two lately that you're really a pleasure to work with?
+-Jos
+
+
+James -
+You rock!
+Thanks for taking the time to answer all my questions.
+- Jos
+
+
+James -
+Thanks again for the quick and detailed response. It looks like I may go
+ahead and open an account as soon as this week. If your emails are any
+indication, the technical support at your company is excellent.
+- Jos
+
+
+Jos,
+Figure somewhere between $5 and $25 cost per thousand banner impressions and
+you're looking at some pretty nice "free" money.  I wish I had a site that
+generated 10k hits per day ;)
+
+
+Jasmine - 
+Even people who fancy themselves "advanced CGI programmers" make stupid,
+stupid mistakes. A little bit after sending the email below, I sent another
+saying "Ignore me, I'm an idiot!".
+So embarrassing. ((twisting foot in dirt)) Forgot to call LWP:Simple. 
+Again, from the bottom of my over-reacting heart, I apologize.
+-Jos
+
+
