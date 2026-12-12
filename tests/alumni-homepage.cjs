@@ -27,17 +27,18 @@ const fs=require('fs'),path=require('path'),assert=require('assert');
  assert.equal(await page.locator('[data-active="true"]').getAttribute('data-title'),'PVI');
  await page.getByRole('button',{name:'Next book'}).click();assert.equal(await page.locator('[data-active="true"]').getAttribute('data-title'),'BEI');
  await page.locator('.coverflow-stage').focus();await page.keyboard.press('Home');assert.equal(await page.locator('[data-active="true"]').getAttribute('data-title'),'FGDP');
- await page.screenshot({path:'alumni-desktop.png',fullPage:true});
+ await page.screenshot({path:'alumni-desktop.png',fullPage:true,animations:'disabled'});
  await page.setViewportSize({width:390,height:844});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await page.locator('.coverflow-stage').dispatchEvent('pointerdown',{clientX:290,clientY:350,pointerId:1});await page.locator('.coverflow-stage').dispatchEvent('pointerup',{clientX:90,clientY:350,pointerId:1});assert.equal(await page.locator('[data-active="true"]').getAttribute('data-title'),'IEI');
- await page.screenshot({path:'alumni-mobile.png',fullPage:true});assert.deepEqual(errors,[]);
+ await page.screenshot({path:'alumni-mobile.png',fullPage:true,animations:'disabled'});assert.deepEqual(errors,[]);
  const beforeContext=await context(true),afterContext=await context(false);
  const before=await beforeContext.newPage(),after=await afterContext.newPage();
  for(const [url,label] of Object.entries(originals)){
   await before.goto('https://sep-alumini.github.io'+url,{waitUntil:'networkidle'});await after.goto('https://sep-alumini.github.io'+url,{waitUntil:'networkidle'});
-  const a=await before.screenshot({path:`preservation-${label}-original.png`,animations:'disabled'});const b=await after.screenshot({path:`preservation-${label}-migrated.png`,animations:'disabled'});
+  // Animated GIF frames vary with capture timing; their files are checked byte-for-byte separately.
+  const a=await before.screenshot({path:`preservation-${label}-original.png`,animations:'disabled',mask:[before.locator('img[src$=".gif" i]')]});const b=await after.screenshot({path:`preservation-${label}-migrated.png`,animations:'disabled',mask:[after.locator('img[src$=".gif" i]')]});
   assert(a.equals(b),`${label}: original and migrated first viewport must render identically`);
  }
- console.log('Passed: alumni navigation, six-book carousel, desktop/mobile, hero asset, no overflow or JS errors; Jon, Prof, Jos first-viewport screenshots match original markup exactly.');
+ console.log('Passed: alumni navigation, six-book carousel, desktop/mobile, hero asset, no overflow or JS errors; Jon, Prof, Jos first-viewport screenshots match original markup, with GIF regions masked to avoid animation timing differences.');
  await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});
