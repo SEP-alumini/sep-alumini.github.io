@@ -1,0 +1,2 @@
+echo  This should make an html page that is a matrix of photos that can be clicked on.
+awk '{ fig=$1; print "<a href="fig "> <img src=" fig " width=550 >"  " - "      }' > yyyy.html

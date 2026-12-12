@@ -1,0 +1,55 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="textTV/html; charset=iso-8859-1">
+<title>Blank Page for Colorpicker</title>
+</head>
+<noscript>
+<body>
+</noscript>
+
+<script language="javascript"><!--
+if(parent.loaded==1)
+{
+document.writeln("<body bgcolor="
++ parent.frames.formFrame.backgroundTV.hex
++" text="+parent.frames.formFrame.textTV.hex
++ " link="+parent.frames.formFrame.linkTV.hex
++ " vlink="+parent.frames.formFrame.vlinkTV.hex+">");
+}
+
+else
+	document.writeln("<body bgcolor='black' textTV='white' linkTV='3434FF' vlinkTV='CC33FF'>");
+//-->
+</script>
+
+<table border="1" width="100%" bgcolor="#000000">
+
+  <tr>
+<td align="center"><strong><font size="4" color="#e6e6e6">Optimized For Television</font></strong></td>
+</tr>
+</table>
+
+<script language="javascript">
+
+if (parent.loaded==1)
+{
+	document.write("<b>&lt;body bgcolor='"+parent.frames.formFrame.backgroundTV.hex+"' text='"+parent.frames.formFrame.textTV.hex+"' link='"+parent.frames.formFrame.linkTV.hex+ "' vlink='"+parent.frames.formFrame.vlinkTV.hex+"'&gt;</b><BR><br>");
+	document.write("<b>I love standards. There are so many to choose from.</b><br>");
+	document.write("<font color="+parent.frames.formFrame.linkTV.hex+"><BR><b><u>This is an unvisited link</u></b></font>");
+	document.write("<font color="+parent.frames.formFrame.vlinkTV.hex+"><BR><b><u>This is a visited link</u></b></font>");
+}
+
+else
+{
+        document.writeln("&lt;body bgcolor='000000' textTV='e6e6e6' linkTV='3434FF' vlinkTV='CC33FF'&gt;");
+	document.writeln("<b>I love standards. There are so many to choose from</b>");
+	document.writeln("<font color=3434FF><b><u>This is an unvisited link</u></b></font><BR>");
+	document.writeln("<font color=CC33FF><b><u>This is a visited link</u></b></font>");
+}
+
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+<html>
+<head>
+<title>
+Java Tutorial: Don't Fear the Oop!
+</title>
+<meta name="description" content="Don't fear Java! Check out this
+painless (and even mildly entertaining) introduction.">
+<meta name="keywords" content="Java tutorial, object oriented, programming, java, tutorial">
+</head>
+<body style="background:#ffffff; background-image:url(smalletters.gif); background-repeat: repeat-y;">
+
+<ul><ul>
+
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop/littledontfear.gif" align = "right">
+<br>
+<br>
+<br>
+<div align = center>
+<table width = 65% border = 3 cellpadding = 10>
+<tr>
+<td>
+<font color=green>
+Every Western town has a few key ingredients: stables, saloons, 
+sheriffs, and a couple troublemakers. A standard town would 
+have three stables and be located West of the Mississippi 
+sometime around 1850.</p>
+</font>
+
+</tr>
+</td>
+</table>
+</div>
+
+<p><font color=green>This description of a Western town, while not very profound, did two 
+important things: 1) It established the key ingredients for a Western Town and 2) It gave
+several values that might occur in a default Western Town. (Any more than three stables
+and the place starts to stink)
+</font></p>
+
+<br>
+<hr>
+<br>	
+
+
+<div align = center>
+<table width = 65% border = 3 cellpadding = 10>
+<tr>
+<td>
+<font color=995500>
+<dt>WesternTown </dt>
+	<dd>has a certain number of stables</dd>
+	<dd>has a certain number of saloons</dd>
+	<dd>has a certain number of sheriffs</dd>
+	<dd>has a certain number of troublemakers</dd>
+	<dd>is located somewhere</dd>
+	<dd>exists at a certain time</dd>
+<br>
+<dt>a typical WesternTown would have </dt>
+	<dd>number of stables = 3</dd>
+	<dd>location = Western America</dd>
+	<dd>time period = 1850</dd>
+</font>
+</tr>
+</td>
+</table>
+</div>
+
+<p><font color="#995500">
+It may seem that Eunice has a strange way of writing, but to 
+her, it's straightforward. The first line on the page states that 
+Eunice is defining a Western town. You may have noticed that when 
+Eunice needs to write two words, she won't use a space. There is a 
+reason for this. If she puts spaces in, her editor in New York, a 
+stickler for details, gets confused. </p>
+
+<p>The next step, logically, is to then 
+declare what sorts of <b>variables</b> (those things which define how the 
+town looks) that a <b>class</b> of Western towns might have. Sheriffs, 
+stables, troublemakers, etc. That being said, all that was left to do 
+was to <b>construct</b> a sample town, with default values for her 
+variables. Whew!</p>
+</font></p>
+
+<br>
+<hr>
+<br>
+
+
+<div align = center>
+<table width = 65% border = 3 cellpadding = 10>
+<tr>
+<td>
+<font color=red>
+<pre>
+public class WesternTown    
+{      
+	int stables;	
+	int saloons;	
+	int sheriffs;	
+	int troublemakers;	
+	String location;	
+	int time;
+	
+	
+   public WesternTown()     
+   {	
+   	stables = 3;	
+   	location = "Western America";
+		time = 1850;
+	}
+}
+</pre>
+</font>
+</tr>
+</td>
+</table>
+</div>	
+
+<p><font color=red>
+In making her Western Town, Eunice is defining a <b>class</b>, not the 
+town itself (that would be an <b>object</b>). 
+A <b>class</b> is like a (really mixing metaphors here) recipe without any measurements. It 
+says what elements should be in a Western Town, but does not 
+say in what amounts. </p>
+<p>This is the process of <b>declaring</b> what the 
+<b>variables</b> will be called, and what sort of values they will contain. For 
+now, just worry about "int"s and "String"s. <b>"int"</b> stands for integer, 
+and <b>"String"</b> for  a string of letters. </p>
+ <p>The semi-colon is Eunice's way of letting her editor know that she is done 
+with the preceding statement and that he can move on to the next 
+one. For the most part, you can think of it like a period. </p>
+
+<p>Finally, you'll notice that whenever Eunice wants to group a set 
+of statements, she uses  a curly brace, "{". Even though Eunice knows 
+her characters very well, this lets her editor see where a group of 
+statements begins and ends. Any <b>class</b> will always end with all the 
+open curly braces being closed.</p>
+
+<p>If Eunice does create (<b>instantiate</b>) a town <b>object</b> eventually in her book, her 
+editor will look to the same Western Towns <b>class</b> to determine what that 
+town object should look like (Eunice will send the binders along with her manuscript). But where will her editor find out the 
+number of stables and such? This is where we get into the 
+constructor.</p>
+
+<p>The constructor comes after all of the variables have been 
+declared. It starts with public WesternTown(). The statements that 
+follow are the default values for her variables;  how Eunice's town 
+<b>object</b> would look if she simply <b>instantiated</b> it in her plot without 
+specifying any of its values.</p>
+</font>
+
+
+<table width = 100%>
+<tr>
+<td width = 33% >
+<a href = "https://sep-alumini.github.io/sep/jon/family/jos/oop/oop2.htm">
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop/Back.gif" height = "38" width = "92" border = "0">
+</a>
+</td>
+<td width = "33%">
+<a href = "https://sep-alumini.github.io/sep/jon/family/jos/oop/index.html">
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop/Home.gif" height = "38" width = "103" border = "0">
+</a>
+</td>
+<td width = "33%">
+<a href = "https://sep-alumini.github.io/sep/jon/family/jos/oop/oop4.htm">
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop/Next.gif" height = "36" width = "87" border = "0">
+</a>
+</td>
+</tr>
+</table>
+</ul></ul>
+</body>
+</html>

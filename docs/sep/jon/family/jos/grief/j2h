@@ -1,0 +1,32 @@
+ls | gawk '
+BEGIN{
+        indir = "/home/jon/soft"
+        indir = "/sepwww/pub/sep/jon/family/aac/2000/webtv"
+        indir = "."
+        outdir = indir
+        color = "<body bgcolor=#000000 text=#ffffff link=#ffffff alink=#ffffff vlink=#ffffff>"
+        }
+{
+if( $1 ~ /.jpg$/) {
+	count++
+#	if( count == 2)
+		filename = outdir "/1" last ".html"
+#	else
+#		filename = "./index.html"
+        thenext = $1 ".html"
+        print color                                          > filename
+        print "<a href=" indir "/1" thenext ">Next</a>"      > filename
+        if( last != "")
+        print "<br><img src=" last ">"                       > filename
+        last = $1
+        }
+}
+END {
+        filename = "1" last ".html"
+        print color                                          > filename
+#        last=indir"/jsnell/1.html"
+        print "<br><img src=" last ">"                       > filename
+        }
+'
+/bin/cp 1.html index.html
+

@@ -1,0 +1,89 @@
+
+<html>
+
+<head>
+<title>Secure Connections with WebTV </title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"><!-- by Cheryl Kadis-->
+</head>
+
+<body bgcolor="#F7EFD6" link="#993333" vlink="#666633">
+<font face="helvetica"><div align="center"><center>
+
+<table border="0" width="530">
+  <tr>
+    <td><strong><font face="helvetica" size="5">Frequently Asked Questions <br>
+    </font><font size="5">ab</font><font face="helvetica" size="5">out Secure Web Transactions</font></strong>
+    <p><font face="helvetica"><em>July 17, 1998
+<br> by Cheryl Kadis</em></p>
+    <p>Secure access is essential for any kind of electronic commerce and any time you ask for
+    personal information from your customers. This requires a Secure Web Server running SSL
+    and a client that is SSL compliant. The WebTV client supports 128-bit SSL encryption. </p>
+    <p>Below is a list of answers to some of the questions most commonly asked by people as
+    they set up a secure Web site.</font> </p>
+    <table border="0" width="101%">
+      <tr>
+        <td><font face="helvetica"><img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/ssl/Q.gif" WIDTH="29" HEIGHT="29">How can I make my secure pages load more
+        quickly? <br>
+        <img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/ssl/A.gif" WIDTH="30" HEIGHT="30">Use non secure http connections for all graphics and pages that are not
+        at risk over a clear channel. Because of the security checks performed, SSL connections
+        are slower than standard http connections. Therefore, it is a good idea to use SSL
+        connections only when you need to protect information (such as credit cards and personal
+        data). <p><img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/ssl/Q.gif" WIDTH="29" HEIGHT="29">My secure page is not showing up, what's wrong?<br>
+        <img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/ssl/A.gif" WIDTH="30" HEIGHT="30">If you do not get an error message, there may be a syntactical error in
+        some JavaScript, or in a similar type of dynamic page composition error. Try accessing the
+        page via a non-SSL connection to see if it works at all on WebTV. If this also fails,
+        debug the page then try again using the secure connection. </p>
+        <p><img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/ssl/Q.gif" WIDTH="29" HEIGHT="29">I get a &quot;Could not establish secure communications&quot; alert,
+        what's wrong?<br>
+        <img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/ssl/A.gif" WIDTH="30" HEIGHT="30">WebTV supports a limited set of certificate issuers and ciphers (see the
+        next question for a list of <a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/ssl/ssl.html#supported">supported issuers and ciphers</a>).
+        This message means that your server and WebTV could not agree on the parameters or
+        trustworthiness of the communication. Additionally, this error message will appear when
+        the the site name and the certificate name do not match.</p>
+        <p><img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/ssl/Q.gif" WIDTH="29" HEIGHT="29">What certificate issuers and ciphers does WebTV support?<br>
+        <img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/ssl/A.gif" WIDTH="30" HEIGHT="30"><a name="supported"></a>WebTV supports versions 2 and 3 of SSL. The known
+        trusted roots (in clients 1.4/2.2) include: <ul>
+          <li>VeriSign Class 3 root </li>
+          <li>RSA Secure Server Certificate Authority </li>
+          <li>GTE Secure Server CA </li>
+          <li>Thawte Consulting </li>
+        </ul>
+        <p>The ciphers supported include: <ul>
+          <li>RC4 40 bit with MD5 (exportable) </li>
+          <li>RC4 128 bit export 40 with MD5 (exportable) </li>
+          <li>RC4 128 bit with MD5 </li>
+          <li>RC4 128 bit with SHA </li>
+        </ul>
+        <p><img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/ssl/Q.gif" WIDTH="29" HEIGHT="29">Are client certificates supported?<br>
+        <img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/ssl/A.gif" WIDTH="30" HEIGHT="30">Currently, client certificates are not supported. A future release may
+        support certificates using smart cards for storage. </p>
+        <p><img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/ssl/Q.gif" WIDTH="29" HEIGHT="29">Are SSL connections proxied through the WebTV service?<br>
+        <img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/ssl/A.gif" WIDTH="30" HEIGHT="30">No. Our goal when implementing SSL on WebTV was to make all transactions
+        point-to-point. That means that, for security and privacy reasons, when you connect to a
+        secure site you talk directly to that server (the connection does not go through the WebTV
+        service). All cookies do go through the service. A side effect of this is that accessing
+        secure sites can be a bit slower since 1) there is no page caching on the service to
+        assist the client, and 2) there are no image enhancements to assist the graphics. The
+        figure below illustrates the difference between secure and non secure connections on
+        WebTV. </p>
+        <blockquote>
+          <p><img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/ssl/ssl.gif" WIDTH="402" HEIGHT="204"> </p>
+        </blockquote>
+        <p><img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/ssl/Q.gif" WIDTH="29" HEIGHT="29">How can I tell if I'm on a secure connection, and can I view the
+        security certificate?<br>
+        <img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/ssl/A.gif" WIDTH="30" HEIGHT="30">In the 1.2 and 2.1 client, you can determine if a connection is secure by
+        bringing up the Info panel. On a secure page the Info panel will contain a Security button
+        on the bottom. Clicking on the security button will take you to a page that provides more
+        details about the connection. In 2.2/1.4 you will see a <b><font color="#3333cc">Secure
+        Page</font></b> blue label in the title bar before the title. </font></p>
+        <p>&nbsp;</p>
+        <p>&nbsp;</td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+</table>
+</center></div></font>
+</body>
+</html>
+

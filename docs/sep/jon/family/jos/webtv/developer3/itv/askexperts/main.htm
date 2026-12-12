@@ -1,0 +1,218 @@
+
+<html>
+
+<head>
+<title>Ask the Experts</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+</head>
+
+<body bgcolor="#F7EFD6" link="#993333" vlink="#666633">
+<div align="center"><center>
+
+    <table width="530">
+      <tr>
+        <td valign="top"> <font face="Helvetica"> 
+          <p><font size="5"><b>Ask the Experts</b></font></p>
+          <p><i>June 09, 1999<b></b></i></p>
+          <p>This article contains helpful hints for people creating interactive 
+            television shows. They come from two of our experts who are currently 
+            designing, building, and broadcasting interactive TV shows. </p>
+          <p>First is a list of hints for <a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/itv/askexperts/main.htm#links" target="_self">creating 
+            interactive TV links</a> that will work every time, for the widest 
+            possible audience. This list is from Dean Blackketter, the Interactive 
+            Television Architect here at WebTV Networks. What he does here is 
+            &quot;generally try to help interactive television work on WebTV receivers.&quot;</p>
+          <p>Then, we have a list of tips for <a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/itv/askexperts/main.htm#content" target="_self">editing 
+            interactive TV HTML content</a> from Keith, a Technical Producer here 
+            at WebTV Networks. What is a technical producer, you ask? Well, his 
+            job is to make sure our partners (Disney, ABC, and so on) have the 
+            technical knowledge they need to successfully produce and broadcast 
+            interactive TV programs. </p>
+          <h3><strong><a name="links"></a>Dean's Top 8 Interactive TV Link Hints</strong> 
+          </h3>
+          <p>Interactive TV links are the first component of your interactive 
+            TV program, therefore it is essential to make sure they are constructed 
+            properly, and can reach the most extensive audience. To do this, follow 
+            these steps: 
+          <ol>
+            <li>Read the documentation.<br>
+              &nbsp; <br>
+              Complete interactive TV link documentation is available on this 
+              Web site at <a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/itv/links/default.htm" target="_top">&lt;http://developer.webtv.net/docs/itv/links.html&gt;</a>. 
+              Familiarize yourself with the various options and attributes so 
+              that your links will work every time, and for the widest audience 
+              possible. <br>
+              &nbsp; </li>
+            <li>Always include a checksum. <br>
+              &nbsp; <br>
+              Including the checksum at the end of your interactive TV link ensures 
+              that your audience gets a correct link. WebTV Networks has created 
+              a Web-based tool, available at <a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/itv/tvlink/default.htm" target="_top">&lt;http://developer.webtv.net/docs/itv/tvlink/default.htm&gt;</a>, 
+              that will&nbsp;calculate the checksum and generate the interactive 
+              TV link for you. Make sure that you don't alter any part of the 
+              link information without recalculating the checksum. Also, future 
+              versions of the WebTV-based Internet Receiver will not display interactive 
+              TV links if they don't have a valid checksum, so it's a good idea 
+              to start using them now.<br>
+              &nbsp; 
+              
+                <li>Always include a human-readable name. <br>
+                  &nbsp; <br>
+                  Use the<code> [name:Your Name Here]</code> attribute to convince 
+                  your audience to follow your interactive TV link. Choose a catchy, 
+                  descriptive phrase that makes your interactive content sound 
+                  attractive. Without a name, some WebTV-based Internet Receivers 
+                  won't show your link, or worse, will just show the raw URL to 
+                  your audience. <br>
+                  &nbsp; </li>
+                <li>Make sure that the link name fits in the display field. <br>
+                  &nbsp; <br>
+                  There is a limited amount of screen space to display the name 
+                  of your link. The number of characters that can fit depends 
+                  on the text itself. Generally speaking, 20-35 characters should 
+                  fit, but you should always try it out to make sure that there's 
+                  enough space on the screen for the name of your link.<br>
+                  &nbsp; </li>
+                
+            <li>Use <code>[view:tv] </code>when appropriate. <br>
+                  &nbsp; <br>
+              Some interactive TV links point to interactive television pages 
+              (indicated by <code>[view:tv]</code>) that stay in the TV world, 
+              while some point to ordinary Web pages (<code>[view:web]</code>). 
+              Make sure that your links are marked appropriately. <br>
+                  &nbsp; </li>
+                <li>Be brief. <br>
+                  &nbsp; <br>
+                  Keep your interactive TV links as short as possible. The longer 
+                  a link is, the more likely it will be corrupted and not work 
+                  for your audience. Shorten the URL, use the abbreviations (<code>[name:xxx]</code> 
+                  becomes <code>[n:xxx]</code>), and remove optional attributes 
+                  (<code>[view:web]</code> is the default and can be omitted). 
+                  <br>
+                  &nbsp; </li>
+                <li>Be prepared for people to tune in late. <br>
+                  &nbsp; <br>
+                  If you send your interactive TV links just once, people who 
+                  tune in during or after the link will miss it. If you have the 
+                  time, send the links several times a minute. (The same link 
+                  sent multiple times in succession will only appear once to the 
+                  TV audience, until they either change channels or the URL in 
+                  the link changes.) <br>
+                  &nbsp; </li>
+                <li>Don't mess with the closed captioning. <br>
+                  &nbsp; <br>
+                  Carriage of closed captioning is protected by the FCC. Make 
+                  sure that your encoding of interactive TV links doesn't interfere 
+                  with the closed captioning either by blocking or delaying the 
+                  text. <br>
+                  <br>
+                </li>
+                <li>Test before you broadcast.<br>
+                  &nbsp; &nbsp; <br>
+              Once you've encoded your interactive TV links, make sure to test 
+              them with a real live WebTV-based Internet Receiver before the broadcast 
+              to make sure that they are intact and link to the right content.</li>
+              </ol>
+              <h3><strong><a name="content"></a>Keith's Tips for Editing Interactive 
+                TV Content </strong> </h3>
+              <p>Content is what interactive TV is all about. This is what your 
+                audience sees after successfully following the interactive TV 
+                link. These tips should help you create better content for your 
+                shows: 
+              <ol>
+                
+            <li>Include a <code>&lt;body hspace=0 vspace=0&gt;</code> on your 
+              top-level frameset page to avoid the ugly gray border you would 
+              otherwise see. Now, most browsers cannot handle the body tag in 
+              a frameset document, but the WebTV browser can, so be sure to make 
+              this tag WebTV-specific.<br>
+                  Here's how: <br>
+                  <br>
+                  <code>&lt;script language=&quot;Javascript&quot;&gt;<br>
+                  if (navigator.appVersion.indexOf(&quot;WebTV;2.2&quot;) != -1)<br>
+                  {<br>
+                  document.write(&quot;&lt;body hspace=0 vspace=0&gt;&quot;);<br>
+                  }<br>
+                  &lt;/script&gt;</code><br>
+                  &nbsp; </li>
+                <li>Use the <code>navigator.networkOnline()</code>JavaScript function 
+                  to determine if you need to reconnect the user to the Web for 
+                  your experience to work properly. For example:<br>
+                  <br>
+              <code>&lt;script language=&quot;Javascript&quot;&gt; </code>
+              <p><code>function watchConnect()<br>
+                {<br>
+                setTimeout(&quot;watchConnect()&quot;,5000);<br>
+                if (navigator.networkOnline()){<br>
+                document.all[&quot;disconnect&quot;].style.visibility=&quot;hidden&quot;;<br>
+                } else {<br>
+                document.all[&quot;disconnect&quot;].style.visibility=&quot;visible&quot;;<br>
+                }<br>
+                }<br>
+                watchConnect(); </code>
+              <p><code>&lt;/script&gt; </code>&nbsp; <br>
+                    <br>
+                </li>
+                
+            <li>Use <code>&lt;div&gt;</code> tags to create layers of your interactive 
+              TV content so you can dynamically move them on and off the screen. 
+              For many examples of this technique, please visit <a href="http://itv.webtv.net/examples/">http://itv.webtv.net/examples/</a>. 
+              Note: If you open this URL with your WebTV-based Internet Receiver, 
+              you will be able to try out the code.<br>
+                  &nbsp;</li>
+                <li>Use form elements to dynamically update content on the screen 
+                  such as blocks of text, titles, and buttons. By using extensions 
+                  you can make any form element look like regular HTML text and 
+                  you can disable it (so it is not editable). For example: 
+                  <p><code>&lt;font color=000000 transparency=20&gt;<br>
+                    &lt;TEXTAREA rows=6 width=270 transparency=25 nobackground 
+                    border=0 noselect usestyle name=&quot;float_desc&quot; &gt;<br>
+                    My Dynamic Text.<br>
+                    &lt;/TEXTAREA&gt;<br>
+                    &lt;/font&gt;</code><br>
+                    &nbsp; 
+                </li>
+                
+            <li>If you want to animate something do it incrementally with the<code> 
+              setTimeout() </code>JavaScript function.<br>
+              <br>
+                  For example: <br>
+                  <br>
+                  <code>function move_div(div_name, div_final_position)<br>
+                  {<br>
+                  var division = document.all[div_name].style; </code> 
+                  <p><code> // INCREMENT THE MOVEMENT OF THE DIV BY 10<br>
+                    var new_pos = division.posTop - 10;<br>
+                    if (new_pos &lt; div_final_position) <br>
+                    {<br>
+                    division.posTop = div_final_position;<br>
+                    } <br>
+                    else <br>
+                    {<br>
+                    division.posTop = new_pos;<br>
+                    setTimeout(&quot;move_div('&quot; + div_name + &quot;'&quot; 
+                    + div_final_position + &quot;)&quot;, 100);<br>
+                    }<br>
+                    }</code> 
+                  <p><code>function animate_div()<br>
+                    {<br>
+                    var division = document.all[&quot;my_div&quot;].style;</code> 
+                  <p><code>//SET THE INITIAL POSITION OF THE DIV<br>
+                    division.posTop = 420;<br>
+                    division.posLeft = 4;<br>
+                    division.visibility = &quot;visible&quot;;</code> 
+                  <p><code>setTimeout(&quot;move_div('my_div', 100)&quot;, 100);<br>
+                    }</code> 
+                </li>
+              </ol>
+            
+          </font> </td>
+  </tr>
+</table>
+</center></div>
+
+<p align="left">&nbsp; </p>
+</body>
+</html>
+

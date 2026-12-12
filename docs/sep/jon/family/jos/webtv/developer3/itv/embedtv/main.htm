@@ -1,0 +1,225 @@
+
+<html>
+
+<head>
+
+<title>Displaying TV in Web Pages</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<base target="_top">
+</head>
+
+
+
+<body bgcolor="#F7EFD6" link="#993333" vlink="#666633">
+
+<div align="center">
+  <center>
+    <table width="530">
+      <tr> 
+
+        <td valign="top"> <font face="helvetica"> 
+          <p><b><font size="5">Displaying Television Broadcasts in Web Pages</font></b></p>
+          <p><i>June 09, 1999<b> </b></i> </p>
+          <p>&nbsp;</p>
+          <p>There are two main components of an interactive television show. 
+            The first is the interactive TV link that is broadcast with the TV 
+            program (see <a href="../links/Default.htm">Creating Interactive TV 
+            Links</a>). The second is the Web content specified by those links. 
+            When interactive TV content originates from the Web, it is essential 
+            to make sure the video is displayed properly in the Web page. To do 
+            this, you need to use Hypertext Markup Language (HTML) extensions 
+            designed specifically for interactive TV to define how and where the 
+            video should appear within the Web page.</p>
+          <p>When creating Web content for interactive TV shows, consider developing 
+            for both the TV and computer receivers, in order to reach a wider 
+            audience. The HTML extensions described in this article were created 
+            specifically for displaying content on WebTV-based Internet 
+            Receivers, and are not needed for display in Microsoft® WebTV® 
+            for Windows®. Web pages that contain these extensions can also be 
+            displayed on WebTV for Windows, but the extensions are ignored. </p>
+          <p>For examples of code designed to work on any supported receiver, 
+            see <a href="http://www.microsoft.com/dtv/default.asp">Microsoft's
+          Interactive Television Web site</a>.</p>
+          <p>&nbsp; </p>
+          <h3><a name="contents"></a>Contents</h3>
+          <p><a href="#htmlext" target="_self">HTML Extensions for Interactive 
+            TV</a>&#151;Technical descriptions of the code used to define the 
+            video components of Web pages that are a part of interactive TV shows.</p>
+          <p><a href="#displaying" target="_self">Creating Web Pages with Live 
+            Television Components</a>&#151;Technical instructions for creating 
+            Web pages that contain live TV broadcasts.</p>
+          <h3><a name="htmlext"></a>HTML Extensions for Interactive Television</h3>
+          <p> Because interactive television involves displaying Web content and 
+            television simultaneously, we need to help the receiver determine 
+            how to display the information. Web pages are created using HTML, 
+            which is a collection of tags that describe how to handle the information 
+            between the tags. We have created two new components (also called 
+            extensions) that are used in the HTML of Web pages that will display 
+            TV. One tells the receiver if it should display information as TV 
+            or as Web content. The other defines the package of files that make 
+            up the interactive TV program and tells the receiver where to find 
+            it. </p>
+          <h4><a name="viewAttribute"></a>The View Attribute </h4>
+          <p>In HTML, an attribute is a component of HTML that modifies a tag. 
+            For example, the <code>[font]</code> tag can have a <code>color</code> 
+            and a <code>size</code> attribute, and may look like this:</p>
+          <blockquote> 
+            <p><code>&lt;font size=&quot;+1&quot; color=&quot;blue&quot;&gt; </code><font size="3" color="#0033CC">This 
+              Is Large Blue Text</font><code> &lt;/font&gt;</code></p>
+          </blockquote>
+          <p>An anchor tag, or other selectable item, may contain a <code>view=web</code> 
+            attribute. This lets the receiver know that the resource referenced 
+            by the link should be displayed as a Web page. </p>
+          <blockquote> 
+            <p>Example: <code>&lt;a href=&quot;http://webtv.net/&quot; view=web&gt;</code> 
+            </p>
+          </blockquote>
+          <p>If you follow this link from a TV program by selecting the interactive 
+            TV link icon, the display will change from TV mode to Web mode, which 
+            is the only way to display Web pages on a WebTV-based Internet Receiver. 
+          </p>
+          <p><b>Note:</b> If the <code>&quot;view&quot;</code> attribute is not 
+            included, the view remains unchanged. The <code>view</code> attribute 
+            is used only on pages that are already displaying TV. </p>
+          <h4><a name="linkTag"></a>CDF Files and the Link Tag</h4>
+          <p> Because interactive TV programs usually consist of many Web pages 
+            and graphics, they can be listed in a single file so the receiver 
+            can preload pages and store them locally when content is delivered 
+            via a direct Internet connection. </p>
+          <p>These files are defined by the Channel Definition Format (See, <a href="http://www.w3.org/TR/NOTE-CDFsubmit.html" target="_top">CDF 
+            W3C Proposal</a>), and have the file extension <code>.cdf</code>. 
+          </p>
+          <p>The CDF file that contains the interactive TV content is referenced 
+            via an HTML <code>&lt;LINK&gt;</code> tag on the main content Web 
+            page. </p>
+          <blockquote> 
+            <p>Example: <code>&lt;LINK rel=package src=&quot;http://webtv.net/superpkg.cdf&quot;&gt;</code> 
+            </p>
+          </blockquote>
+          <h4><a name="CDF"></a>Channel Definition Format Example</h4>
+          <p>In this example, &quot;http://webtv.net/superpkg.cdf&quot; is the 
+            Uniform Resource Locator (URL) address of the interactive TV link. 
+            When the receiver sees this URL it retrieves the &quot;superpkg.cdf&quot; 
+            file and reads it. It then downloads everything listed in that CDF 
+            file (including all dependent resources, like images) and stores them 
+            locally (often in a cache). </p>
+          <p>Example: </p>
+          <pre><code>
+&lt;?XML Version=&quot;1.0&quot; Encoding=&quot;iso-8859-1&quot; ?&gt;
+&lt;Channel HREF=&quot;overlay.html&quot; BASE=&quot;http://webtv.net/&quot; SELF=&quot;channel.cdf&quot;&gt;
+
+&lt;!-- Each &lt;Item&gt; designates a part of the TV application.
+The WebTV client will use this information to cache the 
+complete TV application. --&gt;
+
+&lt;Item HREF=&quot;http://webtv.net/itv/demo1/re_overlay_01.htm&quot;&gt;
+  &lt;A HREF=&quot;http://webtv.net/itvl/demo1/re_overlay_01.htm&quot;&gt;&lt;/A&gt;
+  &lt;Title&gt;TV Overlay Demo Page&lt;/Title&gt;
+&lt;/Item&gt;
+
+&lt;Item HREF=&quot;http://webtv.net/itv/demo1/re_embed_01.htm&quot;&gt;
+  &lt;A HREF=&quot;http://webtv.net/itv/demo1/re_embed_01.htm&quot;&gt;&lt;/A&gt;
+  &lt;Title&gt;Embedded TV Demo Page&lt;/Title&gt;
+&lt;/Item&gt;   
+
+&lt;/Channel&gt;
+</code></pre>
+          <img border="0" src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/itv/images/tri-up.gif" width="11" height="11"><a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/itv/links/main.htm#contents" target="_self"></a><a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/itv/embedtv/main.htm#contents" target="_self">Back to Contents</a>
+
+          <h3><a name="displaying"></a>Creating Web Pages with Live Television 
+            Components </h3>
+          <p> <font face="helvetica">It's easy to create compelling interactive 
+            TV shows by integrating live TV broadcasts in your Web pages. To do 
+            this, you use </font>HTML tags that tell the receiver how to display 
+            the TV. The result is seamless, fully integrated interactive programming.</p>
+          <h4>Technical Information</h4>
+          <p><font face="helvetica">When you create interactive television programming, 
+            you are introducing relevant Web content into the television experience, 
+            not simply inserting a random TV show into a Web page. This means 
+            coordination between the TV broadcast and the Web pages. On a WebTV-based 
+            Internet Receiver, you need to do two things to successfully show 
+            a Web page with live TV to your television audience:</font></p>
+          <ul>
+            <li><font face="helvetica">use the <code>[view:tv] </code>trigger 
+              attribute<code> </code> in the interactive TV link that specifies 
+              the content Web page. This tells receivers to display this particular 
+              content as video (see <a href="../links/Default.htm" target="_top">Creating 
+              Interactive TV Links</a> for detailed information). </font></li>
+            <li>use the <font face="helvetica"><code>&quot;tv:&quot;</code> URL</font> 
+              in the HTML of the Web page to specify how the video component appears 
+              on the page (described below).</li>
+          </ul>
+          <h4><a name="display"></a>Defining TV in Web Pages with the <code>&quot;tv:&quot;</code> 
+            Attribute</h4>
+          <p><font face="helvetica">After navigating to the Web page specified 
+            in the interactive TV link, the receiver needs to know that a specific 
+            embedded object within an HTML page should be displayed as video. 
+            The <code>&quot;tv:&quot;</code> URL is used for this purpose. </font></p>
+          <p>Within the <code>&quot;tv:&quot; </code> attribute, you can reference 
+            your TV station by channel number, network, or broadcast call letters. 
+            For example, the tag <code>&quot;tv:13&quot;</code> indicates the 
+            current broadcast on tuner channel 13, where <code>&quot;tv:xyz&quot;</code> 
+            indicates that the tuner should find the current broadcast by the 
+            XYZ network, and <code>&quot;tv:xzzy&quot;</code> should tune to the 
+            broadcast by the station XZZY. The tag <code>&quot;tv:&quot;</code> 
+            indicates that broadcast video should be displayed where specified 
+            without changing the current tuning settings. </p>
+          <p>For more information about interactive TV specifications (and specifically 
+            the<font face="helvetica"><code> &quot;tv:&quot;</code> URL</font>) 
+            , see the <a href="draft-zigmond-tv-url-00.txt">IETF (Internet Engineering 
+            Task Force) draft</a>.</p>
+          <h4>Embedding TV in Web Pages</h4>
+          <p>To embed broadcast television content in a Web page, use the <code>&quot;tv:&quot;</code> 
+            attribute in conjunction with other common HTML tags such as <code>&lt;IMG&gt;,</code> 
+            <code>&lt;OBJECT&gt;,</code> and <code> &lt;BACKGROUND&gt;</code>. The effect is 
+            a Web page that fills the screen with a video object of the specified 
+            size embedded in it.</p>
+          <p>Example: </p>
+          <blockquote> 
+            <p><code>&lt;img src= &quot;tv:13&quot; height=90 width=120&gt;<br>
+              </code><code>&lt;object data= &quot;tv:XYYZ&quot; height=90 width=120&gt;</code> 
+              <br>
+              <code>&lt;body background=&quot;tv:&quot;&gt;</code></p>
+          </blockquote>
+          <h4>Layering TV on Web Pages</h4>
+          <p>TV images can also be layered on top of Web pages, using z-ordered 
+            (three-dimensional) cascading style sheets. In this case, the video 
+            should be set to <code>&quot;Z= -1&quot;</code> to make it the bottom 
+            layer. </p>
+          <p>Example: </p>
+          <blockquote> 
+            <p><code>&lt;div style=&quot;POSITION: ABSOLUTE; Z-INDEX:-1&quot;&gt; 
+              <br>
+              &lt;object data=&quot;tv:&quot; height=100% width=100%&gt; <br>
+              &lt;/object&gt; <br>
+              &lt;/div&gt;</code> </p>
+          </blockquote>
+          <h4>Linking with <code>&quot;tv:&quot;</code> Attributes</h4>
+          <p>The <code>&quot;tv:&quot;</code> attribute can also be used to display 
+            a television channel without any Web page enhancement. </p>
+          <p>For example, if you include an <code>&lt;A HREF=&quot;tv:&quot;&gt;</code> 
+            in your Web page, the current channel will be tuned in and displayed 
+            as full-screen television. </p>
+          <p>Generally, it is best to simply use <code>&quot;tv:&quot;</code> 
+            to tune back to full-screen video (from a Web page with a reduced-size 
+            TV display) without specifying a channel. This is because viewers 
+            may be watching your show on videotape or on channels other than the 
+            one you specified in the tag (for instance, on cable).<font face="helvetica"> 
+            </font></p>
+          <p><img border="0" src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/itv/images/tri-up.gif" width="11" height="11"><a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/itv/links/main.htm#contents" target="_self"></a><a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/itv/embedtv/main.htm#contents" target="_top">Back to Contents</a> </p>
+          </font></td>
+
+  </tr>
+
+</table>
+
+
+</center></div>
+
+
+
+</body>
+
+</html>
+

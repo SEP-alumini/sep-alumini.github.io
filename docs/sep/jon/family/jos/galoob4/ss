@@ -1,0 +1,258 @@
+<html>
+
+<head>
+
+
+
+    <script language="javascript"><!-- 
+
+    { blank = new Image;(150,300)
+
+      blank.src = "blank.gif";
+
+      hatchblown= new Image;(150,300)
+
+      hatchblown.src = "hatchblown.gif";
+
+	}
+
+	
+
+function poke()
+
+	{
+
+	   if (parent.frames[1].active == "lightsaber")
+
+	   	parent.frames[0].location="lukedown.html";
+
+	   else
+
+	   alert("This is no time to be scratching yourself.");
+
+	}
+
+
+
+function wampusPoke()
+
+	{
+
+	if (parent.frames[1].active == "lightsaber")
+
+	   	alert("You can't quite reach him.");
+
+	else
+
+		alert("What's your plan? You're going to poke him in the eye?");
+
+
+
+	}
+
+	
+
+function cutLeg()
+
+	{
+
+		self.location="wampusangry.html";
+
+	}
+
+	// -->
+
+</SCRIPT>
+
+	 
+
+</head>
+
+<body bgcolor="#ffffff" text="#999999">
+
+<div align="center">
+
+<table>
+
+<tr>
+
+<td valign="bottom">
+
+<img name="words" src="blank.gif" width="150" height="300" alt="" border="0">
+
+</td>
+
+<td>
+
+<table border="0"><!--Top Row -->
+
+<tr>
+
+<td bgcolor="#999999">
+
+|
+
+</td>
+
+<td bgcolor="#999999" align="center">
+
+\
+
+</td>
+
+<td bgcolor="#999999">
+
+|
+
+</td>
+
+</tr><!-- Picture row -->
+
+<tr>
+
+<td bgcolor="#999999">
+
+_
+
+</td>
+
+<td bgcolor="#999999">
+
+<SCRIPT Language="Javascript"><!--
+
+// Do they have a cookie?
+
+//if (parent.frames[1].getCookie("objects") != null)
+if (document.cookie)
+	//if they have a cookie, we have to see if they have the thing:
+
+{
+
+ 	if (parent.frames[1].getCookie("objects").indexOf("lightsaber") == -1)
+
+ 		{
+
+			self.document.open();
+
+			self.document.write("<img src='wampusupsaber.jpg' width=300 height=225 alt='' border='0' usemap='#wampusupsaber' border='0'>");             
+
+			self.document.close();
+
+		}
+
+	else
+
+		{
+
+			self.document.open();
+
+			self.document.write("<img src='wampusup.jpg' width=300 height=225 alt='' usemap='#saberdone' border='0'>");          
+
+			self.document.close();
+
+		}
+
+}
+
+//Since they don't have a cookie, they can't have the coordinates.		
+
+else  
+
+	{
+
+		self.document.open();
+
+		self.document.write("<img src='wampusupsaber.jpg' width=300 height=225 alt='' border='0'' usemap='#wampusupsaber' border='0'>");             
+
+		self.document.close();
+
+	}
+
+//-->
+
+</SCRIPT>
+
+</td>
+
+<td bgcolor="#999999">
+
+\
+
+</td>
+
+</tr><!--bottom row -->
+
+<tr>
+
+<td bgcolor="#999999">
+
+_
+
+</td>
+
+<td bgcolor="#999999" align="center">
+
+\
+
+</td>
+
+<td bgcolor="#999999">
+
+_
+
+</td>
+
+</tr><!--caption -->
+
+</table>
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+
+
+<map name="wampusupsaber">
+
+<area shape="polygon" coords="135,147,193,182,196,188,192,190,132,154" href="javascript:parent.frames[1].giveStuff('lightsaber');
+
+document.location='wampusup.html'
+
+OnMouseOver="document.images['words'].src='saberbetter.gif' OnMouseOut="document.images['words'].src='blank.gif'>
+
+
+
+<area shape="polygon" coords="74,34,104,116,86,144,55,135,34,20,67,35" href="javascript:poke()" OnMouseOver="document.images['words'].src='betterdays.gif' OnMouseOut="document.images['words'].src='blank.gif'>
+
+
+
+<area shape="polygon" coords="239,16,261,44,274,188,222,194,195,167,204,86,177,36" href="javascript:wampusPoke()" OnMouseOver="document.images['words'].src='lunch.gif' OnMouseOut="document.images['words'].src='blank.gif'>
+
+
+
+<area shape="default" nohref>
+
+</map>
+
+
+
+<map name="saberdone">
+
+<area shape="rect" coords="40,14,80,49" href="javascript:cutLeg()">
+
+
+
+<area shape="rect" coords="190,16,276,183" href="javascript:wampusPoke()">
+
+<area shape="default" nohref>
+
+</map>
+
+</body>
+
+</html>
+

@@ -1,0 +1,127 @@
+<html>
+<head>
+<title>
+Tutorial de Java: &#161;No temas la POO!
+</title>
+<meta name="description" content="No temas a Java! Revisa ésta indolora introducción (incluso un poco entretenida).">
+<meta name="keywords" content="Java tutorial, object oriented, programming, java, tutorial, orientada a objetos, programacion, programación">
+</head>
+<body style="background:#ffffff; background-image:url(smalletters.gif); background-repeat: repeat-y;">
+
+<ul><ul>
+<p align=right><font size=2>Traducci&oacute;n, art&iacute;culo original <a href="https://sep-alumini.github.io/sep/jon/family/jos/oop/oop1.htm">aqu&iacute;</a></font></p>
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/littledontfear.gif" align = "right">
+<br>
+<br>
+<br>
+Ahora que hemos visto un poco en uno de los folders de Eunice. Ella ha revisado la secci&oacute;n de Pueblo del Oeste y cree que &eacute;ste libro debe estar localizado, no es de sorpdenderse, en un Pueblo del Oeste. As&iacute; que ella est&aacute; lista para escribir la primera parte de la trama. Eunice regresa al papel principal (<b>main</b>) que est&aacute; esperando en la mitad de su escritorio y comienza a escribir la historia.
+<br>
+<hr>
+<br>
+<div align = center>
+<table width = 50% border = 3 cellpadding = 10>
+<tr>
+<td>
+<font color = green>
+Balacera en la cantina Viejo Oeste
+<br>
+&Eacute;sta historia comienza en un Pueblo del Oeste llamado Sweaty Post (Poste Sudoroso). Sweaty Post tiene un comisario, dos cantinas y cinco alborotadores.
+</font>
+</tr>
+</td>
+</table>
+</div>
+<font color = green>
+<p>S&oacute;lo son un par de l&iacute;neas, pero Eunice, ha dicho bastante. Cuando ella env&iacute;e la historia a su editor, &eacute;l va a ver el folder "Pueblo del Oeste" que ella mande junto con la historia y va a poner la fecha, locaci&oacute;n y el n&uacute;mero de establos. Adem&aacute;s, Eunice ha agregado informaci&oacute;n sobre el comisario, las cantinas y los alborotadores. Pero no hay problema, por que el editor ya estaba esperando &eacute;stos datos. Por que la informaci&oacute;n en el folder, dice que cada Pueblo del Oeste debe tener cierto n&uacute;mero de cada uno, pero no dice cu&aacute;ntos, su editor est&aacute; muy feliz de verlos especificados en la trama. Incluso cuando la trama principal (main) tiene solamente dos l&iacute;neas, por la referencia a su folder, la historia ya contiene mucha informaci&oacute;n.</p>
+</font>
+<br>
+<hr>
+<br>
+<div align = center>
+<table width = 65% border = 3 cellpadding = 10>
+<tr>
+<td>
+<font color = #995500>
+
+Balacera Principal (main) 
+<ul>
+
+	<dt>Pueblo del Oeste sweatyPost es un nuevo Pueblo del Oeste.</dt>
+<ul>
+	<dt>el n&uacute;mero de cantinas en sweatyPost es dos.</dt>
+	<dt>el n&uacute;mero de comisarios es uno.</dt>
+	<dt>el n&uacute;mero de alborotadores es cinco.</dt>
+</ul>
+</ul>
+</font>
+</tr>
+</td>
+</table>
+</div>
+<font color = #995500>
+<p>Eunice toma dos pasos muy importantes en su trama. Primero, ella <b>instanc&iacute;a un objeto</b> de tipo PuebloDelOeste. Habiendo creado su primer <b>objeto</b>, Eunice comienza a llenar la informaci&oacute;n que inicialmente faltaba en la <b>clase</b> PuebloDelOeste: (n&uacute;mero de catinas, comisarios, alborotadores)</p>
+</font>
+
+<br>
+<hr>
+<br>
+<div align = center>
+<table width = 65% border = 3 cellpadding = 10>
+<tr>
+<td>
+<font color=red>
+public class Balacera {
+<ul>
+public static void main (String arguments[]) { 
+
+		<dd>PuebloDelOeste sweatyPost = new PuebloDelOeste;</dd>
+		<dd>sweatyPost.cantinas = 2;</dd>
+		<dd>sweatyPost.comisarios = 1;</dd>
+		<dd>sweatyPost.alborotadores = 5;</dd>
+	<dt>}</dt>
+<br>
+</ul>
+}
+</font>
+</tr>
+</td>
+</table>
+</div>
+<font color = red>
+<p>Eunice tiene una extra&ntilde;a manera de decir las cosas, &#191;No es as&iacute;? Es posible explicar lo que significa cada palabra de las dos primeras l&iacute;neas, pero en realidad no tendr&iacute;a mucho sentido hacerlo en &eacute;ste momento, y realmente da&ntilde;ar&iacute;a mi peque&ntilde;o cerebro, as&iacute; que salt&eacute;moslo por ahora, &#191;Si? Lo que es importante saber es que esa l&iacute;nea es como Eunice le hace saber a su editor que &eacute;sta hoja es su <b>rutina principal (main)</b>, o trama.</p>
+
+<p>Cuando ella decide especificar esas <b>variables</b> (cantinas, etc) que no fueron especificads en la <b>clase</b> PuebloDelOeste, Eunice primero da el nombre del <b>objeto </b>(en este caso, sweatyPost. Recuerden que sweatyPost es un objeto de PuebloDelOeste) seguido por por un punto y luego por el nombre de la <b>variable</b>. Habiendo hecho esto, Eunice puede entonces asignarle un valor a la variable, por ejemplo dos.</p>
+</font>
+
+<br>
+<hr>
+<br>
+Bueno, creanlo o no, acaban de ver programaci&oacute;n orientada a objetos en acci&oacute;n. Nuestro autor Eunice primero cre&oacute; una clase (que estaba en el folder) que vagamente describ&iacute;a un Pueblo del Oeste, luego fue a su trama principal <b>main</b> y cre&oacute; (<b>instanci&oacute;</b>) un <b>objeto</b> Pueblo del Oeste al que llam&oacute; sweatyPost.
+<br>
+<br>
+<br>
+<br>
+<hr>
+<br>
+<table width = 100%>
+<tr>
+<td width = 33% >
+<a href = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/oop3.htm">
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/Back.gif" height = "38" width = "92" border = "0">
+</a>
+</td>
+<td width = "33%">
+<a href = "https://sep-alumini.github.io/sep/jon/family/jos/oop/index.html">
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/Home.gif" height = "38" width = "103" border = "0">
+</a>
+</td>
+<td width = "33%">
+<a href = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/oop5.htm">
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/Next.gif" height = "36" width = "87" border = "0">
+</a>
+</td>
+</tr>
+</table>
+</ul></ul>
+</body>
+</html>

@@ -1,0 +1,113 @@
+
+<html>
+
+<head>
+
+
+<base target="_top">
+
+
+<meta name="Microsoft Border" content="l, default">
+<!-- By Jos Claerbout -->
+</head>
+
+<body bgcolor="#F7EFD6" link="#993333" vlink="#666633"><!--msnavigation--><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td valign="top" width="1%"></td><td valign="top" width="24"></td><!--msnavigation--><td valign="top">
+<div align="center"> 
+  <center>
+    <table border="0" width="530" cellspacing="0" cellpadding="0">
+      <tr> 
+        <td> 
+
+<font face="Helvetica" size="5"><b>Seamless Image Maps</b></font>
+<p>
+<font face="Helvetica"><i>June 3, 1999</i>
+          <p>Image maps can be confusing for novice Web surfers. Many users don't 
+            realize that certain parts of an image map can be clickable while 
+            others are not. The WebTV browser, on the other hand, seamlessly integrates 
+            image maps into the page navigation so image hotspots appear as regular 
+            links. However, certain types of image maps don't integrate well and 
+            can appear cumbersome with a WebTV browser. A moment or two spent 
+            analyzing your image maps will ensure that WebTV-based users can easily 
+            navigate your site.</p>
+          <p>If you're not familiar with the WebTV browser &quot;selection box&quot;, 
+            read about how WebTV-based users <a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/selBox/index.html">navigate 
+            Web sites</a>.</p>
+          <p> <b>How Image Maps Appear With the WebTV Browser</b><br>
+            While all image maps might look identical to computer users, Web designers 
+            know that there are different ways to implement an image map; the WebTV 
+            browser can react differently to those implementations. 
+          <p>
+When discussing the WebTV browser, there are three types of image maps to consider:
+          <ul>
+            <li><b><font color="green">Recommended </font>Client-side image map, 
+              rectangular hotspots</b>: A client-side image map (hotspots are 
+              defined in the .<i>html</i> file) with rectangular hotspots is the 
+              best type of image map to use for a WebTV browser. The hotspots 
+              will appear as regular links, clickable with the user's selection 
+              box. In this case, the image map is transparent to the WebTV-based 
+              user. 
+              <p> 
+              <table>
+                <tr> 
+                  <td><img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/imaps/goodImageMap.gif" WIDTH="311" HEIGHT="89"></td>
+                  <td valign="middle"><font face="Helvetica">Rectangular hotspots 
+                    in a client-side image map appear as regular links.</font></td>
+                </tr>
+              </table>
+              <hr width="50%" align="center">
+            <li><b><font color="red">Not Recommended </font>Client-side image 
+              map, non-rectangular hotspots</b>: A client-side image map with 
+              polygonal or circular hotspots can not be navigated with the selection 
+              box, as the hotspots are not rectangular. In this case, navigating 
+              the image map is more difficult for WebTV-based users: they must 
+              first select the image map as a whole, then navigate it with a cursor 
+              controlled by the arrow keys. 
+              <p> 
+              <table>
+                <tr> 
+                  <td><img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/imaps/badImageMap1.gif" WIDTH="328" HEIGHT="113"></td>
+                  <td valign="middle"><font face="Helvetica">Circular or polygonal 
+                    hotspots force less precise navigation.</font></td>
+                </tr>
+                <tr> 
+                  <td><img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/imaps/badImageMap2.gif" WIDTH="319" HEIGHT="97"></td>
+                  <td valign="middle"><font face="Helvetica">The image map is 
+                    navigated with a cursor controlled by the arrow keys.</font></td>
+                </tr>
+              </table>
+              <p> This method of navigation is much slower and less precise than 
+                the selection box to which WebTV-based users are accustomed. 
+              <p> 
+              <hr width="50%" align="center">
+            <li><b><font color="red">Not Recommended </font>Server-side image 
+              map</b>: A server-side image map (hotspot information is stored 
+              in a <i>.map</i> file on the server) acts in the same way as the 
+              &quot;client-side, non-rectangular hotspot&quot; example above, 
+              but has the added disadvantage of not being able to carry JavaScript 
+              onMouseOver information. If you are not familiar with how JavaScript 
+              onMouseOvers can greatly enhance your site's usability with the 
+              WebTV browser, read <a href="../../design/mouseovers/" target="_top">Overcome 
+              Blurry Screens with JavaScript</a>. 
+          </ul>
+                  
+                  <p> <b>Note - Behavior of &lt;input type=image&gt;</b><br>
+                  <p>Image maps can also be part of forms - by using the &lt;input type=image&gt; tag. When the image is clicked, this tag passes along to the server the x and y coordinates of that click. However, pages that use this tag rarely use it for image maps - most use it to create a graphical submit button on the form.
+<p>
+The WebTV browser has no sure way of knowing if the image is being used as a graphical submit button or as an image map, and optimal behavior is different for each. To approximate authors' intent, the WebTV browser will act differently according to the size of the image. Images larger than 97 by 65 pixels are assumed to be image maps; WebTV users are then prompted with the "two-click cursor" as in the example above. Images smaller than 97 by 65 pixels are assumed to be graphical submit buttons; the user is not presented with any way to select different parts of the image, only the image as a whole.
+<p>
+If you would like to use a button larger than the dimensions above to submit your form, you can do so using JavaScript.
+<ul>
+<code>
+&lt;a href="javascript:document.formName.submit()"&gt;&lt;img src=myImage&gt;&lt;/a&gt;
+</code>
+</ul>
+
+</font>
+ </td>
+      </tr>
+    </table>
+  </center>
+</div>
+<!--msnavigation--></td></tr><!--msnavigation--></table></body>
+</html>
+

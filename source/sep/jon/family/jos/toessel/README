@@ -1,0 +1,18 @@
+
+This is claerbout@stanford.edu writing about this site after Jos' death.
+
+When I found this site, it was not portable because:
+	- It used absolute paths.  I changed to relative.
+	- It used CGI. I changed to Javascript.
+
+I renamed toc.shtml to toc.html because otherwise Stanford site didn't work.
+	If you decide to reinstall the .shtml, you'll need to change many files.
+
+I suspect I have broken the feature that unfound images point to unfound.html
+        (I think there are no unfound images now, but it was a cute feature.)
+
+I moved Jos' trashed old patterns to "hidepat" but I didn't link them.
+	Now knowledgeable folks can find more pattern detail this way.
+	I hope Jos isn't annoyed with me for doing this, but Mumsy
+	and Abby are trying to reconstruct patterns.
+

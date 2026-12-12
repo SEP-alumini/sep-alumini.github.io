@@ -1,0 +1,268 @@
+<html>
+<body bgcolor='CCCC99'>
+<center>
+<title>
+Intellectual map of the School of Earth Science
+</title>
+<h1>
+Intellectual map of the School of Earth Science
+</h1>
+<p>
+by Jon Claerbout
+(produced March 15, 2007)
+<br>
+http://sepwww.stanford.edu/data/media/public/sep/jon/banquet/
+
+</center>
+<p>
+In the interest of optimally dividing the School of Earth Science, I prepared a
+<a href=https://sep-alumini.github.io/sep/jon/banquet/proposal2.html>
+questionnaire</a>
+for Earth Science Faculty to identify colleagues closest to them in curriculum (or any measure they choose).
+This data was input to a "banquet seating" optimization program.
+With 50 professors there are 2500 possible relationships, so it's a job for a computer.
+<p>
+
+<h2> Results</h2>
+<p>
+Names cluster in the (x,y) plane.
+Names of respondents are preceded by a "+".
+Here's a current example. 
+<p>
+<center>
+<img src=https://sep-alumini.github.io/sep/jon/banquet/ban20.5.gif>
+</center>
+<p>
+
+<!--
+<pre>
+......... +Horne    +Gerritsen Loague   +Switzer   Seto     ......... ......... 
+
++Tchelepi +Durlofsky Caers     Lowe     +Gorelick +Francis  ......... ......... 
+
++Aziz     +Kovscek  +Journel  +Hilley   +Chamber  +Dunbar   +Matson   ......... 
+
+ Nur      +Orr      +Pollard  +Graham   +Moldowan +Fendorf  +Arrigo   ......... 
+
++Harris    Mavko    +Zebker   +Mahood   +Aydin     Payne     Brown    ......... 
+
++Biondi   +Knight   +Zoback   +Segall   +Miller    Paytan   +Tabazadeh......... 
+
+......... +Claerbout+Klemperer T         Mao      +Ernst     Stebbins  R        
+
+......... ......... +Beroza   +Sleep     Bird     ......... ......... ......... 
+
+......... .........  K        ......... ......... ......... ......... ......... 
+
+</pre>
+-->
+
+This is not a unique answer but solutions from other starting locations
+<a href=https://sep-alumini.github.io/sep/jon/banquet/variance.html>look much the same.</a>
+<p>
+Check yourself and tell me if I have not gotten your neighbors reasonably.
+If not, I'll double check my input of your data.
+(Unfortunately data were not collected consistently
+for emeriti and Roughgarden all whom if nonresponding have been changed to initials.)
+
+<h2> Participating</h2>
+
+Faculty responding by mid of the second week (March 14) are:
+Aydin, Chamber, Dunbar, Ernst, Fendorf, Francis, Gorelick, Graham, Hilley, Mahood, Matson, Miller, Moldowan, Payne, Pollard, Switzer, Arrigo, Beroza, Biondi, Claerbout, Harris, Klemperer, Knight, Segall, Sleep, Tabazadeh, Zebker, Zoback, Aziz, Durlofsky, Gerritsen, Horne, Journel, Kovscek, Orr, Tchelepi, 
+
+
+
+<p>
+Faculty not yet responding are:
+Bird, Brown, Loague, Lowe, Mao, Paytan, Seto, Stebbins, Kovach, Mavko, Nur, Roughgard, Thompson, Caers, 
+
+<p>
+Non-respondants wishing to respond could print and mail 
+<a href=https://sep-alumini.github.io/sep/jon/banquet/proposal2.html>this copy of the original questionnaire</a>.
+If you'd prefer to reply by email, it may be easiest to begin from
+<a href=https://sep-alumini.github.io/sep/jon/banquet/names.all.html> this file</a>.
+As long as more data comes in, I plan to rerun the software every Friday.
+
+<h2>
+Method
+</h2>
+The method is to define a penalty function; then in a million iterations select a random pair and swap it if that reduces the penalty.
+The penalty for each pair is proportional to the Euclidian distance of their separation.
+Each weighting factor is supplied by the respondents.
+Each pair is considered twice, A to B, and B to A, which explains how non-respondents come to be placed.
+
+<h2>
+Non responders
+</h2>
+<p>
+Some non responders made clear to me their non response
+was a matter of principle for them.
+Early on I understood mathematically and by simple examples that the
+nonresponders would be positioned by the responders.
+I had hoped I might be able to ignore the nonresponders, but
+ignoring nonresponders led to my discovery that they tend to end out on the periphery.
+As a geophysical data analyst this annoyed me deeply.
+In most geophysical surveys we have locations which
+are not or cannot be reached by the data collection.
+Yet our final map should show the earth itself without showing the footprint
+of data acquisition.
+We have no choice but to address the issue of missing data.
+Luckily I found a way to bring the nonresponders back into the interior.
+Here it is:
+<p>
+Please understand each row of the "attraction" matrix
+to represent weights given by one respondant.
+I have scaled their weights to sum to unity.
+Non respondents have a row of zeros.
+Now suppose Mary loves John but John did not respond the the questionnaire.
+Now I take the weight of John's love to match Mary's.
+Thus, I fill in zeros of the row of John
+by copying the entries from the transposed matrix.
+Then I normalize these new rows.
+If a group of non respondents happen to form a cluster in real life,
+they may find themselves not clustered in my results,
+because their positions have been determined by those who did respond.
+Their group could be the oil in the sandstone.
+
+<h2>
+Non-uniqueness
+</h2>
+The results seem reasonable but there are theoretical reasons for disatisfaction.
+The penalty function (weighted distance) is a sum of (almost) convex functions.
+Normally we expect this specification to assure us that we
+directly descend to
+a unique minimum penalty.
+Unfortunately the checkerboard parameterization seems to destroy this assurance.
+I'm finding that different starting positions lead to different ending penalty minima.
+For each starting position, I log its minima.
+I also use the method of simulated annealing, gradually lowering the "temperature".
+Very long cooling runs (20 minutes and 3 hours)
+lead to very slightly lower penalties and people maps that differ slightly.
+I do not regard this as significant.
+Much bigger changes are seen whenever a new data point arrives in the mail.
+<p>
+If we were to find the ultimately low penalty there remains the more familiar issue of 
+<i>
+null space</i>.
+Many different solutions could have the same unique minimum penalty.
+Some are easy to visualize.
+The entire blob of names can be translated or reflected.
+Non-participants who are not mentioned by participants can float to arbitrary positions.
+Other more subtle solution non-uniqueness might arise.
+
+<h2>
+Confidentiality
+</h2>
+I (Jon Claerbout) do not intend to share the raw data except with others who might assist in data analysis directed to the goal expressed here.
+There is the problem that if John likes Mary but if Mary does not like John...
+I do not want to be the one to tell.
+
+<center>
+<h2>
+CONCLUSION
+</h2>
+</center>
+I have a small data analysis problem that different initial random locations
+descend to many different solutions.  But they differ only in small details.
+All solutions lead to a few suggestions:
+<ol>
+<li>
+Arrigo and Tabazadeh might like to leave Geophysics.
+<li>
+Pollard is a good prospect to join Geophysics.
+</ol>
+<p>
+The split between Geophysics and Geology is a natural one that any student
+can explain to you, one with too much math, the other with too much
+minerology.
+Before I began this project
+I imagined the G&ES department might split along some such natural axis.
+I envisioned and heard about
+<blockquote>
+<ol>
+<li> geography versus geology
+<li> hard rock versus environmental
+<li> external fund raisers versus internal
+<li> old professors versus young professors
+<li> the dean and her cabal versus all the rest of us
+</ol>
+</blockquote>
+
+<p>
+My opinions are no more valid than those of my readers.
+However, a group of faculty names was suggested to me
+to consider for the new department.
+To facilitate discussion I colored them in yellow.
+Clearly yellow forms a cluster, but some people
+on the yellow boundary (and elsewhere!)
+might like to join the yellows or leave them.
+
+<p>
+I do not wish to call yellow the "Dean's Cabal" so
+I will search for a name for yellow.
+Being here longer than anyone else,
+I believe it my duty to recall for you some Stanford history of naming.
+I arrived at the School of Earth Science to four departments,
+Geology, Geophysics, Petroleum Engineering, and Mineral Engineering.
+Mineral Engineering was unhappy with their name so they chose
+another one,  "Applied Earth Science".
+I do applied earth science in the Geophysics Department.
+I began seeing mail addressed to me in the new Applied Earth Science department.
+I did not like someone else usurping the name
+of what I do and what they do not do.
+I suspect professors Knight and Harris were also annoyed
+when another department took the word "Environment" into its name.
+
+<p>
+Why are California geophysicists required to get a state license?
+No geophysicist ever wanted the nuisance of a state license.
+It's a long sad story, but the bottom line is this.
+We had no choice after Civil Engineers and Geologists
+got themselves state licensed
+and defined themselves to include geophysics.
+<p>
+<font size=+2
+<center>
+A name should make honest distinctions!
+</center>
+</font>
+
+<p>
+Just about everyone on campus can guess the difference
+between Biological Anthropology and Cultural Anthropology,
+but both were recently forced to merge into one.
+If we need a new division, we need division names no less
+clear than those in Anthropology.
+I suggest we reserve the word "Environmental" for the school name.
+Have we found clear and honest names for four divisions?
+I think not.  I suggest:
+<ul>
+<li> Geophysics
+<li> Energy Resources
+<li> Geology
+<li> Geo-ecology
+</ul>
+With these names everyone will know what we do,
+and we'll not be grabbing one another's turf.
+I've learned the name Geo-ecology is not appealing to the yellow group.
+They prefer a phrase for a name, something like
+The Department of Earth Systems and Environmental Dynamics
+which seems to me to cover much of what Geology and Geophysics already do.
+
+<p>
+Should the new division be a formal department?
+The answer to that question is not my department.
+
+
+<h2>
+Acknowledgement
+</h2>
+I would like to thank Biondo Biondi and Jerry Harris for helpful
+discussions on the analytic technique.
+I'd like to thank Howard Zebker for suggesting I color some names
+for a potential new department.
+I'd like to thank
+many others for helpful discussions and assisting me getting
+a good data turnout.
+
+

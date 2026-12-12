@@ -1,0 +1,159 @@
+
+<!-- saved from url=(0055)http://sep.stanford.edu/sep/jon/family/jos/oop/oop5.htm -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>
+Tutorial Java: Não tema a POO!
+</title>
+<meta name="description" content="Don&#39;t fear Java! Check out this
+painless (and even mildly entertaining) introduction.">
+<meta name="keywords" content="Java tutorial, object oriented, programming, java, tutorial">
+<style type="text/css"></style></head>
+<body style="background:#ffffff; background-image:url(smalletters.gif); background-repeat: repeat-y;">
+
+<ul><ul>
+
+<img src="https://sep-alumini.github.io/sep/jon/family/jos/oop_por/Java%20Tutorial_%20Don%27t%20Fear%20the%20Oop%21_files/littledontfear.gif" align="right">
+<br>
+<br>
+<br>
+<p>
+Agora, para seus vilões, Eunice precisa de um novo fichário. Então ela retorna o fichário "Cidades do Oeste" à prateleira, e procura um novo fichário.
+Sua mão passa por diversos títulos, como "Animais", "Armas", "Clima", "Música", tudo que é essencial para um bom livro de Velho Oeste, até que encontra o fichário que busca: "Humanos".</p>
+
+<p>Ela abre a introducão: </p>
+
+<div align="center">
+<table width="65%" border="3" cellpadding="10">
+<tbody><tr>
+<td>
+	<font color="green">
+	<p>"Todos os humanos começam com duas pernas, dois braços, olhos, um nariz, e uma boca. Eles são do sexo masculino ou feminino, possuem um nome, um cavalo com um nome, e possuem diferentes preferências por whiskey. Se alguém pergunta, humanos podem responder com seu nome."
+	</p>
+	</font>
+
+
+</td>
+</tr>
+</tbody></table>
+</div>
+
+<font color="green">
+<p>Você perceberá que Eunice gosta de fazer todas as partes dos corpos <b>variáveis</b>. Isso dá a ela a liberdade de mudar esses valores mais tarde na história. É sua conhecida inclinação ao sangrento que tem atraído tantos leitores a narrativa particular de Eunice. Você perceberá que ela deixou sexo, nome, nome do cavalo e preferência de whiskey não especificados. Para que todos os seus humanos não sejam idênticos, Eunice prefere especificar essas <b>variáveis</b> quando estiver escrevendo a trama.</p>
+
+</font>
+
+<br>
+<hr>
+<br>
+<div align="center">
+<table width="65%" border="3" cellpadding="10">
+<tbody><tr>
+<td>
+	<font color="#995500">
+	<dt>Humanos</dt>
+		<dd>possuem um certo número de pernas</dd>
+		<dd>possuem um certo número de braços</dd>
+		<dd>possuem um certo número de olhos</dd>
+		<dd>possuem um certo número de narizes</dd>
+		<dd>possuem um certo número de bocas</dd>
+		<dd>possuem um nome</dd>
+		<dd>possuem um certo sexo</dd>
+		<dd>possuem um cavalo com um nome</dd>
+		<dd>possuem uma forte preferência por determinado whiskey</dd>
+<br>
+<br>
+	<dt>Um humano padrão começaria com</dt>
+		<dd>duas pernas</dd>
+		<dd>dois braços</dd>
+		<dd>dois olhos</dd>
+		<dd>um nariz</dd>
+		<dd>uma boca</dd>
+<br>
+<br>
+	<dt>Quando alguém lhes pergunta por seu nome</dt>
+		<dd>dizem seu nome</dd>	
+	</font>
+</td>
+</tr>
+</tbody></table>
+</div>
+<font color="#995500">
+	<p>Você, sendo esperto como é, nota que o humano de Eunice possui alguma interatividade.
+	Ela pode perguntar por seus nomes, e eles responderão. Isso é chamado <b>método</b> e é sua chave para um pouco de diversão. Nos aprofundaremos nesse assunto em algumas páginas.</p>
+</font>	
+<br>
+<hr>
+<br>
+
+<div align="center">
+<table width="65%" border="3" cellpadding="10">
+<tbody><tr>
+<td>
+<font color="red">
+
+<dt>public class Humanos {</dt>
+
+	<dd>int pernas;</dd>
+	<dd>int bracos;</dd>
+	<dd>int olhos;</dd>
+	<dd>int  nariz;</dd>
+	<dd>int boca;</dd>
+	<dd>String nome;</dd>
+	<dd>String sexo;</dd>
+	<dd>String nomeCavalo;</dd>
+	<dd>String preferenciaWhiskey;</dd>
+<br>
+<br>
+<dt>public Humanos() {</dt>
+	<dd>pernas = 2;
+	</dd><dd>bracos = 2;
+	</dd><dd>olhos = 2;
+	</dd><dd>nariz = 1;
+	</dd><dd>boca = 1;
+<br>	
+}
+<br>
+	</dd><dt>public String qualOSeuNome() {</dt>
+		<dd>return nome;</dd>
+<br>
+	}
+
+<br>
+}
+
+</font>
+
+</td>
+</tr>
+</tbody></table>
+</div>
+<font color="red">
+<p>Olhe, tudo faz sentido, menos aquela parte sobre o tal "public String qualOSeuNome()", não é? Não se preocupe. Nós vamos falar sobre isso daqui a pouco.</p>
+<br>
+<br>
+<br>
+<hr>
+<br>
+<table width="100%">
+<tbody><tr>
+<td width="33%">
+<a href="https://sep-alumini.github.io/sep/jon/family/jos/oop_por/oop4.htm">
+<img src="https://sep-alumini.github.io/sep/jon/family/jos/oop_por/Java%20Tutorial_%20Don%27t%20Fear%20the%20Oop%21_files/Back.gif" height="38" width="110" border="0">
+</a>
+</td>
+<td width="33%">
+<a href="https://sep-alumini.github.io/sep/jon/family/jos/oop/index.html">
+<img src="https://sep-alumini.github.io/sep/jon/family/jos/oop_por/Java%20Tutorial_%20Don%27t%20Fear%20the%20Oop%21_files/Home.gif" height="38" width="103" border="0">
+</a>
+</td>
+<td width="33%">
+<a href="https://sep-alumini.github.io/sep/jon/family/jos/oop_por/oop6.htm">
+<img src="https://sep-alumini.github.io/sep/jon/family/jos/oop_por/Java%20Tutorial_%20Don%27t%20Fear%20the%20Oop%21_files/Next.gif" height="36" width="110" border="0">
+</a>
+</td>
+</tr>
+</tbody></table>
+</font></ul></ul><font color="red">
+
+
+</font></body></html>

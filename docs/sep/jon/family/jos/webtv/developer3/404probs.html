@@ -1,0 +1,102 @@
+
+<html>
+
+<head>
+<title>404 Problems</title>
+
+<base target="_top">
+<meta name="Microsoft Border" content="none, default">
+</head>
+
+<body bgcolor="#F7EFD6" link="#993333" vlink="#666633">
+<font face="helvetica"><div align="center"><center>
+
+<table border="0" width="530">
+  <tr>
+    <td><font face="helvetica" size="5"><strong>The Gentle Deceit of HTTP Response Headers</strong></font><p><font face="Helvetica" size="4">by Jos Claerbout</font><br>
+    <font face="Helvetica">Web Engineer, WebTV Networks, Inc.<br>
+    <em>October 2, 1998</em></font></p>
+    <p><font face="Helvetica">Let's say you ask me a question:<br>
+    &quot;Do you have any bananas?&quot;</font></p>
+    <p><font face="Helvetica">To which I respond:<br>
+    &quot;No. I have no bananas today.&quot;</font></p>
+    <p><font face="Helvetica">How likely are you to stick around to hear me talk about string
+    beans and onions, cabbages and scallions? Not very long, especially if you've got kids in
+    the car.</font></p>
+    <p><font face="Helvetica">Such is life on the web. Every second you're surfing online,
+    your browser is sending out <a href="http://webopedia.internet.com/TERM/H/HTTP.html" target="_blank">HTTP</a>
+    requests and interpreting HTTP responses in order to get you to the pages you want to
+    visit. Some of the error codes associated with these HTTP responses, such as
+    &quot;404-File Not Found&quot;, are very similar to a web server saying &quot;No, we have
+    no bananas&quot;. And on a browser like Netscape Navigator or MSIE, you'll be taken to a <a href="404.htm">page that says pretty much that.</a></font></p>
+    <p><font face="Helvetica">A WebTV user, however, will never see an actual &quot;404-File
+    Not Found&quot; page (that link above was fake. Sorry for the drama). Just like our
+    fruit-curious visitor in the example above, the WebTV browser will not display any page
+    that comes after a 404 header.&nbsp; Instead, the WebTV browser will throw up an alert
+    saying &quot;The publisher could not find the requested page&quot;. Similarly, &quot;403 -
+    Forbidden&quot; headers trigger an alert saying &quot;The publisher refuses to give you
+    access to that page&quot;.</font></p>
+    <p><font face="Helvetica">The advantage of these alerts is clear - it alerts users to the
+    condition without dragging them to an entirely new site just to tell them the page they're
+    looking for couldn't be found.. However, <em>not</em> displaying the 404 page can cause
+    some problems too.</font></p>
+    <p><font face="Helvetica">Since the WebTV browser will not display any page that
+    accompanies a 400 or 500 series HTTP header, any content or redirects put on those pages
+    would be lost. Time was, there wasn't any content on 404 pages. But as webmasters have
+    become more concerned with the overall look and experience of their sites, even 404's have
+    become customized. Most major sites now convey informative pages along with their 404's
+    (Note - on a WebTV, you won't be able to see the pages listed below):</font><ul>
+      <li><font face="Helvetica"><a href="http://www.geocities.com/kjlksadf" target="_blank">http://www.geocities.com/kjlksadf</a></font></li>
+      <li><font face="Helvetica"><a href="http://www.yahoo.com/asdfllkj" target="_blank">http://www.yahoo.com/asdfllkj</a></font></li>
+      <li><font face="Helvetica"><a href="http://www.netscape.com/lasdfjlkj" target="_blank">http://www.netscape.com/lasdfjlkj</a></font></li>
+    </ul>
+    <p><font face="Helvetica">These pages do say that the file was not found, but they also
+    add links to other parts of the site, and sometimes an email address to report the
+    problem. So, how do you get these pages to be seen on a WebTV? Instead of saying &quot;No,
+    we have no bananas&quot;, try it how the song does: &quot;Yes! We have no bananas
+    today&quot;. We'll send the same error page as before, but now with a slightly different
+    header on top.</font></p>
+    <p><font face="Helvetica">If you configure your server properly, you can have your
+    customized &quot;404-File Not Found&quot; messages actually return under a &quot;302-Moved
+    Temporarily&quot; header. This can done by specifying a full URL, rather than just a
+    relative pathname, in the file that points to your customized 404. </font></p>
+    <p><font face="Helvetica"><strong>Apache Servers</strong><br>
+    For Apache servers, this file is called &quot;.htaccess&quot;, and is located in whatever
+    directory you want its directives to affect. If you are using FrontPage, you will want to
+    make these changes in the &quot;srm.conf&quot; file instead, because FrontPage will get
+    persnickety if you modify &quot;.htaccess&quot;.</font></p>
+    <p><font face="Helvetica">For example, on one of my sites, the &quot;.htaccess&quot; file
+    has only one line:</font></p>
+    <p><font face="Helvetica">ErrorDocument 404 </font></p>
+    <p><font face="Helvetica">Even though the file &quot;notfound.html&quot; is on the same
+    server as the site, explicitly spelling out the full URL forces a &quot;302&quot; header
+    instead of a &quot;404&quot;. This allows my customized &quot;File Not Found&quot; page to
+    be shown on a WebTV.</font></p>
+    <p><font face="Helvetica"><strong>IIS Servers</strong><br>
+    The process is very similar for IIS servers. For&nbsp; IIS version 4, right click on your
+    &quot;default web site&quot; in the MMC, then select &quot;properties&quot;. On the
+    resultant pop-up window, click on the &quot;Custom Errors&quot; tab. This interface will
+    allow you to customize the pages your site generates for various error conditions
+    (404-File Not Found, 500-Server Error, 403-Forbidden, etc). A pull-down menu will
+    determine if you are to use a URL, a local file, or the &quot;default&quot; setting.
+    Specifying&nbsp; &quot;file&quot; will generate a &quot;404&quot; heading, but specifying
+    the same file under the &quot;URL&quot; setting will generate a &quot;302&quot;.</font></p>
+    <p><font face="Helvetica"><strong>If You're Not Your Own Webmaster ...<br>
+    </strong>If you do not have administrative access to the server on which your site
+    resides, you may be limited in your ability to implement the suggestions above. Your best
+    bet is just to contact the technical support department of your hosting company and ask
+    them directly.</font></p>
+    <p><font face="Helvetica"><strong>Lessons</strong><br>
+    Had the refrain of that famous song instead been &quot;No, We Have No Bananas&quot;, it
+    would not only have been a very short song, but not particularly memorable either. The
+    same applies to web designers. If you want your content to reach the widest possible
+    audience, never begin any sentence with &quot;No&quot;, but rather &quot;Sure! Just give
+    me a sec ...&quot;.</font></p>
+    <p><font face="Helvetica">&nbsp;</font></p>
+    <p><font face="Helvetica">&nbsp;</font></td>
+  </tr>
+</table>
+</center></div></font>
+</body>
+</html>
+

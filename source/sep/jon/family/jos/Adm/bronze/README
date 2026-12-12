@@ -1,0 +1,4 @@
+
+Here is how to decode mail with .jpeg
+
+metamail -w mailfile

@@ -1,0 +1,74 @@
+
+<html>
+
+
+
+
+<head><title>DEV - Josman's Image Grabber</title>
+<script>
+function checkField()
+{
+if (document.urlForm.url.value == "http://")
+{
+alert ("Please enter a page address, like \"http://www.cnn.com\"");
+}
+}
+</script>
+
+</head>
+ <body bgcolor="#4F114F" text='FFCCCC' link='6464FF' vlink='CC33FF'> 
+<h2>Josman's WebTV Image Grabber v.9</h2>
+<form method = "post" action="cgi/puller29.cgi" name="urlForm" onSubmit="return checkField(this)">
+<div align="center">
+<table width="50%" border=1>
+<tr>
+<td>
+<b>Instructions</b>: Enter the URL below that stores your images. Click "grab", and it's pretty self-explanatory from there.
+</td></tr></table></div>
+<br>
+<BR>
+<table border=0 width="100%">
+<tr>
+<td>
+<font size="+1"><b>URL:</b></font>
+</td>
+<td>
+<input nosubmit name=url size=50 type='text' value=http://www.cnn.com>
+</td>
+</tr>
+<tr>
+<td colspan=2>
+<input type = "submit" value="Grab!"> By clicking this button, you have accepted the terms.
+</td>
+</tr>
+</table>
+<p>
+<b><i>Terms</i></b>: Look, no one wants you ripping off their images. Don't grab images unless you've gotten permission first, or you plan to grab images only for personal (non-public) use.
+That's it. Don't grab anything too naughty.
+<br><br>
+Send comments and bugs to <a href="mailto:jos@spies.com">the author</a>.
+<br>
+<b>Test Cases</b>
+<BR>
+<input type=button onClick="document.urlForm.url.value='http://sepwww.stanford.edu/data/media/public/sep//jon'">Jon's Home page no trailing slash. 
+<BR>
+<input type=button onClick="document.urlForm.url.value='http://www.guinness.com'">Guinness - frames with different base URL than Guinness.com 
+<BR>
+<input type=button onClick="document.urlForm.url.value='DISCONNECTED'">Ren&#0233;e's toessel - Jpegs, gifs, background images
+<br>
+<input type=button onClick="document.urlForm.url.value='http://www.theonion.com'">The Onion - Frames, nothing fancy.
+<br>
+<input type=button onClick="document.urlForm.url.value='http://www.bergen.com/webchat/icons.html'">Web Chat Icons - Animated gifs, straight HTML.
+<br>
+<input type=button onClick="document.urlForm.url.value='http://help.webtv.net'">WebTV Help Page - Strange WebTV Icon.
+<br>
+<input type=button onClick="document.urlForm.url.value='http://community.webtv.net/secretadmirer/Water/'">Secret Admirer Page - WebTV Community Site
+<BR>
+<input type=button onClick="document.urlForm.url.value='http://albums.photopoint.com/j/AlbumIndex?u=15665&a=280290';document.urlForm.submit()">Photopoint album page, no .gifs or .jpgs
+<BR>
+<input type=button onClick="document.urlForm.url.value='http://members.tripod.com/gifs123/page4/'">Gifs 123 links to images rather than images.
+<br>
+<input type=button onClick="document.urlForm.url.value='http://albums.photopoint.com/j/View?u=15665&a=59052&p=10213900';document.urlForm
+.submit()"> Single photpoint Image, no .jpg or .gif
+<form>
+</html>

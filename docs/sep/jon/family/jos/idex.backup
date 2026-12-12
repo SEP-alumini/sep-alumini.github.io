@@ -1,0 +1,377 @@
+<head>
+<title>
+The Life of Jos Claerbout
+</title>
+</head>
+
+<body bgcolor='FFFFCC' onload="cycle()" Xbackground=parchment.gif>
+
+<script><!--
+  var pic1 = new Image;  pic1.src = "pic/papafront.jpg";
+  var pic2 = new Image;  pic2.src = "pic/papaside.jpg";
+  var side1 = new Image;  side1.src = "pic/homercampbb.jpg";
+  var side2 = new Image;  side2.src = "pic/zoonar.jpg";
+  var side3 = new Image;  side3.src = "pic/wedside.jpg";
+  var side4 = new Image;  side4.src = "pic/baldside.jpg";
+  var side5 = new Image;  side5.src = "pic/dutchside.jpg";
+  var side6 = new Image;  side6.src = "pic/withyunside.jpg";
+  var side7 = new Image;  side7.src = "pic/surfside.jpg";
+  var side8 = new Image;  side8.src = "pic/peeside2.jpg";
+
+  var topImages = new Array( pic1.src,
+  			     pic2.src )
+  var sideImages = new Array( side1.src, side2.src, side3.src, side4.src,
+  			      side5.src, side6.src, side7.src, side8.src )
+	var i = 0;  var n = 2
+	var j = 0;  var m = 8
+	function cycle() {
+		if( document.images) {
+			document.josbear.src=topImages[i]
+			document.josside.src=sideImages[j]
+			setTimeout("cycle()", 4 * 4000)
+			i = Math.floor(  n * Math.random())
+			j++;  if( j == m)  j = 0
+		}
+	}
+  //-->
+</script>
+
+<table width=100%>
+<tr>
+<td align=left>
+<font size=-3>
+	http://sep.stanford.edu/sep/jon/family/jos/
+</font>
+</td>
+<td align=right>
+<font size=-3>
+	4/02
+</font>
+</td>
+</tr>
+</table>
+
+
+<center>
+<H1> The Life of Jos Claerbout </H1>
+</center>
+
+
+<table align=center>
+<tr>
+
+   <td>
+	<a href=papabear.html>
+	<img name="josbear" src=pic/papaside.jpg width=129 height=166 border=5></a>
+
+   </td>
+   <td>
+
+	<center>
+	Johannes "Jos" Dianovich (born Jeremy David) Claerbout
+	<p>
+	June 14, 1974 - August 20, 1999
+	<p>
+	<strong><em>
+	    "What do we have to look forward to today?
+	<br> There are a lot of things we have
+	 to look forward to today."
+	</em>
+	</strong>
+
+	 <p>
+	 <a href=short.html>Short version</a>
+	 &nbsp; &nbsp;
+	 <a href=index.html><strong>Long version</a></strong>
+	 &nbsp;
+	 &nbsp;
+	 &nbsp;
+	 <a href=new.html>Updates</a> &nbsp; <a href=visitors/>.</a>
+
+	</center>
+   </td>
+
+</tr>
+</table>
+
+<p align=top>
+
+<a href=sides2.html>
+<img name="josside" src=pic/homercampbb.jpg align=right width=142 height=596 border=3>
+</a>
+
+<!--
+<img name="josbear" src=pic/papaside.jpg width=129 height=166 border=5></a>
+-->
+
+<ul>
+<li>	His <a HREF="college/">
+	<strong>college entrance essays</strong></a> are
+	real zingers<a href=memories/><font color=black>!</font></a>
+
+<li>
+	His fantastic
+	<a href=toessel/>
+	<strong>Toessel site</strong></a>!
+	Tales of
+	<a href="toessel/models/modelpage2.html">36 models</a>,
+	<a href="toessel/hats/">14 styles</a>,
+	<a href="toessel/rants/rants.html">hilarious rants</a>!
+	The
+	<a HREF="grandma.html"> last toessel</a>.
+<li>	<a href=dianovich.html>Dianovich</a>?
+<li>
+	Our
+	<strong><a href=album/>best photos</a> </strong> of Jos.
+	&nbsp;
+	Other photos:
+	<a HREF=pic/> here</a>,
+	<a HREF=pic0/> there</a>.
+
+
+<li> Pomona college (econ).
+	<ul>
+
+	<li> 
+	<a HREF="moist.html">
+	<strong>Moist and fresh</strong></a> &nbsp; [quintessential Jos]
+
+	<li> <a href=writing.html> Writing for fun</a>.
+
+	<li>
+	<a href=radio.html>
+		Radio station Jos</a>.
+
+
+	<li>
+	Chucklehound Films
+	[<a HREF="http://surfin.spies.com/~jos/chucklehound/">his1</a>,
+	<a HREF="http://surfin.spies.com/~jos/redesign/">
+		his2</a>, 
+	<a HREF="http://www.chucklehound.com/about.html">
+		today</a>].
+	<!--
+	<a HREF="http://surfin.spies.com/~jos/chucklehound/">
+	-->
+
+	<li> <a href=antichrist.html> Inquisition</a>!
+	&nbsp;
+	<a HREF="cleanbath.html">Clean the bathroom</a>?
+	&nbsp;
+	<a HREF="memories/gwen.html">Gwen recalls</a>.
+
+	</ul>
+
+<li>  Alaska!
+	<ul>
+	<li> <a HREF="alashort.html"> Fishing diary</a>.
+		<a HREF="album/fish.html"> Big fish</a>.
+		<a HREF="audiotape.html"> Audio tape diary</a>.
+	<li> <a href=joni2.html> US Congressional election campaign</a>.
+	<li> J."Hoss" Claerbout
+		<a href=thorp.html>
+		sets up the American Country Magazine,
+		gets his boss thrown in jail, and
+		celebrates his 21st birthday.
+		</a>
+
+
+
+
+	<li> 
+	   <a HREF="memories/acquaintance/brower.html">
+	   "If there were a Pulitzer for mine guiding, he would have won it."
+		</a>
+	</ul>
+
+<li>
+<a HREF="whywash.html">
+		Why I must study religion and go to Washington DC</a>.
+	<ul>
+	<li> The
+	<a HREF="portable.html">Portable Massage Table</a>.
+	</ul>
+<li>
+<a HREF="culture/">
+	Culture Wars 101</a>.
+	The web's first (only?) objective tour
+	of America's political and cultural battles.
+	<!--
+	<a href=visitors/josman.lately>(hits)</a>.
+	-->
+
+<li> The
+<a HREF="galoob.html">
+	<strong>Galoob game</a>!</strong>
+<li>
+<a HREF="oop/">
+	Don't fear the OOP!</a>
+	Why coding Java 
+	is just like writing a trashy Western novel
+	<!--
+	novel.
+	-->
+
+<li>
+	<strong>Jos finds himself:</strong>
+	&nbsp;
+	<a HREF="findjos.html">
+	He says</a>.
+	&nbsp;
+	<a HREF="findpop.html">
+	Popster says</a>.
+
+
+<li>     He 
+	<strong>
+	<a HREF="webtv/">loved his job at WebTV</a>.
+	</strong>
+	&nbsp; &nbsp;
+	<a href=protein.html>The Gym</a>.
+
+	<!--
+        (<a HREF="http://developer.webtv.net/">now</a>,
+         <a HREF="webtv/developer3/">then</a>).
+	He wrote 
+	<a href=resume/>educational articles</a>.
+	He coded
+	<a HREF="album/dad.html">(pic)</a>
+	color pickers,
+	<a HREF="http://developer.webtv.net/design/tools/colorpick/Default.htm">
+	released</a> and
+	<a HREF="http://www.spies.com/~jos/webtv/RevisedColorpick2/Defaultb.html">experimental</a>.
+	-->
+
+
+	<!--
+	<br> On his business card he gives himself the title of
+	<strong><em>migrant worker</em>.</strong>
+	-->
+
+
+<li> He could have <a href=fired/> <strong> got fired for this</strong></a>.
+	<!--
+	for
+	<a href=http://prydain.com/jos/internal/>
+	his internal web site</a>, for
+	<a href="enquirer.html"> posting the Weekly World News</a>,
+	for
+	<a href=fired.html>
+	more</a>.
+	-->
+
+
+<li> His <a HREF="grammarbot/grammar.html">
+	<strong>grammar robot</a></strong>
+	is a hysterically funny project to teach the world good grammar.
+
+<li> His <a HREF=webscissors/> Web Scissors</a>,
+	an invention for the masses.
+
+<!--
+<li> Some of
+	<a HREF="http://surfin.spies.com/~jos/">
+	Jos's hobbies and projects
+		</a>
+		as maintained by his WebTV friends.
+-->
+
+<li> Jos needed a partner for a
+	<a href=promoter/>
+	secret business venture</a>.
+
+<li>
+	<a href=rearcubicle.html>
+	<em>Rear Cubicle</em></a>,
+	His video reinterpretation of a Hitchcock classic.
+
+</ul>
+
+<p>
+<table>
+<tr> <td>
+<a  href=portrait.html>
+<img src=pic/motherthead.jpg align=left
+	width=214 height=403 hspace=10 border=7>
+</a>
+<!--
+<img src=pic/dutchelmhead.jpg align=left width=157 height=197 hspace=10></a>
+-->
+</td><td>
+
+<font size=+1>
+<em>All that by age 25!
+&nbsp;
+<br>Try to imagine what could have followed!</em>
+</font>
+
+<h2>
+	<a HREF="fate.html">
+	<strong>The Fateful Hour</a></strong>
+</h2>
+
+ <h4> 	<a HREF="funeral/">The Funeral </a>  </h4>
+
+ <h4>
+	<a HREF="PAWeekly.html">P.A.Weekly</a>,
+	<!--
+	<a HREF="http://www.webtv.net/corp/clubwebtv/cwtv0999/founders.html">
+	-->
+	<a HREF="wilska/">
+	Emily Wilska</a>,
+	<a HREF=memories/joel.html> Joel Black</a>,
+	<!--
+	<a HREF="http://www.fireland.com/diaphragm/0104.html">Josh Allen</a>,
+	-->
+	<a HREF="josh2.html">                             Joshua Allen</a>.
+</h4>
+<br>
+
+ <h2>
+	<a HREF="memories/">
+	Memories of Jos by 114 people</a>
+</h2>
+
+ <h4>
+ <a href=memories/webye/>WebTV farewell to Jos</a>
+ </h4>
+
+ <h4>
+
+	<a href=resume/>Resume</a>.  &nbsp;
+	<a href=cemetery.html>Journey to his grave</a>.
+
+	<p>
+	<a HREF=charity.html>Charity</a>.  &nbsp;
+	<a HREF=tree/>Tree</a>.  &nbsp;
+	<a HREF=trail/>Trailhead</a>.
+
+	<!--
+	<a href=pic/stone.gif>Stone plan</a>.
+	&nbsp;
+	-->
+</h4>
+
+
+<p>
+<img src=pic/rose10.gif width=200 height=41>
+</td></tr></table>
+<p>
+
+<em>
+<center>
+<a href="please.html">
+How to
+contribute your memories</a>. Please do!
+<br>
+
+<a href=PrintBook.html> Printing</a>
+&nbsp;
+&nbsp;
+&nbsp;
+
+<a href=links.html>links to here</a>
+</center>
+</em>
+
+</body>

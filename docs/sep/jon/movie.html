@@ -1,0 +1,41 @@
+<head>
+<script><!--
+  var pic1 = new Image
+  var pic2 = new Image
+
+  pic1.src = "http://pangea.Stanford.EDU/~beroza/before.jpeg";
+  pic2.src = "http://pangea.Stanford.EDU/~beroza/after.jpeg";
+
+  var myImages = new Array( pic1.src,
+		   	    pic2.src)
+	var i = 0
+	var n = 2
+	function cycle() {
+		if( document.images) {
+			i++
+			if( i == n) {
+				i = 0
+			}
+			document.josclaerbout.src = myImages[i]
+			setTimeout("cycle()", 4 * 400)
+		}
+	}
+  //-->
+</script>
+</head>
+
+<br> Image may take a few moments to load.
+<br>
+
+<body bgcolor="#ffccff" onload="cycle()">
+    <img name="josclaerbout"
+
+	    src= "http://pangea.Stanford.EDU/~beroza/before.jpeg"
+
+	    Xwidth="551" Xheight="410" border="0">
+<br>
+This blink-movie trick learned from
+<a href=https://sep-alumini.github.io/sep/jon/family/jos/index.html>
+Jos Claerbout</a>.
+</body>
+

@@ -1,0 +1,154 @@
+<html>
+<head>
+<title>
+Tutorial de Java: &#161;No temas la POO!
+</title>
+<meta name="description" content="No temas a Java! Revisa ésta indolora introducción (incluso un poco entretenida).">
+<meta name="keywords" content="Java tutorial, object oriented, programming, java, tutorial, orientada a objetos, programacion, programación">
+</head>
+<body style="background:#ffffff; background-image:url(smalletters.gif); background-repeat: repeat-y;">
+
+<ul><ul>
+<p align=right><font size=2>Traducci&oacute;n, art&iacute;culo original <a href="https://sep-alumini.github.io/sep/jon/family/jos/oop/oop1.htm">aqu&iacute;</a></font></p>
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/littledontfear.gif" align = "right">
+<br>
+<br>
+<br>En est&eacute; punto, puede ser buena idea revisar como luce la descripci&oacute;n global de un villano de Eunice. Nada de lo que vamos a ver es nuevo, es solo una compilaci&oacute;n de las p&aacute;ginas anteriores.
+<br>
+<hr>
+<br>
+<div align = center>
+<table width = "65%" border = 3 cellpadding = 10>
+<tr>
+<td>
+<font color = "green">
+<p>Los villanos est&aacute;n basados en la idea de los humanos. Son id&eacute;nticos, excepto que tienen algunas cantidades adicionales, como un bigote, un sombrero, cierto aspecto, algo de ebriedad y cierta cantidad de damiselas en su haber. Tu villano estandar se ver&aacute; malo, comenzar&aacute; el d&iacute;a sobrio y sin haber secuestrado aun a ninguna damisela.</p>
+<p>Cuando el villano tome whiskey en la trama principal, su grado de ebriedad subir&aacute; por uno.</p>
+
+<p>Si alguien le pregunta al villano que tan ebrio est&aacute;, el villano siempre responder&aacute; con su grado de ebriedad.</p>
+
+<p>Si el villano debe secuestrar una damisela, va a secuestrar a una en espec&iacute;fico, va a agregar una mas a su n&uacute;mero de damiselas secuestradas. Luego va a imprimir "&#161;Oh Dios mio (el nombre de la damisela en espec&iacute;fico) ha sido secuestrada!"</p>
+</font>
+</td>
+</tr>
+</table>
+</div>
+<br>
+<hr>
+<br>
+<div align = center>
+<table width = "65%" border = 3 cellpadding = 10>
+<tr>
+<td>
+<font color = "#FFAA00">
+<dt>Villanos extiende la idea de Humanos.</dt>
+
+	<dd>Cada villano tiene bigote.</dd>
+	<dd>Cada villano tiene sombrero.</dd>
+	<dd>Cada villano tiene cierto aspecto.</dd>
+	<dd>Cada villano va a tener cierto grado de ebriedad.</dd>
+	<dd>Cada villano va a secuestrar cierto n&uacute;mero de damiselas.</dd>
+<br>
+<br>
+<dt>Cada villano,</dt> 
+	<dd>Va a verse malo.</dd>
+	<dd>Va a comenzar sobrio el d&iacute;a.</dd>
+	<dd>Va a comenzar el d&iacute;a sin damiselas secuestradas.</dd>
+<br>
+<br>
+<dt>tomarWhiskey</dt>
+		<dd>ebriedad se incrementa en uno</dd>
+<br>
+<br>
+<dt>queTanEbrioEstoy</dt>
+		<dd>decirle que tan ebrio estoy</dd>
+<br>
+<br>
+<dt>secuestrarDamisela (nombre)</dt>
+		<dd>agregar una al n&uacute;mero de damiselas que el villano ha secuestrado.</dd>
+		<dd>imprimir "&#161;Oh Dios mio (la damisela espec&iacute;fica) ha sido secuestrada!"</dd>
+<br>
+<br>
+
+</font>
+</td>
+</tr>
+</table>
+</div>
+<br>
+<hr>
+<br>
+
+<div align = center>
+<table width = 65% border = 3 cellpadding = 10>
+<tr>
+<td>
+<font color = red>
+
+<dt>public class Villanos extends Humanos {</dt>
+		<dd>String colorBigote;</dd>
+		<dd>String colorSombrero;</dd>
+		<dd>String aspecto;</dd>
+		<dd>int ebriedad;</dd>
+		<dd>int numeroDeDamiselas;</dd>
+		<dd>Humanos damisela;</dd>
+<br>
+<br>
+	<dt>public Villanos() {</dt>
+		<dd>aspecto = "malo";</dd>
+		<dd>ebriedad = 0;</dd>
+		<dd>numeroDeDamiselas = 0;</dd>
+	<dt>}</dt>
+<br>
+<br>
+<dt>public void tomarWhiskey() {</dt>
+		<dd>ebriedad ++;</dd>
+	<dt>}</dt>
+<br>
+<br>
+<dt>public int queTanEbrioEstoy() {</dt>
+		<dd>return ebriedad;</dd>
+	<dt>}</dt>
+<br>
+<br>
+	<dt>public void secuestrarDamisela (Humanos damisela) {</dt>
+		<dd>this.damisela = damisela;</dd>
+		<dd>numeroDeDamiselas++;</dd>
+		<dd>System.out.println("El villano ha secuestrado a " + damisela.comoTeLlamas());</dd>
+	<dt>}</dt>
+<br>
+}
+</font>
+</td>
+</tr>
+</table>
+</div>
+
+
+<br>
+<br>
+<br>
+<hr>
+<br>
+<table width = 100%>
+<tr>
+<td width = 33% >
+<a href = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/oop9.htm">
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/Back.gif" height = "38" width = "92" border = "0">
+</a>
+</td>
+<td width = "33%">
+<a href = "https://sep-alumini.github.io/sep/jon/family/jos/oop/index.html">
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/Home.gif" height = "38" width = "103" border = "0">
+</a>
+</td>
+<td width = "33%">
+<a href = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/oop10.htm">
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/Next.gif" height = "36" width = "87" border = "0">
+</a>
+</td>
+</tr>
+</table>
+</ul></ul>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<html>
+<head>
+<title>
+Java Tutorial: Don't Fear the Oop!
+</title>
+<meta name="description" content="Don't fear Java! Check out this
+painless (and even mildly entertaining) introduction.">
+<meta name="keywords" content="Java tutorial, object oriented, programming, java, tutorial">
+</head>
+<body style="background:#ffffff; background-image:url(smalletters.gif); background-repeat: repeat-y;">
+
+<ul><ul>
+
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop/littledontfear.gif" align = "right">
+<br>
+<br>
+<br>
+At this point, it might be a good idea to review what Eunice's 
+overall description of a villain looks like. None of this material is new,
+just a compilation of what we've gone over in the past few pages.
+<br>
+<hr>
+<br>
+<div align = center>
+<table width = "65%" border = 3 cellpadding = 10>
+<tr>
+<td>
+<font color = "green">
+<p>Villains are based on the idea of humans. They are identical, 
+except that they have some additional qualities, namely a mustache, 
+a hat, a certain "look", some level of drunkenness, and a certain 
+quantity of damsels in their possession. Your standard villain will look 
+mean, start the day out sober, and not yet have captured any damsels.</p>
+<p>Whenever the main plot says that a villain drinks whiskey, his level 
+of drunkedness will go up by one.</p>
+
+<p>If someone asks a villain how drunk he is, the villain will 
+	always respond with his level of drunkenness.</p>
+
+<p>If the villain is supposed to tie up a damsel, tie up the specified 
+damsel, then add one to the number of damsels he has tied up. Then 
+print out "Oh my gosh! (the specified damsel) has been tied up!"</p>
+</font>
+</td>
+</tr>
+</table>
+</div>
+<br>
+<hr>
+<br>
+<div align = center>
+<table width = "65%" border = 3 cellpadding = 10>
+<tr>
+<td>
+<font color = "#FFAA00">
+<dt>Villain extends the idea of Humans.</dt>
+
+	<dd>Every villain has a mustache.</dd>
+	<dd>Every villain has a hat.</dd>
+	<dd>Every villain has a "look".</dd>
+	<dd>Every villain will have some level of drunkenness.</dd>
+	<dd>Every villain will tie up a certain number of damsels.</dd>
+<br>
+<br>
+<dt>For a given Villain,</dt> 
+	<dd>He will look mean.</dd>
+	<dd>He will start out sober.</dd>
+	<dd>He will start the day without having any damsels tied up.</dd>
+<br>
+<br>
+<dt>drinkWhiskey</dt>
+		<dd>drunkedness increases by one</dd>
+<br>
+<br>
+<dt>howDrunkAmI</dt>
+		<dd>tell them how drunk I am </dd>
+<br>
+<br>
+<dt>tieUpDamsel (name)</dt>
+		<dd>add one to the number of damsels this villain has tied up.</dd>
+		<dd>print "Oh my Gosh! (name has been tied up!)</dd>
+<br>
+<br>
+
+</font>
+</td>
+</tr>
+</table>
+</div>
+<br>
+<hr>
+<br>
+
+<div align = center>
+<table width = 65% border = 3 cellpadding = 10>
+<tr>
+<td>
+<font color = red>
+
+<dt>public class Villain extends Humans {</dt>
+		<dd>String mustacheColor;</dd>
+		<dd>String hatColor;</dd>
+		<dd>String look;</dd>
+		<dd>int drunkenness;</dd>
+		<dd>int numberOfDamsels;</dd>
+<br>
+<br>
+	<dt>public Villain() {</dt>
+		<dd>look = "Mean";</dd>
+		<dd>drunkedness = 0;</dd>
+		<dd>numberOfDamsels = 0;</dd>
+	<dt>}</dt>
+<br>
+<br>
+<dt>public void drinkWhiskey() {</dt>
+		<dd>drunkedness ++;</dd>
+	<dt>}</dt>
+<br>
+<br>
+<dt>public int howDrunkAmI() {</dt>
+		<dd>return drunkenness;</dd>
+	<dt>}</dt>
+<br>
+<br>
+<dt>tieUpDamsel (String name) {</dt>
+		<dd>String name;</dd>
+		<dd>this.name = name;</dd>
+		<dd>tiedUpDamsels++;</dd>
+		<dd>System.out.println("The Villain has tied up " + name);</dd>
+	<dt>}</dt>
+<br>
+}
+</font>
+</td>
+</tr>
+</table>
+</div>
+
+
+<br>
+<br>
+<br>
+<hr>
+<br>
+<table width = 100%>
+<tr>
+<td width = 33% >
+<a href = "oop9.html">
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop/Back.gif" height = "38" width = "92" border = "0">
+</a>
+</td>
+<td width = "33%">
+<a href = "index.htmll">
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop/Home.gif" height = "38" width = "103" border = "0">
+</a>
+</td>
+<td width = "33%">
+<a href = "oop10.html">
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop/Next.gif" height = "36" width = "87" border = "0">
+</a>
+</td>
+</tr>
+</table>
+</ul></ul>
+</body>
+</html>

@@ -1,0 +1,47 @@
+(Message inbox:2990)
+Replied: Tue, 15 Nov 94 20:55:01 -0800
+Replied: martin@oas.Stanford.EDU
+Received: from hakone.Stanford.EDU by oas.Stanford.EDU with SMTP id AA27288
+  (5.65c/IDA-1.4.4 for jon); Tue, 15 Nov 1994 20:51:12 -0800
+Return-Path: <martin>
+Received: by hakone.Stanford.EDU id AA21069
+  (5.65c/IDA-1.4.4 for jon@oas.stanford.edu); Tue, 15 Nov 1994 20:34:32 -0800
+Date: Tue, 15 Nov 1994 20:34:32 -0800
+Message-Id: <199411160434.AA21069@hakone.Stanford.EDU>
+From: martin
+To: jon@sep.stanford.edu
+Subject: path confusion
+In-Reply-To: <199411160434.AA26671@oas.Stanford.EDU>
+References: <199411160434.AA26671@oas.Stanford.EDU>
+Reply-To: martin
+X-Mailer: GNU Emacs 19.22.2, VM 5.72 (beta)
+X-Organization: Stanford Exploration Project
+
+About PATHS
+
+
+without leading slash are always relative to the directory in which the
+	html document lives:
+	HREF="Photos/photo.gif"
+	that is, it assumes Photos to be in the same directory as the html file
+
+with    leading slash are always relative to the DocumentRoot
+	HREF="/Photos/photo.gif"
+	that is, it assumes Photos to be in /sepwww/httpd/htdocs/pub
+
+
+Do not specify: HREF="/sepwww/httpd/htdocs/pub/Photos/photo.gif"
+	because the serer really does not know about any directory 
+	above /sepwww/httpd/htdocs/pub.
+	It always thinks /sepwww/httpd/htdocs/pub is its root directory.
+
+
+Added complication:
+	some paths can be aliased in the server,
+	that is useful if directories you need to access lie outside
+	the DocumentRoot. That is only important for maintainers of the server.
+
+
+You test document is gone now, where is the new place ?
+
+

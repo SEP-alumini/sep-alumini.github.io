@@ -1,0 +1,129 @@
+
+<html>
+<head><title>Overcome Blurry Screens with JavaScript</title><meta name="Microsoft Border" content="none, default">
+</head>
+<body bgcolor="#F7EFD6" link="#993333" vlink="#666633">
+<div align="center"> 
+  <center>
+    <table border="0" width="530" cellspacing="0" cellpadding="0">
+      <tr> 
+        <td> 
+          <p><b><font size="5" face="Helvetica">Overcome Blurry Screens With JavaScript</font></b> 
+          </p>
+          <font face="Helvetica"> 
+          <p><i>April 28, 1999</i></p>
+          <p><font face="Helvetica">Television's basic technology, now over 100 
+            years old, was never meant to display the finer details of Web graphics. 
+            Because of the relatively <a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/resolution/index.html" target="_top">low 
+            resolution of a television screen</a>, text in site navigation buttons 
+            is <a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/text-readable/index.html" target="_top">frequently difficult 
+            to read</a>. This means that if your site uses navigation buttons 
+            with small embedded text, your site could be difficult to surf on 
+            a television.</font></p>
+          <font face="Helvetica"> 
+          <p> While you could avoid this problem with an extensive revision to 
+            your site's navigation graphics, such a solution may cost too much 
+            time and money. This article details a quick JavaScript fix to make 
+            your graphics "surf-worthy" rather than "squint-worthy". 
+          <p> <font size=4><b>What's Too Small?</b></font> 
+          <p> Although we can highlight specific examples, we do not yet have 
+            a way to reliably demonstrate how specific Web graphics appear when 
+            viewed on a television. The clarity of Web graphics will depend on 
+            many factors, including the quality of the television, the size of 
+            the screen, and the colors used in the image. 
+          <p> The easiest way to ensure readability on television is to use large 
+            fonts in your navigational bars. In the examples below, the navigational 
+            bar on the bottom uses a large font and remains readable even on a 
+            low-resolution television screen (See Figure 2). 
+          <p align="left"><b>Figure 1 - Navigational Bars on a Computer Monitor</b><br>
+            <Br>
+            <font face="Helvetica"><img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/mouseovers/smallAol.gif" width="284" height="26"><BR>
+            <BR>
+            </font> <img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/mouseovers/crispWB.gif" width="212" height="32">
+         <BR><BR><BR>
+          <p align="left"> <b>Figure 2 - Navigational Bars Displayed on a 17" 
+            Television</b><br>
+            <BR>
+            <img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/mouseovers/croppedFuzzy.gif" width="264" height="25"><br>
+            <br>
+            <img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/mouseovers/tvWB.gif" width="209" height="32"> 
+          <p align="left">As a crude rule of thumb, try to keep graphical text 
+            over 16 points in size to ensure legibility on a television screen. 
+            Legibility is also enhanced by bold text and high contrast between 
+            text and background. 
+          <p> <font size=4><b>JavaScript &quot;onMouseOvers&quot;</b></font>
+          <p> Since the inception of JavaScript, sites have used the "onMouseOver" 
+            function to spice up Web pages with images that change when a user 
+            moves a selection device (mouse, touchpad, or <a href="/authoring/selBox/Default.htm" target="_top">selection 
+            box</a>) over them. MouseOvers are commonly used to display status 
+            bar text in the lower left of the browser screen. 
+          <p> The status bar is prominent on the WebTV browser, and shows a page's 
+            title by default. The bar can hold approximately 35 characters and 
+            displays in the default Helvetica font. 
+          <p align="center"> <b>Figure 3 - The Status Bar on the WebTV Browser</b><br>
+            <a href="../mouseovers/" onMouseOver="self.status='This is as exciting as my day gets.';return true" onMouseOut="self.status='';return true" > 
+            <img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/mouseovers/webStatus.jpg" width="400" height="302" border="0"></a> 
+          <p> While flashing text in the status bar may seem superfluous to users 
+            viewing your site on a computer monitor, WebTV-based users can find 
+            this information a crucial addition to your Web site. If your site 
+            relies on small graphics for navigation, simply putting the link's 
+            text in the status bar can make a huge difference when your site is 
+            viewed on television. 
+          </font> 
+          <p><font size=4> <b>Adding Status Bar Messages to Your Site</b></font> 
+          </font> 
+          <p><font face="Helvetica"> Creating status bar messages is simple. The 
+            onMouseOver function can be added to image links simply by inserting 
+            a little bit of code </font><a><font face="Helvetica">in the anchor 
+            (&lt;a&gt;) tag. The code is a bit weird, so it's best to always copy 
+            it from somewhere rather than trying to recreate it each time. </font></a>
+          <a><font face="Helvetica">
+          <blockquote><code> onMouseOver="self.status='Enter Your Text Here';return 
+            true" onMouseOut="self.status='';return true" </code></blockquote>
+          For example, the image above actually uses the onMouseOver function 
+          to display a message in the status bar when the user's cursor moves 
+          over it. It uses the following code: 
+          <blockquote><code> &lt;a href="mouseovers.html" <br>
+            onMouseOver="self.status='This is as exciting as my day gets.';return 
+            true" <br>
+            onMouseOut="self.status='';return true"&gt;<br>
+            &lt;img src="webStatus.jpg" width="400" height="302" border="0"&gt;<br>
+            &lt;/a&gt; </code></blockquote>
+          Once you have added mouseovers to some of your graphical links, you 
+          may want to let WebTV-based users know that they will be able to see 
+          additional information in their status bars. You could do this by creating 
+          a simple &quot;onLoad&quot; script for your page. 
+          <blockquote><code> &lt;HTML&gt;<br>
+            &nbsp;&nbsp;&nbsp;&lt;HEAD&gt;<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;SCRIPT&gt;<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;function helloWebtv()<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if(navigator.userAgent.indexOf(&quot;WebTV&quot;) 
+            != -1)<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alert(&quot;WebTV 
+            Users: If you have trouble reading our graphics, you may find a description 
+            in the status bar on the lower left side of your screen.&quot;)<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/SCRIPT&gt;<br>
+            &nbsp;&nbsp;&nbsp;&lt;/HEAD&gt;<br>
+            &nbsp;&nbsp;&nbsp;&lt;BODY onLoad=&quot;helloWebtv()&quot><br>
+            &nbsp;&nbsp;&nbsp;&lt;/BODY&gt;<br>
+            &lt;/HTML&gt;<br>
+            </code></blockquote>
+          </font></a><font face="Helvetica"> 
+          <p>For only about fifteen minutes of work, the usability of your site 
+            on television can be dramatically improved by the inclusion of status 
+            bar mouseovers. As cross-platform solutions go, you'll find it's worth 
+            the effort. 
+          </font>
+                  <p align="left">&nbsp;</p>
+          <p align="left">&nbsp;</p>
+                 </td>
+
+      </tr>
+    </table>
+  </center>
+</div>
+
+</body>
+</html>

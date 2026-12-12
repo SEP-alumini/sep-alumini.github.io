@@ -1,0 +1,166 @@
+
+<!-- saved from url=(0056)http://sep.stanford.edu/sep/jon/family/jos/oop/oop10.htm -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>
+Tutorial Java: Não tema a POO!
+</title>
+<meta name="description" content="Don&#39;t fear Java! Check out this
+painless (and even mildly entertaining) introduction.">
+<meta name="keywords" content="Java tutorial, object oriented, programming, java, tutorial">
+<style type="text/css"></style></head>
+<body style="background:#ffffff; background-image:url(smalletters.gif); background-repeat: repeat-y;">
+
+<ul><ul>
+
+<img src="https://sep-alumini.github.io/sep/jon/family/jos/oop_por/Java%20Tutorial_%20Don%27t%20Fear%20the%20Oop%21_files/littledontfear.gif" align="right">
+<br>
+<br>
+<br>
+
+<p>Todo esse trabalho com donzelas e trens está cansando um pouco Eunice, então ela decidiu parar de trabalhar nos personagens por enquanto, e trabalhar um pouquinho na trama principal.</p>
+
+<p> Portanto, pega sua caneta e a coloca sobre a folha de papel chamada rotina principal (<b>main</b>).
+<br>
+<br>
+</p><div align="center">
+<table width="65%" border="3" cellpadding="10">
+<tbody><tr>
+<td>
+<font color="green">
+Aqui está a trama principal de Tiroteio no Bar do Oeste: Existe uma cidade chamada Sweaty Post. Sweaty Post possui dois salões, um xerife, e cinco causadores de problemas. Existe um vilão homem chamado Maurice. Maurice possui um chapéu preto, um bigode vermelho e um cavalo chamado "Beer Gut". Maurice prefere whiskey Jack Daniels. Mary é uma mulher humana. Ela tem um cavalo chamado "Midnight" e prefere seu whiskey puro. Na nossa história, Maurice começa bebendo whiskey. Então conta a todos quão bêbado está, e então captura uma mulher chamada Mary.
+</font>
+</td>
+</tr>
+</tbody></table>
+</div>
+
+<br>
+<hr>
+<br>
+<div align="center">
+<table width="65%" border="3" cellpadding="10">
+<tbody><tr>
+<td>
+<font color="#995500">
+Aqui está a trama principal de Tiroteio no Bar do Oeste;
+
+	<dt>Na novela Tiroteio;</dt>
+	<ul>	
+		<dt>Existe uma cidade chamada sweatyPost;</dt>
+			<dd>sweatyPost possui dois salões;</dd>
+			<dd>sweatyPost possui um xerife;</dd>
+			<dd>sweatyPost possui cinco causadores de problemas;</dd>
+
+		<dt>Existe um novo vilão chamado maurice;</dt>
+			<dd>maurice possui um chapéu preto;</dd>
+			<dd>maurice possui um bigode vermelho;</dd>
+			<dd>maurice é homem;</dd>
+			<dd>maurice possui um cavalo chamado "Beer Gut";</dd>
+			<dd>maurice prefere o whiskey Jack Daniels;</dd>
+
+		<dt>Existe um novo Humano chamado mary;</dt>
+			<dd>mary é uma mulher;</dd>
+			<dd>mary possui um cavalo chamado "Midnight";</dd>
+			<dd>mary prefere seu whiskey puro;</dd>
+	</ul>
+	<dd>maurice bebe algum whiskey;</dd>
+	<dd>maurice nos diz quão bêbado está;</dd>
+	<dd>maurice captura uma donzela chamada mary</dd>
+
+</font>
+</td>
+</tr>
+</tbody></table>
+</div>
+<br>
+<hr>
+<br>
+
+<div align="center">
+<table width="65%" border="3" cellpadding="10">
+<tbody><tr>
+<td>
+<font color="red">
+public class Tiroteio {
+<br>
+public static void main(String arguments[]) {
+<ul>
+		<dd>CidadeOeste sweatyPost = new CidadeOeste();</dd>
+		<ul>
+		<dd>sweatyPost.saloes = 2;</dd>
+		<dd>sweatyPost.xerifes = 1;</dd>
+		<dd>sweatyPost.causadoresdeproblemas = 5;</dd>
+		</ul>
+		<br>
+		<dd>Vilao maurice = new Vilao();</dd>
+		<ul>
+		<dd>maurice.corChapeu = "preto";</dd>
+		<dd>maurice.corBigode = "vermelho";</dd>
+		<dd>maurice.sexo = "masculino";</dd>
+		<dd>maurice.nomeCavalo = "Beer Gut";</dd>
+		<dd>maurice.preferenciaWhiskey = "Jack Daniels";</dd>
+		</ul>
+		<br>
+		<dd>Humanos mary = new Humanos();</dd>
+		<ul>
+		<dd>mary.sexo = "feminino";</dd>
+		<dd>mary.nomeCavalo = "Midnight";</dd>
+		<dd>mary.preferenciaWhiskey = "Puro";</dd>
+		<dd>mary.nome = "Mary";</dd>
+		</ul>
+		<br>
+		<dd>maurice.beberWhiskey();</dd>
+		<dd>System.out.println(maurice.quaoBebadoEstou());</dd>
+		<dd>maurice.capturarDonzela(mary);</dd>
+</ul>
+}
+<br>
+}
+</font>
+</td>
+</tr>
+</tbody></table>
+</div>
+<br>
+<br>
+"Este é o livro dela?", você se pergunta. "Dez penosas páginas de texto amarelo para isso?"<p></p>
+<p>Então o que há de tão especial sobre essa trama? Bem, não é tudo o que se passa na trama principal, mas sim tudo o que acontece atrás das cenas. Quando Eunice criou a cidade Sweaty Post, ela criou (<b>instanciou</b>) um <b>objeto</b> do tipo cidadeOeste. Esse objeto possuía todas as características de uma cidade do oeste padrão (você se lembra dos fichários?). O mesmo acontece com o objeto Maurice e o (me perdoem por isso) objeto Mary. Enquanto alguns traços desses objetos foram especificados no momento da criação dos mesmos, a maioria de seus traços foram especificados nos fichários, ou classes. Isso permitiu a Eunice dizer muito, ao mesmo tempo que só dizia um pouco em sua rotina principal (<b>main</b>).</p>
+
+
+<p> Então a trama principal de Eunice (rotina) resultou ser somente uma coleção de referências a objetos, que por sua vez, são referências a classes. Isto é, usando metáforas novamente, federalismo literário, com tudo sendo tratado no menor nível de detalhe.
+</p>
+
+<p>Então quais são os benefícios disso? Bem, imagine que  em vez de uma página, o editor de Eunice quisesse um livro de quinhentas páginas. Ou digamos que Eunice decida que o vilão não deveria ser tão cruel. Em vez de voltar à trabalhos tarefa de trocar todas as instâncias de Maurice comendo gatos e enganando velhinhos (ou qualquer outra coisa que pessoas más fazem), Eunice somente necessitaria fazer algumas mudanças no objeto Maurice no momento da instanciação. Ou ela poderia mudar a classe Vilão para ser mais amigável. Ou ela ainda poderia criar uma *nova* classe chamada VilaoAmigavel com alguns aspectos do personagem de Samuel L. Jackson em Pulp Fiction. Ela possui muitas opções; o ponto é que ela só necessita fazer as mudanças em um único lugar.
+
+</p><p>Mas essa não é a única razão para Eunice escrever seus livros em Java. Ela tem uma clara ideia para o futuro dos livro de Velho Oeste. Ela vê interatividade. E se, em vez de ser limitada à paginas, seus personagens vivessem em objetos e classes, Eunice seria livre para criar uma Sweaty post virtual. Leitores (em sua página web) poderiam solicitar suas próprias ações e seus personagens poderiam responder de muitas maneiras, de acordo com o que está escrito em suas classes. Usando Java, Eunice poderia finalmente trazer o Velho Oeste de volta a vida. E tenho certeza que ela não é a única anseiando pelos dias de latrinas, sangue e poeria.</p>
+
+<h2>Então, quem é o nosso amigo editor?</h2>
+Você viu diversas referências ao editor de Eunice em Nova York. Quem é esse camarada? Bem, ele conhece o mundo do Velho Oeste por dentro e por fora, e sabe que certas coisas apenas não funcionam em um bom livro de Velho Oeste. É por isso que ele pega todos os manuscritos de Eunice, os lê e logo retorna os mesmos com todos os erros que ela cometeu (lembre-se, nós dissemos que ele era um pouco meticuloso). No computador, ele é chamado de <b>compilador</b>. Todos os programas em Java, devem ser <b>compilados</b> antes que possam ser executados. O compilador irá pacientemente (e repetidamente) dizer a você tudo o que você fez errado. E então você irá corrigir tais erros e compilar o código novamente. E bem, assim é a vida literária.<p></p>
+<br>
+<br>
+<br>
+<hr>
+<br>
+<table width="100%">
+<tbody><tr>
+<td width="33%">
+<a href="https://sep-alumini.github.io/sep/jon/family/jos/oop_por/oop95.htm">
+<img src="https://sep-alumini.github.io/sep/jon/family/jos/oop_por/Java%20Tutorial_%20Don%27t%20Fear%20the%20Oop%21_files/Back.gif" height="38" width="110" border="0">
+</a>
+</td>
+<td width="33%">
+<a href="http://sep.stanford.edu/sep/jon/family/jos/oop/index.htm.">
+<img src="https://sep-alumini.github.io/sep/jon/family/jos/oop_por/Java%20Tutorial_%20Don%27t%20Fear%20the%20Oop%21_files/Home.gif" height="38" width="103" border="0">
+</a>
+</td>
+<td width="33%">
+<a href="https://sep-alumini.github.io/sep/jon/family/jos/oop_por/oop11.htm">
+<img src="https://sep-alumini.github.io/sep/jon/family/jos/oop_por/Java%20Tutorial_%20Don%27t%20Fear%20the%20Oop%21_files/Next.gif" height="36" width="110" border="0">
+</a>
+</td>
+</tr>
+</tbody></table>
+</ul></ul>
+
+
+</body></html>

@@ -1,0 +1,40 @@
+<font face=sans-serif>
+
+<head>
+<script><!--
+  var pic1 = new Image;  pic1.src = "pic/thesix.jpg";
+  var pic2 = new Image;  pic2.src = "pic/thesix2.jpg";
+
+  var myImages = new Array( pic1.src,
+  			    pic2.src )
+	var i = 0
+	var n = 2
+	function cycle() {
+		if( document.images) {
+			i=i+1
+			if( i == n) {
+				i = 0
+			}
+			document.sushi.src = myImages[i]
+			setTimeout("cycle()", 4 * 400)
+		}
+	}
+  //-->
+</script>
+</head>
+
+<body bgcolor="#ffccff" onload="cycle()">
+
+<img name="sushi" src="https://sep-alumini.github.io/sep/jon/family/jos/pic/thesix.jpg" width="551" height="410"
+	Xalt="Image will take a few moments to load">
+
+<p>
+Jos pointing at his friend and film director Yun.
+From left to right
+are Paul Rybicki, Jos, Jet Villavicencio,
+Lisa Lee,
+Yun,
+and Neal Tucker.
+
+</body>
+

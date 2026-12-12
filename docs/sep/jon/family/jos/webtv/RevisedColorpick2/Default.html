@@ -1,0 +1,45 @@
+<html>
+<head>
+<title>WebTV LEV ColorPicker</title>
+</head>
+<script><!--
+if (navigator.appName.indexOf('WebTV') == -1) //It's not WebTV
+{
+document.write("<frameset rows='30%,*' frameborder='0' border='0' framespacing='0'>");
+document.write("<frameset cols='25%, 50%' frameborder='0' border='0' framespacing='0'>");
+document.write("<frame src='jsFunk208.html' name='formFrame' scrolling='auto' marginwidth='8' marginheight='8'>");
+document.write("<frame src='selectionBoxes.html' name='selBoxes' scrolling='auto' marginwidth='8' marginheight='8'>");
+document.write("</frameset>");
+document.write("<frameset  cols='50%,*' frameborder='3' framespacing='0'>");
+document.write("<frame src='theirColor.html' name='theirColor' scrolling='auto' marginwidth='6' marginheight='8'>");
+document.write("<frame src='tvColor.html' name='tvColor' scrolling='auto' marginwidth='6' marginheight='8'>");
+document.write("</frameset>");
+document.write("</frameset>");
+}
+else //It is WebTV
+{
+document.write("<frameset rows='115, *' frameborder='0' border='0' framespacing='0'>");
+document.write("<frameset cols='25%, 50%' frameborder='0' border='0' framespacing='0'>");
+document.write("<frame height=200 src='jsFunk207.html' name='formFrame' scrolling='auto' marginwidth='8' marginheight='8'>");
+document.write("<frame height=200 src='selectionBoxes.html' name='selBoxes' scrolling='auto' marginwidth='8' marginheight='8'>");
+document.write("</frameset>");
+document.write("<frameset  cols='50%,50%' frameborder='3' framespacing='0'>");
+document.write("<frame src='theirColor.html' name='theirColor'>");
+document.write("<frame src='tvColor.html' name='tvColor'>");
+document.write("</frameset>");
+document.write("</frameset>");
+}
+//-->
+</script>
+  <noframes>
+
+  <body>
+  Sorry, you need to have a frames-capable browser in order for this to work.
+  </body>
+  </noframes>
+</html>
+
+
+
+
+

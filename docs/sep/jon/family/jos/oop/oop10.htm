@@ -1,0 +1,200 @@
+<html>
+<head>
+<title>
+Java Tutorial: Don't Fear the Oop!
+</title>
+<meta name="description" content="Don't fear Java! Check out this
+painless (and even mildly entertaining) introduction.">
+<meta name="keywords" content="Java tutorial, object oriented, programming, java, tutorial">
+</head>
+<body style="background:#ffffff; background-image:url(smalletters.gif); background-repeat: repeat-y;">
+
+<ul><ul>
+
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop/littledontfear.gif" align = "right">
+<br>
+<br>
+<br>
+
+<p>All this work with damsels and trains is making Eunice feel a 
+bit run down, so she decides to stop working on her characters for a 
+little while, and to work a bit on the main plot. </p>
+
+<p> Accordingly, she sets her pen to the sheet of paper labeled <b> main routine</b>.
+<br>
+<br>
+<div align = center>
+<table width = "65%" border = 3 cellpadding = 10>
+<tr>
+<td>
+<font color = "green">
+Here is the main plot of the Gunfight at the Old West Saloon: There is a Western Town called 
+Sweaty Post. Sweaty Post has two saloons, one sheriff, and five troublemakers. There is a 
+male villain named Maurice. Maurice has a black hat, a red mustache, and a horse named 
+"Beer Gut". Maurice prefers Jack Daniels whiskey. Mary is a female human. She has a horse
+named "Midnight" and she prefers her whiskey straight. In our story, Maurice starts out
+by drinking whiskey. He then lets everyone know how drunk he is, and then ties up a woman
+named Mary.
+</font>
+</td>
+</tr>
+</table>
+</div>
+
+<br>
+<hr>
+<br>
+<div align = center>
+<table width = "65%" border = 3 cellpadding = 10>
+<tr>
+<td>
+<font color = "#995500">
+Here is the main plot of Gunfight at the Old West Saloon; 
+	<dt>In the novel Gunfight;</dt>
+	<ul>	
+		<dt>There is a town called sweatyPost;</dt>
+			<dd>sweatyPost has two saloons;</dd>
+			<dd>sweatyPost has one sheriff;</dd>
+			<dd>sweatyPost has five troublemakers;</dd>
+
+		<dt>There is a new villain named maurice;</dt>
+			<dd>maurice has a black hat;</dd>
+			<dd>maurice has a red mustache;</dd>
+			<dd>maurice is male;</dd>
+			<dd>maurice has a horse named "Beer Gut";</dd>
+			<dd>maurice prefers Jack Daniels whiskey;</dd>
+
+		<dt>There is a new Human named Mary;</dt>
+			<dd>mary is female;</dd>
+			<dd>mary has a horse named "Midnight";</dd>
+			<dd>mary prefers her whiskey straight;</dd>
+	</ul>
+	<dd>maurice drinks some whiskey;</dd>
+	<dd>maurice tells us how drunk he is;</dd>
+	<dd>maurice ties up a damsel named Mary</dd>
+
+</font>
+</td>
+</tr>
+</table>
+</div>
+<br>
+<hr>
+<br>
+
+<div align = center>
+<table width = 65% border = 3 cellpadding = 10>
+<tr>
+<td>
+<font color = red>
+public class Gunfight {
+<br>
+public static void main(String arguments[]) {
+<ul>
+		<dd>WesternTown sweatyPost = new WesternTown();</dd>
+		<ul>
+		<dd>sweatyPost.saloons = 2;</dd>
+		<dd>sweatyPost.sheriffs = 1;</dd>
+		<dd>sweatyPost.troublemakers = 5;</dd>
+		</ul>
+		<br>
+		<dd>Villains maurice = new Villains();</dd>
+		<ul>
+		<dd>maurice.hatColor = "black";</dd>
+		<dd>maurice.mustacheColor = "red";</dd>
+		<dd>maurice.sex = "Male";</dd>
+		<dd>maurice.horseName = "Beer Gut";</dd>
+		<dd>maurice.whiskeyPreference = "Jack Daniels";</dd>
+		</ul>
+		<br>
+		<dd>Humans mary = new Humans();</dd>
+		<ul>
+		<dd>mary.sex = "female";</dd>
+		<dd>mary.horseName = "Midnight";</dd>
+		<dd>mary.whiskeyPreference = "Straight";</dd>
+		<dd>mary.name = "Mary";</dd>
+		</ul>
+		<br>
+		<dd>maurice.drinkWhiskey();</dd>
+		<dd>System.out.println(maurice.howDrunkAmI());</dd>
+		<dd>maurice.tieUpDamsel(mary);</dd>
+</ul>
+}
+<br>
+}
+</font>
+</td>
+</tr>
+</table>
+</div>
+<br>
+<br>
+
+"That's her book?" you ask yourself. "Ten pages of slogging through ugly yellow text for
+this?"</p>
+<p>So what is so special about this plot? Well, it's not everything that's happening in the 
+main routine, but rather everything that happens behind the scenes. When Eunice created
+that town called Sweaty Post, she created (<b>instantiated</b>) an <b>object</b> of type Western
+Town. This object had all the characteristics of a standard Western Town (do you remember
+the binders?) The same thing goes for the Maurice object and the (pardon me for this) 
+Mary object. While some of the traits of these objects were specified at the time of creation, most of
+their traits were specified back in the binders, or classes. This allowed Eunice to
+say a good deal while only saying a little bit in her <b> main routine</b>.</p>
+
+
+<p> So Eunice's main plot (routine) turns out to be nothing more than a collection of 
+references to objects, which in turn are references to classes. It is, to mix metaphors again,
+literary federalism, with everything being dealt with at the lowest level possible.</p>
+
+<p> So what are the benefits of this? Well, imagine that instead of one page, Eunice's editor wanted a book of
+ five hundred pages. Or let's say that Eunice decided that Maurice the villain
+shouldn't be so cruel. Instead of going back and laboriously changing all her instances of
+Maurice eating kittens and tripping old people (or whatever it is that bad folks do), Eunice
+could just make some changes to the Maurice object at the time of instantiation. Or she
+could change the Villain class to be friendlier. Or she could even create a *new* class, 
+called FriendlyVillain with some aspects of the Samuel L. Jackson character in Pulp Fiction.
+She's got a lot of options; the point is that she only needs to make the changes in one place.
+
+<p>But that's not Eunice's only reason for writing her books in Java. She has a keen idea
+for the future of Westerns. She sees interactivity. And if, instead of being bound in pages,
+her characters live in objects and classes, Eunice is free to create a Virtual Sweaty Post. 
+Readers (on her website) could be prompted for their own actions and her characters could
+respond in a variety of ways, according to what was written in their classes. Using Java,
+Eunice could finally bring the Old West back to life. And hey, I'm sure she's not the only
+one yearning for the days of outhouses, blood, and dust.</p>
+
+<h2>So who is this editor fellow?</h2>
+You've seen many references to Eunice's editor in New York. Who is this fellow? Well, he
+knows the world of Westerns in and out, and he knows that certain things will just not
+work in a good Western. That is why her editor takes all of Eunice's scripts, reads them, and then returns them with all the errors that she
+has made (remember, we said that he was a bit persnickety). On the computer, this is
+called a <b>compiler.</b> All Java programs must be <b>compiled</b> before they can be run. The compiler
+will patiently (and repeatedly) tell you everything that you did wrong. And then you
+get to go back and do it again. Hey, that's the literary life.</p>
+<br>
+<br>
+<br>
+<hr>
+<br>
+<table width = 100%>
+<tr>
+<td width = 33% >
+<a href = "https://sep-alumini.github.io/sep/jon/family/jos/oop/oop9.htm">
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop/Back.gif" height = "38" width = "92" border = "0">
+</a>
+</td>
+<td width = "33%">
+<a href = "index.htm.">
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop/Home.gif" height = "38" width = "103" border = "0">
+</a>
+</td>
+<td width = "33%">
+<a href = "https://sep-alumini.github.io/sep/jon/family/jos/oop/oop11.htm">
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop/Next.gif" height = "36" width = "87" border = "0">
+</a>
+</td>
+</tr>
+</table>
+</ul></ul>
+</body>
+</html>

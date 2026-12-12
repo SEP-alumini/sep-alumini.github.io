@@ -1,0 +1,362 @@
+
+<HTML>
+
+<HEAD>
+<TITLE>WebTV Development Checklist</TITLE>
+<!--By Jos Claerbout-->
+<META NAME="GENERATOR" CONTENT="Microsoft FrontPage 4.0">
+<META NAME="ProgId" CONTENT="FrontPage.Editor.Document">
+</HEAD>
+
+<BODY BGCOLOR="#F7EFD6" LINK="#993333" VLINK="#666633">
+
+<DIV ALIGN="center">
+
+     <TABLE WIDTH="530" BORDER="0">
+          <TR>
+               <TD><FONT FACE="Helvetica" SIZE="5"><STRONG><A NAME="top"></A>WebTV
+                    Development Checklist</STRONG></FONT>
+                    <P><FONT FACE="Helvetica"><EM>July 26, 1999</EM></FONT></P>
+                    <P><FONT FACE="Helvetica">The WebTV Development Checklist
+                    will help you build Web pages for the WebTV system. Use the
+                    checklist as a way to make sure your site functions well on
+                    WebTV, or to build a site that appeals specifically to the
+                    WebTV audience.</FONT></P>
+                    <UL>
+                         <IMG SRC="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/checklist/check_3.gif" ALT BORDER="0" width="16" height="19"><FONT FACE="helvetica">&nbsp;
+                         <A HREF="#webtvViewer">Test your pages with the WebTV
+                         Viewer</A><BR>
+                         <IMG SRC="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/checklist/check_3.gif" ALT BORDER="0" width="16" height="19">&nbsp; <A HREF="#screenDimensions">Make
+                         content displayable within 544 horizontal pixels</A><BR>
+                         <IMG SRC="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/checklist/check_3.gif" ALT BORDER="0" width="16" height="19"><FONT FACE="helvetica">&nbsp;
+                         <A HREF="#screenSharpness">Avoid small text in graphics</A><BR>
+                         <IMG SRC="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/checklist/check_3.gif" ALT BORDER="0" width="16" height="19">&nbsp; <FONT FACE="helvetica"><A HREF="#fileFormats">Use
+                         supported code and file formats</A></FONT><BR>
+                         <IMG SRC="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/checklist/check_3.gif" ALT BORDER="0" width="16" height="19">&nbsp; <A HREF="#pageTitles"><FONT FACE="Helvetica">Keep
+                         page titles short and descriptive</FONT></A><B><FONT SIZE="4" FACE="Helvetica"></FONT></B><BR>
+                         <IMG SRC="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/checklist/check_3.gif" ALT BORDER="0" width="16" height="19"><FONT FACE="helvetica">&nbsp;
+                         <A HREF="#text">Write concise text</A><BR>
+                         <IMG SRC="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/checklist/check_3.gif" ALT BORDER="0" width="16" height="19"><FONT FACE="helvetica">&nbsp;
+                         <A HREF="#colors">Use TV-friendly colors</A><BR>
+                         <IMG SRC="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/checklist/check_3.gif" ALT BORDER="0" width="16" height="19"><FONT FACE="helvetica">&nbsp;
+                         <A HREF="#tablesAndFrames">Avoid complex tables or
+                         frames</A><BR>
+                         <IMG SRC="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/checklist/check_3.gif" ALT BORDER="0" width="16" height="19">&nbsp; <FONT FACE="helvetica"><A HREF="#forms">Simplify
+                         forms</A></FONT><BR>
+                         <IMG SRC="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/checklist/check_3.gif" ALT BORDER="0" width="16" height="19"><FONT FACE="helvetica">&nbsp;
+                         <A HREF="#imaps"><FONT FACE="Helvetica">Don?t use
+                         server-side or irregular area </FONT><FONT FACE="helvetica"><FONT FACE="Helvetica">image
+                         maps</FONT></FONT></A><BR>
+                         <IMG SRC="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/checklist/check_3.gif" ALT BORDER="0" width="16" height="19"><FONT FACE="helvetica">&nbsp;
+                         <A HREF="#pageSizes">Create pages smaller than 250K</A><BR>
+                         <IMG SRC="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/checklist/check_3.gif" ALT BORDER="0" width="16" height="19"><FONT FACE="helvetica">&nbsp;
+                         <A HREF="#testReal">Test on a real WebTV system</A>
+                         </UL>
+                         <P><B><FONT SIZE="4"><A NAME="webtvViewer"></A></FONT></B><FONT FACE="helvetica" SIZE="4"><B>Test
+                         your pages with the WebTV Viewer</B></FONT><FONT FACE="helvetica"><B></B></FONT></P>
+                         <P><FONT FACE="helvetica"><FONT FACE="Helvetica" SIZE="3">The
+                         <A HREF="../tools/viewer/Default.htm" TARGET="_top">WebTV
+                         Viewer</A> is a free program for your PC or Macintosh
+                         that enables you browse the Web in much the same way as
+                         a WebTV user. The WebTV Viewer reproduces layout
+                         changes caused by the way WebTV displays your pages,
+                         such as narrowing of graphics and tables to the WebTV
+                         screen width of 544 pixels. However, the WebTV Viewer
+                         doesn?t reproduce the <A HREF="#screenSharpness">blurring
+                         effect of a TV screen</A>, or its treatment of <A HREF="#colors">color</A>.
+                         Use the WebTV Viewer to check your Web site for layout
+                         problems and to preview your Web pages under
+                         development. You can <A HREF="../tools/viewer/instructions/Default.htm" TARGET="_top">read
+                         all about</A> the WebTV Viewer or <A HREF="../tools/viewer/Default.htm" TARGET="_top">download</A>
+                         it for free.</FONT></FONT></P>
+                         <P><FONT FACE="Helvetica" SIZE="2"><A HREF="#top">Back
+                         to the top</A></FONT></P>
+                         <P><B><FONT SIZE="4" FACE="Helvetica"><A NAME="screenDimensions"></A></FONT><FONT FACE="Helvetica" SIZE="4">Make
+                         content displayable within 544 horizontal pixels</FONT></B></P>
+                         <P><FONT FACE="Helvetica">All WebTV-based systems in
+                         North America and Japan (both use the NTSC television
+                         standard) display Web pages in a fixed 544 x 372 screen
+                         space. Pages may scroll vertically, but not
+                         horizontally. Pages that are wider than 544 pixels will
+                         be scaled to fit that width. For more details on screen
+                         size, read <A HREF="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/resolution/Default.htm" TARGET="_top">What
+                         is the Resolution of a Television Screen?</A></FONT></P>
+                         <P><FONT FACE="Helvetica">Knowing these size boundaries
+                         gives you near-total control over where elements will
+                         appear on the page. While users have no trouble
+                         scrolling through a long page, you may want to try to
+                         make short pages fit the 372 pixel boundary. It can be
+                         frustrating to scroll down to find only an extra
+                         sentence or two for your trouble.</FONT></P>
+                         <P><FONT FACE="Helvetica">If you want every last pixel
+                         of screen space for your site, you can eliminate the
+                         small buffer the WebTV browser places around all pages
+                         by default. You can achieve a total screen size of 560
+                         x 384 pixels by including the attributes </FONT><CODE>hspace=0</CODE><FONT FACE="Helvetica">
+                         and </FONT><CODE>vspace=0</CODE><FONT FACE="Helvetica">
+                         in the </FONT><CODE>&lt;body&gt;</CODE><FONT FACE="Helvetica">
+                         tag. However, <B>be very careful</B> that you don't
+                         place any links by the edges of your page, as the <A HREF="../../authoring/selBox/Default.htm" TARGET="_top">WebTV
+                         browser selection box </A>will only be able to surround
+                         the link on three sides. Although this will not harm
+                         the functionality of your pages, it will certainly harm
+                         their appearance.
+                         <P><FONT FACE="Helvetica" SIZE="2"><A HREF="#top">Back
+                         to the top</A></FONT></P>
+                         <A NAME="screenSharpness"></A><FONT SIZE="4" FACE="Helvetica"><B>Avoid
+                         small text in graphics</B></FONT>
+                         <P><FONT FACE="Helvetica">Traditional television
+                         technology is over 100 years old, and can show its age
+                         when used to display Web pages. The display of a
+                         television screen is simply <A HREF="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/resolution/Default.htm" TARGET="_top">not
+                         as crisp</A> as computer monitors. This will not make
+                         much difference when displaying ASCII text or images,
+                         but can be crucial when displaying navigational buttons
+                         on a Web page.</FONT></P>
+                         <P><FONT FACE="Helvetica">As a crude rule of thumb, try
+                         to keep graphical text over 16 points in size to ensure
+                         legibility on a television screen. Legibility is also
+                         enhanced by bold text and high contrast between text
+                         and background color. Be sure to test your pages on a
+                         real WebTV system, and, to really cover all of your
+                         bases, use <A HREF="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/mouseovers/Default.htm" TARGET="_top">mouseovers
+                         on crucial navigational elements</A>.</FONT></P>
+                         <P><FONT FACE="Helvetica" SIZE="2"><A HREF="#top">Back
+                         to the top</A></FONT></P>
+                         <P><A NAME="fileFormats"></A><FONT FACE="helvetica"><B><FONT SIZE="4">Use
+                         supported code and file formats</FONT></B></FONT><FONT FACE="Helvetica"></FONT></P>
+                         <FONT FACE="Helvetica">
+                         <P><FONT FACE="helvetica">The most important part of
+                         designing any page is ensuring that your users will
+                         actually be able to read and use the content on your
+                         site. Check out <A HREF="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/faq/Default.htm" TARGET="_top">Does
+                         WebTV Support ...</A> for specifics on supported image
+                         and audio types, as well as our <A HREF="../../authoring/Default.htm" TARGET="_top">Authoring</A>
+                         page for specifics on <A HREF="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/html/Default.htm" TARGET="_top">HTML</A>,
+                         <A HREF="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/javascript/javascript.htm">JavaScript</A>,
+                         and <A HREF="../../authoring/Default.htm" TARGET="_top">more</A>.
+                         WebTV users do not have any way to download and read
+                         Microsoft Word or Adobe Acrobat files, so try to make
+                         your content viewable in a supported Web format
+                         instead.</FONT></P>
+                         <P><FONT FACE="Helvetica">If you're designing pages
+                         specifically for WebTV browsers, you will want to learn
+                         WebTV-specific code that can enhance your pages. Our <A HREF="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/html/Default.htm" TARGET="_top">HTML
+                         Reference Guide</A> contains a list of <A HREF="../../authoring/html/WebTV_Extensions.html" TARGET="_self">WebTV-specific
+                         HTML tags and attributes</A>. You can, for instance,
+                         use gradient colors in tables to create stunning
+                         backgrounds for your pages. Or, experiment with the
+                         &quot;transparency&quot; attribute of the image tag to
+                         alter the appearance of your images right on the Web
+                         page. With a few minutes of experimenting, you'll find
+                         you can easily create pages that look great in the
+                         WebTV browser.</FONT></P>
+                         </FONT>
+                         <P><FONT FACE="Helvetica" SIZE="2"><A HREF="#top">Back
+                         to the top</A></FONT></P>
+                         <P><A NAME="pageTitles"></A><B><FONT SIZE="4" FACE="Helvetica">Keep
+                         page titles short and descriptive</FONT><FONT SIZE="4"></FONT><FONT FACE="Helvetica"></FONT></B></P>
+                         <FONT FACE="Helvetica">
+                         <P><FONT FACE="helvetica">The title for your page that
+                         you enter in the <CODE>&lt;title&gt;</CODE> tags of
+                         your document is some of the most important text that
+                         you will write on your site - construct page titles
+                         carefully. Your page's title will be visible in many
+                         different parts of the WebTV browser interface, and the
+                         number of characters shown will depend on context. The
+                         numbers below are approximate, since the WebTV browser
+                         uses a proportional font:</P>
+                         <UL>
+                              <LI><FONT FACE="helvetica">12 characters of a
+                                   page's title are visible in the <B>recent</B>
+                                   panel.<BR>
+                                   <LI><FONT FACE="helvetica">20 characters of a
+                                        page's title are visible in the <B>contacting
+                                        publisher</B> panel (shown when the
+                                        browser is going to a new page).<BR>
+                                        <LI><FONT FACE="helvetica">25 characters
+                                             of a page's title are visible from
+                                             the <B>favorites</B> screen.<BR>
+                                             <LI><FONT FACE="helvetica">35
+                                                  characters of a page's title
+                                                  are visible in the WebTV
+                                                  browser's <B>status bar</B>.</FONT><BR>
+                                             <LI><FONT FACE="helvetica"><FONT FACE="helvetica">Over
+                                                  100 characters of a page's
+                                                  title are visible in the <B>info</B>
+                                                  panel of the WebTV browser.</FONT>
+                                             </UL>
+                                             <P><FONT FACE="helvetica">You
+                                             should not use these numbers to try
+                                             to create a title of an exact
+                                             number of characters. Rather,
+                                             create your title so that the most
+                                             relevant and distinguishing
+                                             information is in the first 12 - 20
+                                             characters, and try to avoid titles
+                                             longer than 35 characters.</FONT></P>
+                                        </FONT>
+                                        <P><FONT FACE="Helvetica" SIZE="2"><A HREF="#top">Back
+                                        to the top</A></FONT><FONT FACE="Helvetica"></FONT></P>
+                                        <FONT FACE="Helvetica">
+                                        <P><FONT FACE="Helvetica" SIZE="4"><B><A NAME="text"></A></B></FONT><FONT FACE="helvetica" SIZE="4"><B>Write
+                                        concise text</B></FONT><FONT FACE="helvetica"><B></B></FONT></P>
+                                        </FONT>
+                                        <P><FONT FACE="helvetica">The default
+                                        font for WebTV users is Helvetica,
+                                        approximately 18 points in size.
+                                        Although most users do not bother, this
+                                        default size can be changed to
+                                        &quot;small&quot; or &quot;large&quot;
+                                        depending on preferences. The only other
+                                        font available is Monaco, which is used
+                                        as a fixed-width font for tags that
+                                        require one, such as </FONT><CODE>&lt;code&gt;</CODE><FONT FACE="helvetica">.</FONT></P>
+                                        <P><FONT FACE="helvetica">Due to the
+                                        smaller screen resolution and larger
+                                        font size, less text fits on a
+                                        television screen than a computer
+                                        monitor. This makes it even more
+                                        important to be concise when creating
+                                        content. Break large paragraphs up into
+                                        groupings of no more than two or three
+                                        sentences. Avoid small text sizes in
+                                        HTML or embedded in graphics. For more
+                                        details on this topic, read <A HREF="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/text-readable/Default.htm" TARGET="_top">Making
+                                        Text Readable on Television</A>.</FONT></P>
+                                        <P><FONT FACE="Helvetica" SIZE="2"><A HREF="#top">Back
+                                        to the top</A></FONT></P>
+                                        <P><FONT FACE="helvetica"><FONT FACE="helvetica"><A NAME="colors"></A><FONT FACE="Helvetica" SIZE="4"><B>Use
+                                        TV-friendly colors</B></FONT></FONT></FONT><FONT FACE="helvetica"><FONT FACE="helvetica"><FONT FACE="Helvetica"><FONT FACE="Helvetica"></FONT></FONT></FONT></FONT></P>
+                                        <FONT FACE="helvetica"><FONT FACE="helvetica"><FONT FACE="Helvetica"><FONT FACE="Helvetica">
+                                        <P>An NTSC television displays colors
+                                        differently than a computer monitor. No
+                                        color will ever dither, meaning you have
+                                        millions of colors to work with, rather
+                                        than just the 216 in the browser-safe
+                                        palette. That said, certain types of
+                                        colors should be avoided. Although full
+                                        white and red backgrounds are used on
+                                        many home pages, they may not look good
+                                        on a TV screen. Consider a dark
+                                        background with light text for best
+                                        readability on television. Read our
+                                        article <A HREF="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/satcolor/Default.htm" TARGET="_top">Avoiding
+                                        Color Distortion on Television</A> for
+                                        more details. Again, testing with a real
+                                        WebTV system is the only way to really
+                                        know how your visitors will feel about
+                                        your color choices.</P>
+                                        </FONT></FONT></FONT></FONT>
+                                        <P><FONT FACE="Helvetica" SIZE="2"><A HREF="#top">Back
+                                        to the top</A></FONT></P>
+                                        <P><FONT FACE="helvetica"><FONT FACE="helvetica"><FONT FACE="Helvetica"><A NAME="tablesAndFrames"></A></FONT><FONT FACE="helvetica"><B><FONT SIZE="4">Avoid
+                                        complex tables or frames</FONT></B></FONT></FONT></FONT></P>
+                                        <FONT FACE="helvetica"><FONT FACE="helvetica"><FONT FACE="Helvetica"><FONT FACE="Helvetica">
+                                        <P>The WebTV browser <A HREF="../../authoring/frames/Default.htm" TARGET="_top">converts
+                                        frames into tables </A><FONT FACE="Helvetica">,
+                                        so design considerations are similar.
+                                        Avoid narrow columns. While columns of
+                                        text set to 25% width may be very
+                                        attractive on a large computer monitor,
+                                        the large font of a WebTV browser may
+                                        only allow a few words per line.</FONT></P>
+                                        <P>If you are using a large (over 600
+                                        pixels wide) table for either data or to
+                                        splice images together, make sure you
+                                        read our article, <A HREF="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/splice/Default.htm" TARGET="_top">Making
+                                        Spliced Images Work</A>.</P>
+                                        </FONT></FONT></FONT></FONT>
+                                        <P><FONT FACE="Helvetica" SIZE="2"><A HREF="#top">Back
+                                        to the top</A></FONT></P>
+                                        <P><FONT FACE="Helvetica"><A NAME="forms"></A><STRONG><FONT FACE="Helvetica" SIZE="4">Simplify
+                                        forms</FONT></STRONG></FONT></P>
+                                        <P><FONT FACE="helvetica"><FONT FACE="helvetica"><FONT FACE="Helvetica"><FONT FACE="Helvetica">Keep
+                                        forms simple. The WebTV browser can be
+                                        confused by extraneous or bizarre code,
+                                        and WebTV users can be confused by
+                                        complicated or inconsistent forms. To
+                                        ensure that your forms can be used by a
+                                        WebTV <I>browser</I>, test them on the <A HREF="../tools/viewer/Default.htm" TARGET="_top">WebTV
+                                        Viewer</A>, and read <A HREF="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/forms/Default.htm" TARGET="_top">Function
+                                        Follows Form</A>. To ensure that your
+                                        forms can be used by a WebTV <I>user, </I>avoid
+                                        long pull-down menus (tedious to use)
+                                        and long values on buttons (they may get
+                                        truncated).</FONT></FONT></FONT></FONT></P>
+                                        <FONT FACE="helvetica"><FONT FACE="helvetica"><FONT FACE="Helvetica"><FONT FACE="Helvetica">
+                                        <P>Once your forms are working properly,
+                                        you can tailor them to your site's
+                                        appearance by changing their color. Read
+                                        <A HREF="../../authoring/html/WebTV_Extensions.html" TARGET="_self">WebTV-Specific
+                                        Tags and Attributes</A> for more info.</P>
+                                        </FONT></FONT></FONT></FONT>
+                                        <P><FONT FACE="Helvetica" SIZE="2"><A HREF="#top">Back
+                                        to the top</A></FONT></P>
+                                        <P><FONT FACE="helvetica"><B><FONT FACE="Helvetica" SIZE="4"><A NAME="imaps"></A>Don?t
+                                        use server-side or irregular area </FONT><FONT FACE="helvetica"><B><FONT FACE="Helvetica" SIZE="4">image
+                                        maps</FONT></B></FONT></B></FONT></P>
+                                        <P><FONT FACE="helvetica" SIZE="3">WebTV
+                                        users employ a <A HREF="../../authoring/selBox/Default.htm" TARGET="_top">selection
+                                        box</A> to surf the Web. While this
+                                        selection box will work seamlessly on
+                                        client-side image maps with rectangular
+                                        hot spots, any other type of image map
+                                        can be incovenient to use. Read our
+                                        article on <A HREF="../../authoring/imaps/Default.htm" TARGET="_top">Seamless
+                                        Image Maps</A> for more details on this
+                                        topic.</FONT></P>
+                                        <P><FONT FACE="Helvetica" SIZE="2"><A HREF="#top">Back
+                                        to the top</A></FONT></P>
+                                        <P><FONT FACE="helvetica"><FONT FACE="helvetica"><FONT FACE="Helvetica"><A NAME="pageSizes"></A></FONT><FONT FACE="helvetica"><B><FONT SIZE="4">Create
+                                        pages smaller than 250K</FONT></B></FONT></FONT></FONT></P>
+                                        <FONT FACE="helvetica"><FONT FACE="helvetica"><FONT FACE="Helvetica">
+                                        <P>It's difficult to recommend a solid
+                                        upper boundary on page size. How big a
+                                        page is viewable by a WebTV browser
+                                        depends on what type of browser it is -
+                                        WebTV Plus, WebTV Plus for Satellite, or
+                                        WebTV Classic - as well as how much
+                                        information is currently in the
+                                        browser's cache. The browser's cache can
+                                        only be emptied by turning off the
+                                        WebTV-based system. To be safe, don't
+                                        make Web pages any larger than 250K. To
+                                        ensure playback, MPEG and audio files
+                                        shouldn't be much larger than 400K. Of
+                                        course, the main problem with a 250K
+                                        page isn't the browser's technical
+                                        ability to display it; it's the user's
+                                        patience to wait for it to finish
+                                        downloading. Like everything else on the
+                                        Web, small size is a virtue.</P>
+                                        </FONT></FONT></FONT>
+                                        <P><FONT FACE="helvetica"><FONT FACE="helvetica"><FONT FACE="Helvetica" SIZE="2"><A HREF="#top">Back
+                                        to the top</A></FONT></FONT></FONT><FONT FACE="helvetica"><FONT FACE="helvetica"><FONT FACE="Helvetica"></FONT></FONT></FONT></P>
+                                        <FONT FACE="helvetica"><FONT FACE="helvetica"><FONT FACE="Helvetica">
+                                        <P><B><FONT SIZE="4"><A NAME="testReal"></A>Test
+                                        on a real WebTV system</FONT></B></P>
+                                        </FONT></FONT></FONT>
+                                        <P><FONT FACE="helvetica"><FONT FACE="helvetica"><FONT FACE="helvetica"><FONT FACE="Helvetica" SIZE="3">The
+                                        final step is to test your pages on a
+                                        real WebTV system. If you don?t have a
+                                        WebTV system of your own, go to one of
+                                        the <A HREF="http://www.webtv.com/store.html" TARGET="_blank">many
+                                        retail outlets</A> that have WebTV
+                                        systems on display to get some
+                                        &quot;hands-on&quot; time.</FONT></FONT></FONT></FONT></P>
+                                        <P><FONT FACE="Helvetica" SIZE="2"><A HREF="#top">Back
+                                        to the top</A></FONT></P>
+                                        <FONT FACE="helvetica"><FONT FACE="helvetica"><FONT FACE="Helvetica">
+                                        <P>&nbsp;</P>
+                                        <P>&nbsp;</P>
+                                        </FONT></FONT></FONT></FONT></FONT></FONT></FONT></FONT></FONT></FONT></FONT></FONT></FONT></FONT></FONT></FONT></FONT></TD>
+          </TR>
+     </TABLE>
+
+</DIV>
+
+</BODY>
+
+</HTML>
+

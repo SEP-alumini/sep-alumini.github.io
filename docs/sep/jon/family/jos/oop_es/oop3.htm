@@ -1,0 +1,136 @@
+<html>
+<head>
+<title>
+Tutorial de Java: &#161;No temas la POO!
+</title>
+<meta name="description" content="No temas a Java! Revisa ésta indolora introducción (incluso un poco entretenida).">
+<meta name="keywords" content="Java tutorial, object oriented, programming, java, tutorial, orientada a objetos, programacion, programación">
+</head>
+<body style="background:#ffffff; background-image:url(smalletters.gif); background-repeat: repeat-y;">
+
+<ul><ul>
+<p align=right><font size=2>Traducci&oacute;n, art&iacute;culo original <a href="https://sep-alumini.github.io/sep/jon/family/jos/oop/oop1.htm">aqu&iacute;</a></font></p>
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/littledontfear.gif" align = "right">
+<br>
+<br>
+<br>
+<div align = center>
+<table width = 65% border = 3 cellpadding = 10>
+<tr>
+<td>
+<font color=green>
+Cada Pueblo del Oeste tiene varios componentes: establos, cantinas, comisarios, y un par de alborotadores. Un pueblo estandar tendr&iacute;a tres establos y estar&iacute;a localizado al oeste del Mississippi en alguna fecha al rededor de 1850.</p>
+</font>
+
+</tr>
+</td>
+</table>
+</div>
+
+<p><font color=green>&Eacute;sta descripci&oacute;n de un Pueblo del Oeste, aunque no es muy detallada, ha hecho dos cosas importantes:<br>1) Estableci&oacute; los principales ingredientes para un Pueblo del Oeste y <br>2) Defini&oacute; varios valores que puede tener un Pueblo del Oeste. (M&aacute;s de tres establos y el lugar comienza a apestar)
+</font></p>
+
+<br>
+<hr>
+<br>	
+
+
+<div align = center>
+<table width = 65% border = 3 cellpadding = 10>
+<tr>
+<td>
+<font color=995500>
+<dt>PuebloDelOeste </dt>
+	<dd>tiene un cierto n&uacute;mero de establos</dd>
+	<dd>tiene un cierto n&uacute;mero de cantinas</dd>
+	<dd>tiene un cierto n&uacute;mero de comisarios</dd>
+	<dd>tiene un cierto n&uacute;mero de alborotadores</dd>
+	<dd>est&aacute; localizado en alg&uacute;n lado</dd>
+	<dd>existe en cierto a&ntilde;o</dd>
+<br>
+<dt>un t&iacute;pico PuebloDelOeste tendr&aacute; </dt>
+	<dd>n&uacute;mero de establos = 3</dd>
+	<dd>localizaci&oacute;n = Oeste de los Estados Unidos</dd>
+	<dd>a&ntilde;o = 1850</dd>
+</font>
+</tr>
+</td>
+</table>
+</div>
+
+<p><font color="#995500">
+Podr&iacute;a parecer que Eunice tiene una forma extra&ntilde;a de escribir, pero para ella, el escrito es directo. La primera l&iacute;nea de la p&aacute;gina dice que Eunice est&aacute; definiendo un Pueblo del Oeste. Puedes notar que cuando Eunice debe escribir dos palabras, no usa un espacio. Hay una raz&oacute;n. Si pone espacios, su editor en Nueva York, un detallista quisquilloso, se confunde. </p>
+
+<p>El siguiente paso, l&oacute;gicamente, es declarar todo tipo de <b>variables</b> (esas cosas que definen c&oacute;mo es) que una <b>clase</b> de Pueblo del Oeste puede tener: Comisarios, establos, alborotadores, etc. Con eso dicho, solo falta hacer un <b>constructor</b>, un pueblo de muestra, con valores por defecto para sus variables. &#161;Whew!</p>
+</font></p>
+
+<br>
+<hr>
+<br>
+
+
+<div align = center>
+<table width = 65% border = 3 cellpadding = 10>
+<tr>
+<td>
+<font color=red>
+<pre>
+public class PuebloDelOeste    
+{      
+	int establos;	
+	int cantinas;	
+	int comisarios;	
+	int alborotadores;	
+	String locacion;	
+	int tiempo;
+	
+	
+   public PuebloDelOeste()     
+   {	
+   	establos = 3;	
+   	locacion = "Oeste de los Estados Unidos";
+		tiempo = 1850;
+	}
+}
+</pre>
+</font>
+</tr>
+</td>
+</table>
+</div>	
+
+<p><font color=red>
+Al hacer su Pueblo del Oeste, Eunice est&aacute; definiendo una <b>clase</b>, no al pueblo en s&iacute; mismo (&eacute;sto ser&iacute;a un <b>objecto</b>). Una <b>clase</b> es como (mezclando met&aacute;foras aqu&iacute;) una receta sin cantidades. Dice qu&eacute; elementos debe haber en un Pueblo del Oeste, pero no dice en qu&eacute; cantidad. </p>
+<p>&Eacute;ste es el proceso de <b>declarar</b> c&oacute;mo las <b>variables</b> ser&aacute;n llamadas, y que tipo de valores tendr&aacute;n. Por ahora, s&oacute;lo preocupense por los "int"s y "String"s. <b>"int"</b> significa entero (integer), y <b>"String"</b> es para las cadenas (string) de letras. </p>
+ <p>El punto y coma es la forma que Eunice tiene de decirle a su editor que ha terminado con cada declaraci&oacute;n (enunciado, sentencia) y que puede seguir con la siguiente. En general, puedes pensar en el punto y coma (;) como un punto (.). </p>
+
+<p>Finalmente, ya notaron que cada vez que Eunice quiere agrupar un conjunto de declaraciones, usa llaves , "{". Aunque Eunice conoce sus personajes muy bien, &eacute;sto le dice a su editor d&oacute;nde un grupo de declaraciones comienzan y d&oacute;nde terminan. Cualquier <b>clase</b> siempre va a terminar con todas las llaves cerradas.</p>
+
+<p>Si Eunice no crea (o <b>instanc&iacute;a</b>) un <b>objeto</b> pueblo en su libro, su editor va a ver la <b>clase</b> Pueblo del Oeste para determinar como debe ser el objeto pueblo (Eunice va a mandar el folder junto con el manuscrito). Pero, &#191;C&oacute;mo va a saber el editor el n&uacute;mero de establos y dem&aacute;s? Aqu&iacute; es donde vemos el constructor.</p>
+
+<p>El constructor viene despu&eacute;s que todas las variables han sido declaradas. Comienza con PuebloDelOeste(). Los enunciados que siguen son los valores por defecto para sus variables; As&iacute; es como lucir&iacute;a el <b>objeto</b> pueblo si ella solamente lo <b>instanciara</b> en su trama sin especificar ning&uacute;n valor.</p>
+</font>
+
+
+<table width = 100%>
+<tr>
+<td width = 33% >
+<a href = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/oop2.htm">
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/Back.gif" height = "38" width = "92" border = "0">
+</a>
+</td>
+<td width = "33%">
+<a href = "https://sep-alumini.github.io/sep/jon/family/jos/oop/index.html">
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/Home.gif" height = "38" width = "103" border = "0">
+</a>
+</td>
+<td width = "33%">
+<a href = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/oop4.htm">
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/Next.gif" height = "36" width = "87" border = "0">
+</a>
+</td>
+</tr>
+</table>
+</ul></ul>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<title>Blank Page for Colorpicker</title>
+</head>
+<noscript>
+<body>
+</noscript>
+
+<script language="javascript"><!--
+if(parent.loaded==1)
+{
+document.writeln("<body bgcolor="
++parent.frames.formFrame.background.hex
++" text="+parent.frames.formFrame.text.hex
++ " link="+parent.frames.formFrame.link.hex
++ " vlink="+parent.frames.formFrame.vlink.hex+">");
+}
+
+else
+	document.writeln("<body bgcolor='black' text='white' link='3434FF' vlink='CC33FF'>");
+//-->
+</script>
+
+<table border="1" width="100%" bgcolor="#000000">
+
+  <tr>
+<td align="center"><strong><font size="4" color="#e6e6e6">Your code as entered</font></strong></td>
+</tr>
+</table>
+
+<script language="javascript">
+
+if (parent.loaded==1)
+{
+	document.write("<b>&lt;body bgcolor='"+parent.frames.formFrame.background.hex+"' text='"+parent.frames.formFrame.text.hex+"' link='"+parent.frames.formFrame.link.hex+ "' vlink='"+parent.frames.formFrame.vlink.hex+"'&gt;</b><BR><BR>");
+	document.write("<b>I love standards. There are so many to choose from</b><BR>");
+	document.write("<font color="+parent.frames.formFrame.link.hex+"><BR><b><u>This is an unvisited link</u></b></font>");
+	document.write("<font color="+parent.frames.formFrame.vlink.hex+"><BR><b><u>This is a visited link</u></b></font>");
+}
+
+else
+{
+	document.write("&lt;body bgcolor='000000' text='e6e6e6' link='3434FF' vlink='CC33FF'&gt;");
+	document.write("<b>I love standards. There are so many to choose from</b>");
+	document.write("<font color=3434FF><b><u>This is an unvisited link</u></b></font><BR>");
+	document.write("<font color=CC33FF><b><u>This is a visited link</u></b></font>");
+}
+
+</script>
+
+
+</body>
+</html>
+
+
+
+
+

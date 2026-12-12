@@ -1,0 +1,102 @@
+
+<html>
+
+<head>
+<title>Interactive TV on WebTV and Windows 98</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<base target="_top">
+</head>
+
+<body bgcolor="#F7EFD6" link="#993333" vlink="#666633">
+<div align="center"><center>
+
+<table width="530">
+      <tr> 
+        <td valign="top" height="1432"> <font face="helvetica"> <font size="5"><b>Interactive 
+          TV on WebTV-based Internet Receivers &amp; WebTV for Windows</b></font> 
+          <p><i>May 12, 1999<b> </b></i></p>
+          <p>&nbsp;</p>
+          <p>In the future, developers of interactive television should be able 
+            to create a single version of Web content that will display properly 
+            on the WebTV-based Internet Receiver, Microsoft® WebTV® for Windows®, 
+            and other interactive TV enabled receivers. Meanwhile, there is a 
+            short list of Web programming features that you should use only with 
+            caution when creating interactive television experiences for both 
+            television and computer-based audiences. </p>
+          <p>For detailed information about developing for all receivers, and 
+            about WebTV for Windows, see Microsoft's <a href="http://www.microsoft.com/dtv/default.asp" target="_top">Interactive
+          TV</a> site. </p>
+          <p>You should only use the following elements for WebTV-based Internet 
+            Receivers. To provide a similar experience when delivering to WebTV 
+            for Windows, use scripting. 
+          <ul>
+            <li>&nbsp; Graphic elements with true degrees of transparency </li>
+            <li>&nbsp; Graphics overlaying (&quot;floating on&quot;) television 
+              video </li>
+            <li>&nbsp; HTML text composited against television video </li>
+            <li>&nbsp; WebTV-specific HTML typography controls (for example, <code>&lt;BLACKFACE&gt;</code>) 
+            </li>
+            <li>&nbsp; Pre-cached (&quot;resident&quot;) HTML and graphics files 
+            </li>
+          </ul>
+          <p>For a full list of supported data types and features, please read 
+            the <a
+
+    href="../../design/designguide/Default.htm" target="_top">WebTV Design Guide</a> 
+            on this site. </p>
+          <p>Additionally, the WebTV-based Internet Receiver currently has a richer 
+            expression of interactive TV link syntax than does WebTV for Windows. 
+            The following interactive TV link fields are currently only recognized 
+            by Internet Receivers. </p>
+          <blockquote> 
+            <p><code>[expires:] </code></p>
+            <p><code>[script:]</code></p>
+            <p><code> [view:]</code></p>
+          </blockquote>
+          <p>The following can only be used for computers with VBI streaming and/or 
+            a live Web connection. These will, at best, be ignored by the WebTV 
+            Plus browser and, at worst, cause problems with layout or the user 
+            experience. 
+          <ul>
+            <li>&nbsp; ActiveX </li>
+            <li>&nbsp; VBScript </li>
+            <li>&nbsp; Java </li>
+            <li>&nbsp; DHTML -- Please see <a href="../../authoring/dhtml/Default.htm">Dynamic 
+              HTML in the WebTV Plus Browser</a> for details </li>
+            <li>&nbsp; Initiating downloads </li>
+            <li>&nbsp; Designs larger than 560x420 pixels </li>
+            <li>&nbsp; Multiple windows open at once </li>
+            <li>&nbsp; Framesets with scrollable content areas </li>
+            <li>&nbsp; Server-side image maps </li>
+            <li>&nbsp; Reliance upon high bandwidth elements </li>
+            <li>&nbsp; Streaming media </li>
+            <li>&nbsp; Macromedia Flash 3 (Flash 2 is okay) </li>
+            <li>&nbsp; Macromedia Flash Generator fields </li>
+            <li>&nbsp; Adobe PDF </li>
+            <li>&nbsp; Plug-ins </li>
+            <li>&nbsp; Embedded fonts </li>
+            <li>&nbsp; Anything requiring fine mouse control </li>
+            <li>&nbsp; Sound channels or audio mixing </li>
+            <li>&nbsp; Control over television audio </li>
+          </ul>
+          <p>You can use the following for both the WebTV Plus browser and computer-based 
+            convergent experiences. 
+          <ul>
+            <li>&nbsp; CSS </li>
+            <li>&nbsp; Light use of DHTML -- Please see <a href="../../authoring/dhtml/Default.htm">Dynamic 
+              HTML in the WebTV Plus Browser </a> for details </li>
+            <li>&nbsp; Flash 2 </li>
+            <li>&nbsp; JavaScript </li>
+            <li>&nbsp; HTML font control </li>
+            <li>&nbsp; Designs within 560x420 pixels (including video) </li>
+            <li>&nbsp; Non-scrolling pages </li>
+            <li>&nbsp; Client-side image maps </li>
+            <li>&nbsp; Roll-overs </li>
+          </ul>
+          </font></td>
+  </tr>
+</table>
+</center></div>
+</body>
+</html>
+

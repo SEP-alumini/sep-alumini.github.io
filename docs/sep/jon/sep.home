@@ -1,0 +1,87 @@
+<title>Welcome to SEP</title>
+<p>
+<H1>Stanford Exploration Project (SEP)</H1>
+<H2>
+</H2>
+<hr>
+<p>
+We are at
+<a HREF="http://www.stanford.edu/"> Stanford University </a>
+in the
+Department of Geophysics
+in an
+<a HREF="./sponsors.html"> industry sponsored</a>
+research group.
+On the
+<a HREF="http://www.stanford.edu/map/campus-map.html"> Stanford map </a>
+we are located in the Mitchell Building.
+
+<p>
+Using seismic soundings,
+innovative theories,
+clever programs,
+and high performance computers,
+we make images of the earth's interior
+to deduce the local nature of the earth.
+
+<p>
+Here is a list of
+<a HREF="./current.html"> current SEP personnel (faculty + students)</a>
+with links to individual home pages.
+Here are <a HREF="./bios/bios.html">biographies</a> of current 
+SEP research personnel.
+Send us email at "firstname@sep.stanford.edu".
+<p>
+
+<h3>SEPlib </h3>
+<p>
+SEPlib is SEP's seismic processing system.
+It is our basic utilities.
+It runs on UNIX platforms such as
+IBM RS-6000, HP-700, SUN (not Solaris), SGI, DEC-3100, CM5 and CRAY.
+
+<a HREF="ftp://sepftp.stanford.edu/pub/sep-distr">
+    Retrieve the SEPlib package</a> for non-commercial use.
+<p>
+SEP strives to publish ongoing research electronically.
+Many Ph.D. theses and books are available on CD-ROM
+and hopefully will be accessible soon through this WWW gateway.
+
+<h3>Recent conference abstracts </h3>
+<ul>
+<li> <a HREF="exp_abs/martin2/paper/paper.html"> Well logs as tensorial quantities</a> by Martin Karrenbach
+<li> <a HREF="exp_abs/dave1/segabs/segabs.html">
+Maximum energy traveltimes calculated in the seismic frequency band</a> by Dave Nichols
+</ul>
+
+<h3> You are welcome to drop in and visit: </h3>
+<ul>
+<li> <a HREF="sep/jon/index.html"> Jon Claerbout in the director's office</a> 
+<li> <a HREF="sep/prof/index.html"> Professor Claerbout's classroom (free books)</a> 
+</ul>
+<p>
+
+<h3>
+The official SEP ftp server
+</h3>
+The SEP ftp server is 
+<a HREF="ftp://sepftp.stanford.edu/pub">"sepftp.stanford.edu"</a>.
+
+<H3>SEGTeX</H3>
+SEP maintains and distributes a LaTeX package for publications with the
+<a HREF="./segtex.html">Society of Exploration Geophysics</a>,
+called SEGTeX.
+Currently this package includes styles for preprints,
+manuscripts and SEG Extended Abstracts. 
+<hr>
+
+<H1> <IMG SRC="gifs/at-work.gif">(under construction)</H1>
+<H2>For Sponsors only</H2>
+Sponsors of the Stanford Exploration Project might eventually be able to
+<a HREF="./Sponsor/for_your_eyes_only.html">
+	access research progress reports, source code and data</a>
+through the SEP WWW server.
+(Password should be near the last page of the most recent progress report.)
+If you are wondering about how much if this is installed
+and what our plans are, ask jon@sep.stanford.edu or arnaud@sep.stanford.edu.
+(Martin is planning to graduate and leave).

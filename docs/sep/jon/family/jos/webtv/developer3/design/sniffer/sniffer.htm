@@ -1,0 +1,108 @@
+
+<html>
+
+<head>
+<meta name="GENERATOR" content="Microsoft FrontPage 3.0">
+<title>Browser Sniffer</title>
+<!-- by Neil Laughlin -->
+<meta name="Microsoft Border" content="l, default">
+</head>
+
+<body bgcolor="#F7EFD6" link="#993333" vlink="#666633">
+<font face="Helvetica"><!--msnavigation--></font> 
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+  <tr> 
+    <td valign="top" width="1%"></td>
+    <td valign="top" width="24"></td>
+    <!--msnavigation--> 
+    <td valign="top"> 
+      <div align="center"> 
+        <div align="center"> 
+          <center>
+            <table border="0" width="530" cellspacing="0" cellpadding="0">
+              <tr> 
+                <td width="100%" valign="top"><font face="Helvetica" size="5"><strong>Using 
+                  a Browser Sniffer <br>
+                  to Detect WebTV</strong></font> 
+                  <p><em><font face="Helvetica">June 8, 1999</font></em></p>
+                  <p><font face="Helvetica"> </font><font face="helvetica">A browser 
+                    &quot;sniffer&quot; or detector is a useful tool for customizing 
+                    your Web site to various categories of users. For example, 
+                    you can use a browser sniffer script to deliver a certain 
+                    Web page to your WebTV viewers and a different page to your 
+                    Internet Explorer or Netscape visitors. You can create custom 
+                    sniffers to detect all sorts of browsers; this article focuses 
+                    on the detecting the WebTV browser with <a href="#JavaScript_script">JavaScript</a> 
+                    and <a href="#CGI_script">CGI</a>.</font> </p>
+                  <p><font face="Helvetica" size="4"><a name="JavaScript_script">JavaScript 
+                    </a></font></p>
+                  <b></b> 
+                  <p><font face="helvetica">The JavaScript code in this example 
+                    uses the navigator object, which contains information about 
+                    the software a viewer is using to view a Web page. Also, since 
+                    browsers that do not support JavaScript are still being used, 
+                    you should probably include a NOSCRIPT code block with a default 
+                    BODY tag.</font></p>
+                  <p><font face="Helvetica">Once you have done the setup code, 
+                    you can apply the if block anywhere in your HTML code where 
+                    you would like to refine page delivery for a particular viewer.</font></p>
+                  <b> 
+                  <p><a name="_Ref422726876"></a><font face="Helvetica">JavaScript 
+                    example:</font></p>
+                  </b> 
+                  <blockquote> 
+                    <p> <code>&lt;NOSCRIPT&gt;<br>
+                      </code><code>&nbsp;&nbsp;&nbsp;&lt;b&gt;I see you've turned off JavaScript.&lt;/b&gt;<br>
+                      </code><code>&lt;/NOSCRIPT&gt;</code></p>
+                    <p><code>&lt;SCRIPT LANGUAGE=&quot;JavaScript&quot;&gt;&lt;!-- 
+                      <br>
+                      <br>
+                      if(navigator.appName.indexOf("WebTV") != -1) //WebTV detected<br>
+                      &nbsp;&nbsp;&nbsp;document.writeln(&quot;How do you like 
+                      that WebTV?&quot;);</code></p>
+                    <p><code>else //Non-WebTV detected.<br>
+                      &nbsp;&nbsp;&nbsp;document.writeln(&quot;When are you going 
+                      to get WebTV?&quot;); <br>
+                      </code></p>
+                    <p><code>//--&gt;<br>
+                      &lt;/SCRIPT&gt;</code></p>
+                  </blockquote>
+                  <b></b> 
+                  <p><font face="helvetica">&nbsp;</font><strong><font face="Helvetica" size="4"><a name="CGI_script">CGI 
+                    </a></font></strong></p>
+                  <p> <font face="Helvetica">This CGI script separates WebTV from 
+                    other browsers. The example noted below is a Perl CGI solution. 
+                    This script detects the browser visiting the site by looking 
+                    at its HTTP_USER_AGENT string. If that string contains &quot;WebTV&quot; 
+                    then the browser is redirected to /tv_index.html. Otherwise, 
+                    the browser is redirected to /ie_index.html.</font></p>
+                  <p><b><font face="Helvetica">Example of CGI script written in 
+                    Perl:</font></b></p>
+                  <blockquote> 
+                    <p> <code>#!/usr/local/bin/perl -w</code></p>
+                    <p><code>$webTV_url = &quot;/tv_index.html&quot;;<br>
+                      $other_url = &quot;/ie_index.html&quot;;</code></p>
+                    <p><code>if ($ENV{'HTTP_USER_AGENT'} =~ /WebTV/)<br>
+                      {<br>
+                      &nbsp;&nbsp;&nbsp;$location = $webTV_url;<br>
+                      }</code></p>
+                    <p><code>else # all others<br>
+                      {<br>
+                      &nbsp;&nbsp;&nbsp;$location = $other_url;<br>
+                      }</code></p>
+                    <p><code>print &quot;Location: $location\n\n&quot;; </code></p>
+                  </blockquote>
+                  <p><font face="helvetica">&nbsp;</font> 
+                </td>
+              </tr>
+            </table>
+          </center>
+        </div>
+      </div>
+      <!--msnavigation--></td>
+  </tr>
+  <!--msnavigation--> 
+</table>
+</body>
+</html>
+

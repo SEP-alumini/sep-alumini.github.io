@@ -1,0 +1,410 @@
+
+<html>
+
+
+
+<head>
+
+
+
+<title>WebTV Javascript Guide</title>
+<meta NAME="subject" CONTENT="JavaScript">
+<!-- by Jos Claerbout-->
+<meta name="Microsoft Border" content="none, default">
+</head>
+
+
+
+<body bgcolor="#F7EFD6" link="#993333" vlink="#666633">
+
+<div align="center"><center>
+
+
+
+<table width="530" BORDER="0" CELLSPACING="0" CELLPADDING="0">
+
+            <tr> 
+
+              <td valign="top"><font face="Helvetica" size="5"><strong>WebTV JavaScript 
+
+                Guide</strong></font> 
+
+                <p><em><font face="Helvetica">August 17, 1999</font></em></p>
+
+                <p><font face="Helvetica">In order to help developers create scripts 
+
+                  that run on all platforms, the WebTV browser attempts to be compatible with 
+
+                  Netscape's, Microsoft's, and ECMA's versions 
+
+                  of JavaScript. However, full compatibility with all the standards 
+
+                  is impossible due to the small amount of memory in the original 
+
+                  WebTV-based systems. This guide will outline key differences 
+
+                  due both to features of the WebTV browser, and bugs that are 
+
+                  not yet fixed.</p>
+
+                                  <ul>
+
+                                  <li><a href="#unimplemented">Unimplemented Functionality</a>
+
+                                  <li><a href="#unimplementedFunctions">Unimplemented Functions and Event Handlers</a>
+
+                                  <li><a href="#bugs">Bugs</a>
+
+                                  <li><a href="#resources">Resources</a>
+
+                                  </ul>
+
+                <p><a name="unimplemented"></a><font face="helvetica" size="4"><b>Unimplemented Functionality</b></font></p>
+
+                </font> 
+
+                <p><font face="Helvetica">The WebTV browser does not implement the following 
+
+                  JavaScript functionality: </font> 
+
+                <ul>
+
+                  <li><font face="Helvetica"><b>Multiple 
+
+                    windows </b> - Since the WebTV browser does not support multiple 
+
+                    windows, scripts cannot open windows and subsequently read 
+
+                    from or write to those windows. An exception is made, however, 
+
+                    for windows larger than 400 by 300 pixels, which are treated 
+
+                    as a new page. The user can get back to the original window 
+
+                    by pressing the &quot;back&quot; button. </font></font> 
+
+                    <p><font face="Helvetica">The lack of multiple windows has caused problems for authors 
+
+                      who use the window object to refer to frames. For instance,</p>
+
+                    <blockquote> 
+
+                      <p></font><code>window.open("ft-top.html","top"); <br>
+
+                        window.open("ft-left.html","left");</code></p>
+
+                    </blockquote>
+
+                    <p><font face="Helvetica">would not work on a WebTV browser. Instead, consider using: </font></p>
+
+                    <blockquote> 
+
+                      <p></font><code>parent.frames[0].location = 'ft-top.html'; <br>
+
+                        parent.frames[1].location = 'ft-left.html';</code> </p>
+
+                    </blockquote>
+
+                  </li>
+
+                  <li><font face="Helvetica"><b>Regular expressions</b>
+
+                    - For example: </font><code>var re = /a|b|c/i</code></li>
+
+                </ul>
+
+                <ul>
+
+                  <li><font face="Helvetica"><b>Signed scripts</b> - Scripts digitally signed for security are not supported.</font></li>
+
+                </ul>
+
+                                   <ul>
+
+                  <li><font face="Helvetica"><b>Adding values to built-in objects</b> - For example, </font><code>document.myVar.color</code><font face="Helvetica"> is not supported; use </font><code>myVar.color</code><font face="Helvetica"> instead.</font>
+
+                                        </blockquote>
+
+                </ul>
+
+                <font face="Helvetica"> 
+
+                <ul>
+
+                  <li><strong>Numeric sort</strong> - The </font><code>array.sort</code><font face="Helvetica"> method in 
+
+                    JavaScript does not support the optional function parameter 
+
+                    to customize the sort order. If you need to do a numeric sort, 
+
+                    we recommend using a simple &quot;bubble sort&quot; function 
+
+                    like the one below. Please note that this type of sort may 
+
+                    not be efficient for large arrays.</li>
+
+                </ul>
+
+                </font> 
+
+                <blockquote> 
+
+                  <blockquote> 
+
+                    <p><code>function 
+
+                      bubbleSort(arrayName,arrayLength) <br>
+
+                      {<br>
+
+                      &nbsp;&nbsp;&nbsp; for (var i=0; i&lt;(length-1); i++)<br>
+
+                      &nbsp;&nbsp;&nbsp; for (var j=i+1; j&lt;length; j++)<br>
+
+                      &nbsp;&nbsp;&nbsp; if (arrayName[j] &lt; arrayName[i]) <br>
+
+                      &nbsp;&nbsp;&nbsp; {<br>
+
+                      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; var dummy = arrayName[i];<br>
+
+                      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; arrayName[i] = arrayName[j];<br>
+
+                      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; arrayName[j] = dummy;<br>
+
+                      &nbsp;&nbsp;&nbsp;&nbsp; }<br>
+
+                      }<font face="Helvetica"> </font></code></p>
+
+                  </blockquote>
+
+                </blockquote>
+
+                <font face="Helvetica"> 
+                                The WebTV browser implements the following items differently than you may expect:
+
+                <ul>
+
+                  <li><b>Arrays</b> - The WebTV browser limits arrays to 32,768 elements. </li>
+
+                </ul>
+
+                </font> 
+
+                <ul>
+
+                  <li><font face="Helvetica"><b>Errors</b> - The WebTV browser does not alert 
+
+                    users when a Web page contains JavaScript errors, although 
+
+                    serious errors will disable JavaScript on a given page.</font></li>
+
+                </ul>
+
+                <ul>
+
+                  <li><font face="Helvetica"><b>Math -</b> The WebTV browser uses 32 bit floats instead of 64-bit doubles. This is adequate for all but high-end 
+
+                    mathematical computations.</font>
+
+                </ul>
+
+                <p><a name="unimplementedFunctions"><font FACE="Helvetica" size="4"><b>Unimplemented Functions and 
+
+                  Event Handlers</b></font></p>
+
+                <p><font face="Helvetica">WebTV does not implement certain JavaScript 
+
+                  functions, including: </font> 
+
+                </font> 
+
+                <blockquote> 
+
+                  <p></font><code>object.prototype(), 
+
+                    document.domain, 
+
+                    form.encoding, history.next, <nobr>window.onError()</nobr>, and <nobr>window.onUnload()</nobr> 
+
+                    </code></p>
+
+                </blockquote>
+
+                <p><code>window.opener</code><font face="Helvetica"> 
+
+                  - WebTV supports read-only for </font><code>window.opener</code><font face="Helvetica"> rather than read/write.</p>
+
+                <p><font face="Helvetica">The following event handlers are not 
+
+                  supported: </font></p>
+
+                <blockquote> 
+
+                  <p></font><code>onAbort, onError, onUnload, 
+
+                    keyDown, keyUp, keyPress, mouseDown, mouseMove</code></p>
+
+                </blockquote>
+
+                                
+
+                                
+
+                <p></a><a name="bugs"></a><font face="Helvetica"><b><font size="4">Bugs</font></b></font></p>
+
+
+
+                <p><font face="Helvetica">While WebTV Networks is always improving 
+
+                  the WebTV browser, certain bugs will exist at any given time. 
+
+                  Because WebTV Networks does not roll out patches, but rather 
+
+                  whole new versions of the WebTV browser, some bugs may take 
+
+                  months to fix. We hope listing the bugs and workarounds here 
+
+                  will help you in the meantime.</font></p>
+
+
+
+                <p><font face="Helvetica"><b>Problem:<br>
+                </b>Form elements cannot be accessed without specifying the
+                &quot;document&quot; object before them. This is not a bug
+                according to the JavaScript specification,&nbsp; because object
+                properties must be prefaced by all object ancestors. WebTV
+                Networks is investigating whether to change this behavior in
+                future browsers.</font></p>
+
+
+
+                <p><font face="Helvetica"><b>Example:</b></font></p>
+
+
+
+                <blockquote>
+                  <p><code>if (CustForm.First_Name.value.indexOf(&quot;Foo&quot;)
+                  !=&nbsp; -1)</code></p>
+
+
+
+                </blockquote>
+
+
+
+                <p><font face="Helvetica"><b>Workaround:<br>
+                </b>Always include the explicit object hierarchy when referring
+                to objects, e.g.</font><code> 
+                document.CustForm.First_Name.value.</code></p>
+
+
+
+                <font face="Helvetica"> 
+
+                <hr width=25%>
+
+ </font>
+
+
+
+                <p><font face="Helvetica"><b>Problem:</b> <br>
+
+The WebTV browser thinks it's Netscape. 
+
+                  When presented with the conditional </font><nobr><code>if (navigator.appname == &quot;Netscape&quot;)</code></nobr><font face="Helvetica">, current WebTV clients will return true.</p>
+
+
+
+                <p><font face="Helvetica"><b>Example: </b></font></p>
+
+                <blockquote> 
+
+        </font><code>if (navigator.appname == &quot;Netscape&quot;)<br>
+
+                    alert(&quot;Hey, what are you doing here, WebTV?&quot;);</code>
+
+                </blockquote>
+
+                <p><font face="Helvetica"><b>Workaround:<br>
+
+                  </b>When doing a browser sniff, check for WebTV browsers before 
+
+                  checking for Netscape browsers.</font></p>
+
+                <font face="Helvetica"> 
+
+                <hr width=25%>
+
+                <p> 
+
+
+
+                <p><b>Problem:</b> 
+
+                  <br>
+
+                  The </font><code>onClick</code><font face="Helvetica"> event handler does not always work as expected when 
+
+                  placed in a hyperlink. When a user clicks on a hyperlink that 
+
+                  has an </font><code>onClick</code><font face="Helvetica">, the event will occur, but the link will not 
+
+                  be followed. </font></p>
+
+                <p><font face="Helvetica"><b>Example:</b></font></p>
+
+                <blockquote> 
+
+                  <p><code>&lt;a href=&quot;www.odwalla.com&quot; onClick=&quot;alert('You 
+
+                    can't go there.')&quot;&gt;Odwalla&lt;/a&gt;</code> </p>
+
+                </blockquote>
+
+                <p><b><font face="Helvetica">Workaround:</font></b><font face="Helvetica"><br>
+
+                  In some cases, you can get around the problem by defining statements 
+
+                  in a function, then calling that function from the link. In 
+
+                  other cases, WebTV users may have to click a link twice. </font></p>
+
+                                  
+
+                                  <p><a name="resources"></a><font face="Helvetica"><b><font size="4">Resources</font></b></font></p>
+
+<p><font face="Helvetica">Here are some Web sites that we find particularly useful when developing JavaScript:</p>
+
+<ul>
+
+<font face="Helvetica">
+
+<li><a href="http://www.zdnet.com/devhead/filters/javascript/" target="_blank">Devhead</a> - A great all-around site for JavaScript, including news, tutorials, and reviews.</li>
+
+<p>
+
+<li><a href="http://www.webcoder.com/" target="_blank">Webcoder</a> - Notable for its "scriptorium" and JavaScript compatibility charts.</li>
+
+<p>
+
+<li><a href="http://www.irt.org/script/faq.htm" target="_blank">Irt.org</a> - Probably the most exhaustive list of JavaScript FAQs around.</li>
+
+<p>
+
+        <li><a href="http://www.deja.com/home_ps.shtml" target="_blank">Deja.com</a> - When all seems lost, turn to the Deja.com Power Search. Type "*javascript*" into the forum field, and you can search all JavaScript newsgroups for a particular word or phrase.
+
+</ul>
+
+</td>
+
+  </tr>
+
+</table>
+
+</center></div>
+
+</body>
+
+</html>
+
+

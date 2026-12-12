@@ -1,0 +1,17 @@
+#define USRLIBS VPLOTLIB FLIB
+#include <SEP.defs>
+#define FIGLIST pinon
+#define FIGDIR .
+#define GIF /sepwww/pub/sep/jon/pinon/pinon.gif
+
+default&: tube
+
+FIGDIR/pinon.v : pinon.x  cakefile
+	pinon.x 220 > FIGDIR/pinon.v
+	vplot2gif FIGDIR/pinon.v  GIF  xsize=5 ysize=4.5
+
+clean&: jclean
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+#include <SEP.idoc.rules>

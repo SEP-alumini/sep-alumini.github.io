@@ -1,0 +1,133 @@
+<html>
+<head>
+<title>
+Tutorial de Java: &#161;No temas la POO!
+</title>
+<meta name="description" content="No temas a Java! Revisa ésta indolora introducción (incluso un poco entretenida).">
+<meta name="keywords" content="Java tutorial, object oriented, programming, java, tutorial, orientada a objetos, programacion, programación">
+</head>
+<body style="background:#ffffff; background-image:url(smalletters.gif); background-repeat: repeat-y;">
+
+<ul><ul>
+<p align=right><font size=2>Traducci&oacute;n, art&iacute;culo original <a href="https://sep-alumini.github.io/sep/jon/family/jos/oop/oop1.htm">aqu&iacute;</a></font></p>
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/littledontfear.gif" align = "right">
+<br>
+<br>
+<br>
+
+<p>Por muy interesante que la descripci&oacute;n de los humanos pueda ser, no es muy espec&iacute;fica. Eunice le prometi&oacute; a su editor una nueva historia para el viernes, as&iacute; que decide ponerse a trabajar. Buscando en el el folder "Humanos", se encuentra con el primer cap&iacute;tulo, llamado "Villanos".</p>
+</font>
+<br>
+<hr>
+<br>
+<div align = center>
+<table width = 65% border = 3 cellpadding = 10>
+<tr>
+<td>
+<font color = green>
+Los villanos est&aacute;n basados en la idea de los humanos. Son id&eacute;nticos, excepto que tienen algunas cualidades adicionales, ll&aacute;mense un bigote, un sombrero, cierto "aspecto", un nivel de ebriedad y una cierta cantidad de demiselas secuestradas. Tu villano estandar va a verse "malo", va a comenzar el d&iacute;a sobrio y sin damiselas secuestradas.
+</font>
+</td>
+</tr>
+</table>
+</div>
+
+<font color = green>
+<p>Nada nuevo aqu&iacute;, solo que hemos profundizado en los folders de Eunice (<b>clases</b>) para ver una subsecci&oacute;n (<b>subclase</b>). &Eacute;sta subsecci&oacute;n, villanos, <b>extiende</b> la idea de humanos. </p>
+</font>
+<br>
+<hr>
+<br>
+<div align = center>
+<table width = 65% border = 3 cellpadding = 10>
+<tr>
+<td>
+<font color = #995500>
+
+<dt>Villanos extiende la idea de Humanos.</dt>
+	<dd>Un Villano</dd>
+<ul>
+	<dd>tiene bigote.</dd>
+	<dd>tiene sombrero.</dd>
+	<dd>tiene aspecto.</dd>
+	<dd>tiene alg&uacute;n grado de ebriedad.</dd>
+	<dd>tiene cierto n&uacute;mero de damiselas secuestradas.</dd>
+</ul>
+<br>
+<br>
+<dt>Cada Villano,</dt> 
+	<dd>Va a verse malo.</dd>
+	<dd>Va a comenzar sobrio.</dd>
+	<dd>Va a comenzar el d&iacute;a sin damiselas secuestradas.</dd>
+</font>
+
+
+</td>
+</tr>
+</table>
+</div>
+<br>
+<hr>
+<br>
+
+<div align = center>
+<table width = 65% border = 3 cellpadding = 10>
+<tr>
+<td>
+<font color = red>
+
+	<dt>public class Villanos extends Humanos {</dt>
+		<dd>String colorBigote;</dd>
+		<dd>String colorSombrero;</dd>
+		<dd>String aspecto;</dd>
+		<dd>int ebriedad;</dd>
+		<dd>int numeroDeDamiselas;</dd>
+		<a name = "damisela"><dd>Humanos damisela;
+<br>
+<br>
+	<dt>public Villanos() {</dt>
+		<dd>aspecto = "Malo";</dd>
+		<dd>ebriedad = 0;</dd>
+		<dd>numeroDeDamiselas = 0;</dd>
+	<dt>}</dt>
+	<dt>}</dt>
+</font>
+</td>
+</tr>
+</table>
+</div>
+
+<font color = red>
+<p>Hemos introducido aqu&iacute; la idea de subclases. "Humanos" es una clase, y "Villanos" una subclase de &eacute;sta.</p>
+
+<p>Pueden preguntarse por qu&eacute; Eunice declar&oacute; "Humanos damisela" en &eacute;sta clase. M&iacute;ralo de &eacute;sta manera. Si el villano va a secuestrar una damisela, el editor de Eunice debe saber que es una damisela. Al declarar "Humanos damisela", su editor sabe que damisela es un tipo de humano.</p>
+</font>
+
+
+<br>
+<br>
+<br>
+<hr>
+<br>
+<table width = 100%>
+<tr>
+<td width = 33% >
+<a href = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/oop5.htm">
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/Back.gif" height = "38" width = "92" border = "0">
+</a>
+</td>
+<td width = "33%">
+<a href = "https://sep-alumini.github.io/sep/jon/family/jos/oop/index.html">
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/Home.gif" height = "38" width = "103" border = "0">
+</a>
+</td>
+<td width = "33%">
+<a href = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/oop7.htm">
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/Next.gif" height = "36" width = "87" border = "0">
+</a>
+</td>
+</tr>
+</table>
+</ul></ul>
+</body>
+</html>

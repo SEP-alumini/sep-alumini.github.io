@@ -1,0 +1,96 @@
+#!/bin/csh
+#  $A/makeone $A $D $p
+#    Make a folder full of poem fragments
+#       $A     application source
+#       $p     poem name
+#	$A/poems/$p  source of poem
+#       $D/$p  destination of poem
+
+set A = $1			# location of Application/Poem   and  Application/Poem/poem
+set D = $2			# location of Document/Poem      and  Document/Poem/poem
+set p = $3			# poem name
+set s = $A/poems/$p		# source from                         Application/Poem/poems/POEM
+set d = $D/$p			# destination to		      Document/Poem/poem
+
+cd $A
+
+if( $p == "CremationSam" ) then
+	echo '<body text="#cccc77" bgcolor="#333300"   xLINK="#dddd77" LINK="#ffffbb" VLINK="#aaaa66" ><font size=2 Xface="Comic Sans">' > junk1
+	else
+	echo '<body text="#cccc77" bgcolor="#333300"   xLINK="#dddd77" LINK="#ffffbb" VLINK="#aaaa66" ><font size=5 Xface="Comic Sans">' > junk1
+	endif
+        echo '<body text="#cccc77" bgcolor="#333300"   xLINK="#dddd77" LINK="#ffffbb" VLINK="#aaaa66" ><font size=2 Xface="Comic Sans">' > junk2;
+#        echo '<body text="#cccc77" bgcolor="#333300"   xLINK="#dddd77" LINK="#ffffbb" VLINK="#aaaa66" ><font size=2 face="Comic Sans">' > junk2;
+
+
+
+echo '<a href=../index.html>OTHER POEMS</a>' >> junk2
+echo '<center><h2>' >> junk2
+cat $A/title        >> junk2
+echo '</h2>'        >> junk2
+
+echo "	\
+   <a href=../index.html> HOME:</a> &nbsp;	\
+   <a href=page0.html>Entire</a>, &nbsp;	\
+   <a href=page1.html>Cues 4</a>,	\
+   <a href=page2.html>3 </a>,	\
+   <a href=page3.html>2</a>,	\
+   <a href=page4.html>1</a>, &nbsp;	\
+   <a href=ends3.html>Ends 3</a>, 	\
+   <a href=ends2.html>2 </a>, &nbsp;	\
+   <a href=gap4.html>Gaps 4 </a>,	\
+   <a href=gap5.html>5</a>,	        \
+   <a href=gap6.html>6</a>, &nbsp;	\
+   <a href=openers.html>Openers</a>.&nbsp;"   > junk3
+if( $p == "CremationSam" ) then
+echo "<a href=rhymewordsonly.html> Rhymes</a>," >> junk3
+echo "<a href=keys.html> Keys</a>".             >> junk3
+	endif
+echo "<pre>"                                   >>junk3
+
+echo "<br><br><p>See <a href=../index.html>other poems</a>.</center>" > junk4
+
+cat junk2 junk3 junk4> $D/$p/index.html
+
+cat junk1 junk3 > page0.html;   <$s awk -f awks/go.awk words=99 >> page0.html
+cat junk1 junk3 > page1.html;   <$s awk -f awks/go.awk words=4  >> page1.html
+cat junk1 junk3 > page2.html;   <$s awk -f awks/go.awk words=3  >> page2.html
+cat junk1 junk3 > page3.html;   <$s awk -f awks/go.awk words=2  >> page3.html
+cat junk1 junk3 > page4.html;   <$s awk -f awks/go.awk words=1  >> page4.html
+
+cat junk1 junk3 > gap4.html;   <$s awk -f awks/gap.awk keep=4 >> gap4.html
+cat junk1 junk3 > gap5.html;   <$s awk -f awks/gap.awk keep=5 >> gap5.html
+cat junk1 junk3 > gap6.html;   <$s awk -f awks/gap.awk keep=6 >> gap6.html
+
+cat junk1 junk3 > ends2.html;   <$s awk -f awks/ends.awk many=2 >> ends2.html
+cat junk1 junk3 > ends3.html;   <$s awk -f awks/ends.awk many=3 >> ends3.html
+
+cat junk1 junk3 > openers.html; <$s awk -f awks/go2.awk space=0    >> openers.html
+echo " "							   >> openers.html
+echo "------------------------------"				   >> openers.html
+echo " "							   >> openers.html
+                                <$s awk -f awks/go2.awk space=1    >> openers.html
+
+if( $p == "CremationSam" ) then
+	cat junk1 junk3 PDFs/rhymewordsonly >$d/rhymewordsonly.html
+	cat junk1 junk3 PDFs/keys           >$d/keys.html
+	/bin/cp -f PDFs/*.pdf          $d
+ 	echo  '<p>I want this page <a href=page0.pdf>as a PDF</a>.  View <a href=http://www.youtube.com/watch?v=akOZkYkt_cQ>recital by Jon.</a>'     >> page0.html
+ 	echo  '<p>I want this page <a href=page0.pdf>as a PDF</a>.  View <a href=http://www.youtube.com/watch?v=akOZkYkt_cQ>recital by Jon.</a>'     >> page1.html
+ 	echo  '<p>I want this page <a href=page0.pdf>as a PDF</a>.  View <a href=http://www.youtube.com/watch?v=akOZkYkt_cQ>recital by Jon.</a>'     >> page2.html
+ 	echo  '<p>I want this page <a href=page0.pdf>as a PDF</a>.  View <a href=http://www.youtube.com/watch?v=akOZkYkt_cQ>recital by Jon.</a>'     >> page3.html
+ 	echo  '<p>I want this page <a href=page0.pdf>as a PDF</a>.  View <a href=http://www.youtube.com/watch?v=akOZkYkt_cQ>recital by Jon.</a>'     >> page4.html
+
+ 	echo  '<p>I want this page <a href=page0.pdf>as a PDF</a>.  View <a href=http://www.youtube.com/watch?v=akOZkYkt_cQ>recital by Jon.</a>'     >> gap4.html
+ 	echo  '<p>I want this page <a href=page0.pdf>as a PDF</a>.  View <a href=http://www.youtube.com/watch?v=akOZkYkt_cQ>recital by Jon.</a>'     >> gap5.html
+ 	echo  '<p>I want this page <a href=page0.pdf>as a PDF</a>.  View <a href=http://www.youtube.com/watch?v=akOZkYkt_cQ>recital by Jon.</a>'     >> gap6.html
+
+ 	echo  '<p>I want this page <a href=page0.pdf>as a PDF</a>.  View <a href=http://www.youtube.com/watch?v=akOZkYkt_cQ>recital by Jon.</a>'     >> ends2.html
+ 	echo  '<p>I want this page <a href=page0.pdf>as a PDF</a>.  View <a href=http://www.youtube.com/watch?v=akOZkYkt_cQ>recital by Jon.</a>'     >> ends3.html
+	endif
+
+/bin/rm -f junk?
+mv -f page?.html gap?.html ends?.html openers.html $d
+/bin/rm -rf title
+
+

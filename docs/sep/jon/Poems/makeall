@@ -1,0 +1,71 @@
+#!/bin/tcsh
+set A = $1
+set D = $2
+echo The Application folder is $A
+echo The Document Destination folder is $D
+
+echo poems to go are in $A/poems
+echo ls $A/poems
+     ls $A/poems
+
+if( -e $D ) then
+else
+	mkdir $D			# ~/Documents/Poems
+endif
+
+cd $A/poems
+foreach p ( * )			#  $p    is a poem name
+	if( -e  $D/$p) then	#  ~/Documents/Poems/SamMcGee
+	else
+	  mkdir $D/$p
+	endif
+end
+
+echo '<body text="#cccc77" bgcolor="#333300"   xLINK="#dddd77" LINK="#ffffbb" VLINK="#aaaa66" ><font size=2 face="Comic Sans">' > $D/index.html
+echo "<center><h2>Nice poems with memorization templates</h2>" >> $D/index.html
+
+cd $A/poems
+foreach p ( *)
+	if(      $p == "CremationSam" ) then
+		            set title = "The Cremation of Sam McGee <br> by Robert Service"
+	else if( $p == "Trees") then
+		            set title = "Trees (excerpt) -- Joyce Kilmer 1886-1918"
+	else if( $p == "TheRaven") then
+		            set title = "The Raven (excerpt) -- by Edgar Allen Poe (1845)"
+	else if( $p == "TheSwing") then
+		            set title = "The Swing -- by Robert Louis Stevenson (1845)"
+	else if( $p == "ElvesCounsel") then
+			set title = "The Lord of the Rings (excerpt) --by J. R. R. Tolkien"
+	else if( $p == "Jabberwocky") then
+			set title = "Jabberwocky -- by Lewis Carroll"
+	else if( $p == "Highwayman") then
+			set title = "The Highwayman (excerpt) -- by Alfred Noyes (1880-1958)"
+	else if( $p == "PaulRevere") then
+			set title = "Paul Revere's Ride -- by Henry Wadsworth Longfellow (1807-1882)"
+	else if( $p == "WoodsFrost") then
+			set title = "Stopping by Woods on a Snowy Evening -- by Robert Frost"
+	else if( $p == "Evangeline") then
+			set title = "Evangeline (excerpt)-- by Henry Wadsworth Longfellow"
+	else if( $p == "RoadNotTakenFrost") then
+			set title = "The Road Not Taken (excerpt) -- by Robert Frost"
+	else if( $p == "RimeAncientMariner") then
+			set title = "Rime of the Ancient Mariner (excerpt) -- by Samuel Taylor Coleridge"
+	else if( $p == "BearInThere") then
+			set title = "A Bear in There -- by Shel Silverstein"
+	else if( $p == "ListenMusnts") then
+			set title = "Listen to the Musn'ts -- by Shel Silverstein"
+	else
+		set title = $p
+	endif
+	echo $title > $A/title							# for particular page
+
+	echo "<p><a href=$p/page0.html>" $title "</a> "  >> $D/index.html 	# for master page
+
+	$A/makeone $A $D $p
+	end
+
+echo "</center> <p>Do you want to <a href=install.html> install new poems?</a>"  >> $D/index.html
+/bin/cp -f $A/inst.html $D/install.html
+		
+echo "How to see your poems?"
+echo "Double click on $D/index.html or drag it onto the Safari, Firefox, or Chrome icon"

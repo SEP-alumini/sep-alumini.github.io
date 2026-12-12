@@ -1,0 +1,51 @@
+#!/bin/csh
+set d = /Applications/SamMcGee
+cd $d
+
+if( -e ~/Documents/SamMcGee) then
+	echo ~/Documents/SamMcGee exists
+else
+	mkdir ~/Documents/SamMcGee
+	echo ~/Documents/SamMcGee was created.
+endif
+set t = ~/Documents/SamMcGee
+
+echo '<body text="#cccc77" bgcolor="#333300"   xLINK="#dddd77" LINK="#ffffbb" VLINK="#aaaa66" ><font size=2 Xface="Comic Sans">' > junk1
+
+echo '<body text="#cccc77" bgcolor="#333300"   xLINK="#dddd77" LINK="#ffffbb" VLINK="#aaaa66" ><font size=2 face="Comic Sans"> <blockquote><blockquote> ' > junk2;
+
+echo "	\
+   <a href=index.html> HOME:</a> &nbsp;	\
+   <a href=page0.html>Whole poem</a>, &nbsp;	\
+   <a href=page1.html>Cues 4</a>,	\
+   <a href=page2.html>3 </a>,	\
+   <a href=page3.html>2 </a>,	\
+   <a href=page4.html>1 </a>, &nbsp;	\
+   <a href=gap3.html>Gaps 3 </a>,	\
+   <a href=gap4.html>4 </a>,	\
+   <a href=gap5.html>5 </a>,	\
+   <a href=gap6.html>6 </a>, &nbsp;	\
+   <a href=openers.html>Openers </a>.	\
+      <pre>" >junk3
+echo "<pre>" > junk4
+
+cat junk1 junk3 > page0.html;   <data awk -f go.awk words=99 >> page0.html
+cat junk1 junk3 > page1.html;   <data awk -f go.awk words=4  >> page1.html
+cat junk1 junk3 > page2.html;   <data awk -f go.awk words=3  >> page2.html
+cat junk1 junk3 > page3.html;   <data awk -f go.awk words=2  >> page3.html
+cat junk1 junk3 > page4.html;   <data awk -f go.awk words=1  >> page4.html
+
+cat junk1 junk3 > gap3.html;   <data awk -f gap.awk keep=3 >> gap3.html
+cat junk1 junk3 > gap4.html;   <data awk -f gap.awk keep=4 >> gap4.html
+cat junk1 junk3 > gap5.html;   <data awk -f gap.awk keep=5 >> gap5.html
+cat junk1 junk3 > gap6.html;   <data awk -f gap.awk keep=6 >> gap6.html
+
+cat junk2 junk3 > openers.html; <data awk -f go2.awk space=0    >> openers.html
+                                <data awk -f go2.awk space=1    >> openers.html
+/bin/rm -f junk?
+
+mv -f page?.html gap?.html openers.html $t
+cp -f index.html install.html $t
+
+echo "Some html files have been created from the file: Applications/McGee/data "
+echo "To see them, drag your file Documents/McGee/index.html onto the Safari or Firefox icon"

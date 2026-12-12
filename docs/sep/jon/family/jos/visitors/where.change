@@ -1,0 +1,61 @@
+here=/net/sepwww/sepwww/pub/sep/jon/family/jos/visitors
+field=/net/kana/jon/bin/all/field
+cd $here
+
+old=08.10.03
+now=`date +%D | sed 's-/-.-g'`
+
+echo From midnight $old to $now          >  where.delta
+echo "change total    file name"         >> where.delta
+echo " "                                 >> where.delta
+
+/bin/cp  where.lately  junk.b
+/bin/cp  where.$old    junk.a
+
+<junk.b sed 's./$..' |./field 2 1 | sort | uniq> junk.bb
+<junk.a sed 's./$..' |./field 2 1 | sort | uniq> junk.aa
+
+/usr/bin/join junk.aa junk.bb |  awk '{print $3-$2, $3, $1}' | sort -k 1nr -k 2nr -k 3 |  awk '{print $1 "\t" $2 "\t" $3}' |  awk '{if($1>0)print}' >> where.delta
+
+echo "<body bgcolor=FFFFCC>\
+     <center><h2>Try go see <a href=..>Jos</a>'s recent visitors and readers</h2>\
+     <em>Activity from midnight $old to $now  </em></center> \
+     <p>Some of these will have links coming back to the Jos site, \
+     others not. Go ahead and try a few; see what happens! \
+     The majority of these visitors come to \
+     <a href=../oop> learn Java from Jos.</a><p>">gobackdel.html
+
+/usr/bin/join junk.aa junk.bb |  awk '{print $3-$2, $1}' | sort -k 1nr -k 2nr -k 3 |  awk '{print $1 "\t" $2 }' |  awk '{if($1>0)print}' > junk99
+
+<junk99 awk '{ if($1>  0  ) print $0 }'|  sort -nr | grep -v '?'   | awk -f goback.awk >> gobackdel.html
+
+/bin/rm junk99
+
+echo "<body bgcolor=FFFFCC>\
+     <center><h2>Recent arrivals at the <a href=..>Jos</a> site</h2>\
+     <em> Those not seen this month until midnight $old to $now  </em></center> \
+     <p>Some of these will have links coming back to the Jos site, \
+     others not. Go ahead and try a few; see what happens! \
+     The majority of these visitors come to \
+     <a href=../oop> learn Java from Jos.</a><p>">newcomers.html
+
+<junk.aa grep -v "?" | grep http > junk.aaa
+<junk.bb grep -v "?" | grep http > junk.bbb
+
+</dev/null gawk 'END{
+	while( getline < "junk.bbb" > 0) {
+		all = $1
+		alln = $2
+		getline < "junk.aaa"
+		some = $1
+		if( all == some) {
+#			print "Bumping out this match=" all
+			}
+		while (all != some) {
+			print alln "\t" all 
+			if( getline < "junk.bbb" == 0) exit;
+			all =  $1
+			alln = $2
+			}
+		}
+	}' | sort -nr | awk -f goback.awk >> newcomers.html

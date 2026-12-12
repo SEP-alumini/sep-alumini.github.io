@@ -1,0 +1,316 @@
+<html>
+
+
+
+<head>
+
+    <script language="javascript" type="text/javascript">
+
+	<!-- 
+
+
+
+    { blank = new Image;(150,300)
+
+      blank.src = "blank.gif";
+
+	  
+
+	}
+
+
+
+
+
+function cannon()
+
+{
+
+	if (parent.frames[1].active == "coordinates")//Have they selected coords?
+
+	{
+
+		parent.frames[1].giveStuff("hiddenexplode");
+
+		alert("Kaboom!");
+
+		document.location="pointdoor.html";
+
+	}
+
+	else 
+
+		alert("The N-9000 LER Supra-Cannon will not shoot without a proper set of coordinates.");
+
+}
+
+// -->
+
+</script>
+
+
+
+</head>
+
+
+
+<body bgcolor="#ffffff" text="#999999">
+
+
+
+<div align="center">
+
+
+
+<table>
+
+
+
+<tr>
+
+
+
+<td valign="bottom">
+
+
+
+<img name="words" src="https://sep-alumini.github.io/sep/jon/family/jos/galoob4/blank.gif" width="150" height="300" Xalt="" border="0">
+
+
+
+</td>
+
+
+
+<td>
+
+
+
+<table border="0"><!--Top Row -->
+
+
+
+<tr>
+
+
+
+<td bgcolor="#999999">
+
+
+
+|
+
+
+
+</td>
+
+
+
+<td bgcolor="#999999" align="center">
+
+
+
+\
+
+
+
+</td>
+
+
+
+<td bgcolor="#999999">
+
+
+
+|
+
+
+
+</td>
+
+
+
+</tr><!-- Picture row -->
+
+
+
+<tr>
+
+
+
+<td bgcolor="#999999">
+
+\
+
+</td>
+
+
+
+<td bgcolor="#999999">
+
+<SCRIPT Language="Javascript">
+
+
+
+<!--
+
+
+
+// Do they have a cookie?
+
+
+
+if (parent.frames[1].getCookie("objects"))//do they have cookie
+
+{
+
+ 	if (parent.frames[1].getCookie("objects").indexOf("explode") != -1)//have they blown it up?
+
+ 		{
+
+			self.document.open();
+
+			self.document.write("<img src='pointdooropen.jpg' border='0'>");             
+
+			self.document.close();
+
+		}
+
+	else
+
+		{
+
+			self.document.open();
+
+			self.document.write("<img src='pointdoor.jpg' usemap='#pointdoor' border='0'>");            
+
+			self.document.close();
+
+		}
+
+}
+
+
+
+else  
+
+	{
+
+		self.document.open();
+
+		self.document.write("<img src='pointdoor.jpg' usemap='#pointdoor' border='0'>");             
+
+		self.document.close();
+
+	}
+
+
+
+
+
+//-->
+
+</SCRIPT>
+
+
+
+</td>
+
+
+
+<td bgcolor="#999999">
+
+
+
+_
+
+
+
+</td>
+
+
+
+</tr><!--bottom row -->
+
+
+
+<tr>
+
+
+
+<td bgcolor="#999999">
+
+
+
+_
+
+
+
+</td>
+
+
+
+<td bgcolor="#999999" align="center">
+
+<a href="https://sep-alumini.github.io/sep/jon/family/jos/galoob4/insidetower.html"><img src="https://sep-alumini.github.io/sep/jon/family/jos/galoob4/downarrow.GIF" width=32 height=32 Xalt="" border="0"></a>
+
+</td>
+
+
+
+<td bgcolor="#999999">
+
+
+
+_
+
+
+
+</td>
+
+
+
+</tr><!--caption -->
+
+
+
+</table>
+
+
+
+</td>
+
+
+
+</tr>
+
+
+
+</table>
+
+
+
+</div>
+
+
+
+
+
+<MAP NAME="pointdoor">
+
+<AREA SHAPE="rect" COORDS="179,107,255,187", href="javascript:cannon()" OnMouseOver="document.images['words'].src='needcoords.gif'" OnMouseOut="document.images['words'].src='blank.gif'">
+
+</MAP>
+
+
+
+
+
+</body>
+
+
+
+</html>
+
+
+

@@ -1,0 +1,114 @@
+
+<html>
+
+<head>
+
+<title>Note - WebTV Browsers and the IFRAME Tag</title>
+<base target="_top">
+<!-- by Jos Claerbout -->
+<meta name="Microsoft Border" content="none, default">
+</head>
+
+<body bgcolor="#F7EFD6" link="#993333" vlink="#666633">
+
+<div align="center"><center>
+
+<table border="0" width="528" cellspacing="0" cellpadding="0">
+  <tr>
+    <td width="528"><strong><font size="5" face="Helvetica">WebTV</font><sup><font face="Helvetica" size="4">®</font></sup><font face="Helvetica"><font size="5"> Browsers
+    and the IFRAME Tag</font></font></strong> <p><font face="Helvetica"><i>April 9,1999</i></font></p>
+    <p><font face="Helvetica">The current WebTV Plus browser has two small bugs that can cause
+    unexpected behavior on sites that use IFRAME tags for displaying content. These bugs will
+    be fixed in upcoming versions of the browser, but this article contains workarounds for
+    developers who can't wait for the next WebTV Plus browser release<sup><a href="#1" target="_self">1</a></sup><a name=".">.</a> </font></p>
+    <p><font face="Helvetica"><b><font size="+1">A Brief Introduction to the IFRAME Tag</font></b>
+    </font></p>
+    <p><font size="3" face="Helvetica">One of the most popular ways to deliver advertising
+    content on the Web is the use of the IFRAME tag, which allows Web developers to create
+    dynamic and interactive banner advertisements. </font></p>
+    <p><font face="Helvetica"><font size="3">The IFRAME (inline frame) tag was developed by
+    Microsoft as a way for Web developers to embed one fully functional Web page within
+    another. The &quot;inline&quot; page can appear in either a fixed or scrollable window on
+    the &quot;host&quot; page.</font> </font></p>
+    <p><font face="Helvetica">Although the IFRAME tag is not supported by&nbsp;Netscape
+    browsers, there are several advantages to using it for displaying ad banners. The main
+    advantage is versatility. Using an &lt;IFRAME&gt; in place of a standard GIF allows Web
+    designers to embed forms and JavaScript into the ad, instead of forcing them to use a less
+    interactive GIF. Web designers looking to achieve the same effect on Netscape browsers
+    frequently use the LAYER tag. For more information on either tag, visit  <a href="http://www.doubleclick.net" target="_blank">DoubleClick.net</a>. </font></p>
+    <p><font face="Helvetica"><b><font size="+1">A Word Of Caution</font></b> </font></p>
+    <p><font face="Helvetica">While the WebTV Plus browser supports the IFRAME tag (the WebTV
+    Classic browser does not), there are a few small bugs. This article will present
+    workarounds for each case where problems might arise. </font></p>
+    <p><font face="Helvetica"><b>Issue #1 - Double Ads</b></font></p>
+    <p><font face="Helvetica">Many sites that use &lt;IFRAME&gt; to display ads find that the
+    WebTV Plus browser shows two ads instead of one. This bug displays both the source URL
+    specified in the opening IFRAME tag as well as any content before the closing IFRAME tag.
+    This is not how the tag is implemented in Internet Explorer.</font></p>
+    <p><font face="Helvetica">For example, what follows is a popular way of delivering IFRAME
+    content to capable browsers and a GIF to non-IFRAME capable browsers. </font></p>
+    <p><font face="Helvetica">&lt;IFRAME src=&quot;http://www.toessel.com/&quot;
+    height=&quot;83&quot; width=&quot;470&quot;&gt;<br>
+    &nbsp;&nbsp;&nbsp; &lt;A HREF='http://www.toessel.com/'&gt; <br>
+    &nbsp;&nbsp;&nbsp; &lt;IMG SRC='http://www.toessel.com/pix/bambi.jpg'&gt;<br>
+    &nbsp;&nbsp;&nbsp; &lt;/A&gt; <br>
+    &lt;/IFRAME&gt; </font></p>
+    <p><font face="Helvetica">Internet Explorer will display the URL specified in the SRC
+    attribute of the &lt;IFRAME&gt;, ignoring the content before the closing tag. Netscape
+    Navigator will ignore the IFRAME tags and simply display the image that comes between
+    them. The WebTV Plus browser, however, will display both.</font></p>
+    <p><font face="Helvetica">Until this bug is fixed, you can avoid this problem by including
+    a brief browser detect for the WebTV Plus browser. This fix sacrifices the original
+    elegance of the &lt;IFRAME&gt; code; if you don't see &quot;double ads&quot; as a problem,
+    you may choose not to implement this workaround.</font></p>
+    <p><font face="Helvetica">&lt;IFRAME src=&quot;http://www.toessel.com/&quot;
+    height=&quot;83&quot; width=&quot;470&quot;&gt;<br>
+    &nbsp;&nbsp;&nbsp; &lt;SCRIPT&gt; <br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (navigator.appName.indexOf(&quot;WebTV
+    Plus&quot;) == -1) <br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; { <br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; document.write(&quot;&lt;A
+    HREF='http://www.toessel.com/'&gt;&quot;); <br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; document.write(&quot;&lt;IMG
+    SRC='http://www.toessel.com/pix/bambi.jpg' &gt;&quot;);<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    document.write(&quot;&lt;/A&gt;&quot;); <br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>
+    &nbsp;&nbsp;&nbsp; &lt;/SCRIPT&gt;<br>
+    &nbsp;&nbsp;&nbsp; &lt;NOSCRIPT&gt; <br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;A HREF='http://www.toessel.com/'&gt; <br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;IMG
+    SRC='http://www.toessel.com/pix/bambi.jpg'&gt;<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;/A&gt; <br>
+    &nbsp;&nbsp;&nbsp; &lt;/NOSCRIPT&gt; <br>
+    &lt;/IFRAME&gt;</font></p>
+    <p><font face="Helvetica"><b>Issue #2 - A Lonely Ad on a Blank Page</b></font></p>
+    <p><font face="Helvetica">Occasionally, pages that use &lt;IFRAME&gt; will load only the
+    content of the &lt;IFRAME&gt;, and nothing more, leaving the rest of the page blank. This
+    is another bug that will be fixed in a future release of the WebTV Plus browser. If you
+    would like to avoid this problem now, however, it's only a matter of being cautious with
+    your JavaScript.</font></p>
+    <p><font face="Helvetica">While most JavaScript will not present a problem, the
+    &quot;document.write&quot; method on a page within an &lt;IFRAME&gt; could. All content
+    dynamically written to an &lt;IFRAME&gt; using the &quot;document.write&quot; method will
+    be loaded in an entirely new page. The browser will load one page partially, then jump to
+    a whole new page to display solely the &lt;IFRAME&gt; content specified in the
+    &quot;document.write&quot; method.</font></p>
+    <p><font face="Helvetica">The best way to avoid this is to simply avoid using JavaScript
+    to dynamically write to any page you plan on using in an &lt;IFRAME&gt;.</font></p>
+    <p><font size="4" face="Helvetica"><b>Conclusion</b></font></p>
+          <p><font face="Helvetica">Unfortunately, every computer product ships 
+            with some bugs. We apologize for any inconvenience these bugs may 
+            have caused you; our engineers are working on fixing them as you read 
+            this. We hope this article will help you avoid problems in the meantime.</font></p>
+    <hr>
+    <p><font face="Helvetica"><a name="1">1 </a>- <small>WebTV Networks, Inc. periodically
+    updates the WebTV browsers. The updates are automatic and require only that the user
+    accept the updates. WebTV Networks, Inc. does not publish the date or the features
+    contained in these updates.&nbsp; <a href="#." target="_self">Back to where you were</a>.</small></font></td>
+  </tr>
+</table>
+</center></div>
+</body>
+</html>
+

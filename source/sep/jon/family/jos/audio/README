@@ -1,0 +1,32 @@
+			SpinDoctor
+Here is how I recorded analog sound using SpinDoctor (it sucks!).
+
+I probably would have done much better with Shareware
+suggested at the missingmanuals.com site,
+for example, Sound Studio for OSX
+
+Unplug external speakers.  (I need the port now.)
+Plug in iMic.
+Spindoctor-->Inputs-->iMic USB
+Press the red disk to record.
+(pause is optional for commercials)
+Press the black box to terminate.
+You will next name a file that goes in the annoyingly deep Roxio place --
+I use the default, to keep from piling up many files down there.
+Next, do a File-->SaveAs to a handy place the desktop.
+You'll be asked to specify a file name.
+(Beware, without telling you, this dippy software won't overwrite
+your previous boo-boo!)
+
+Unplug iMic and plug in speakers.
+You might need to quit and restart any programs using audio ports.
+Test to see if iTunes works on known music files.
+Drag your new desktop file into iTunes.
+Select Advanced-->Convert to MP3.
+Annoyingly, this doesn't destroy your .aiff file
+so you now have both in iTunes and you don't know which one to delete.
+Go down into your Music-->iTunes-->unknown this and that--> delete the .a
+
+
+		Audio Studio Pro (I think).
+Some simpler procedure.

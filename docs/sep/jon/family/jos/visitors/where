@@ -1,0 +1,65 @@
+# Don't use csh or tsch because crontab doesn't.
+# No "set".  No spaces around the =.
+
+here=/net/sepwww/sepwww/pub/sep/jon/family/jos/visitors
+cd $here
+
+#old=`ls -lt /sepwww/current/logs/access_log.* |sed 1q |awk '{print "\"" $6 " " $7 " " $8 "\""}'`
+old=`ls -lt /net/sepwww/sepwww2/oldlog/* |sed 1q |awk '{print "\"" $6 " " $7 " " $8 "\""}'`
+
+now=`date`
+
+echo "Where from since $old"  > where.lately
+date                                 >> where.lately
+echo " "                             >> where.lately
+
+
+grep jos /net/sepwww/sepwww/current/logs/access_log | grep -v 171.64.169.61 | grep -v stanford.edu | grep -v pdf | grep http |  awk '{print $11}' | sort  | gawk '{ if( $1 == prev) count++; else { print count, prev; count=1 } prev=$1 }' | grep -vi illegal | grep -vi nude | grep -vi porn | grep -v lesbian | grep -v lolita | grep -vi slut | grep -v sex| grep -v teen |grep -v fist.com > junk99
+
+
+echo "<body bgcolor=FFFFCC>\
+     <center><h2>Try go see <a href=..>Jos</a> 's visitors and readers</h2>\
+     <em> Where from since $old on $now</em></center> \
+     <p>Some of these will have links coming back to the Jos site, \
+     others not. Go ahead and try a few; see what happens! \
+     The majority of these visitors come to \
+     <a href=../oop> learn Java from Jos.</a><p>"          >goback.html
+
+<junk99 awk '{ if($1>  1  ) print $0 }'|  sort -nr | grep -v '?'   | awk -f goback.awk >> goback.html
+
+echo "<body bgcolor=FFFFCC>\
+     <center><h2>Look for <a href=..>Jos</a> 's non-Java/OOP visitors </h2> \
+     <em> Where from since $old on $now </em></center> " >nooop.html
+< goback.html grep -iv java | grep -iv cs |grep -iv oop|grep -iv object| grep -iv tutor | egrep -iv 'cis[0-9]' | egrep -iv 'comp[0-9]' | grep -iv courses | grep -iv program     >>nooop.html
+
+<junk99 awk '{ if($1>  1  ) print $0 }'| gawk '{print $1 "\t" $2}' | sort -k 1nr -k 2 >> where.lately
+
+
+
+
+/bin/cp where.lately  where.`date +%D | sed 's-/-.-g'`
+
+< where.lately grep q= | sed 's/http.*q=//' |  sed 's/\&.*//' | sed 's/%22//g' | sed 's/%20/+/g'| sed 's/\"//g' | tr A-Z a-z | sort +1 > junk99
+<junk99 gawk '
+{
+  count=$1;
+  name =$2;
+  if( name != nameold) {
+	if( countold > 2)
+		print countold "\t" nameold
+	countold=count
+	nameold=name
+	}
+  else{
+	countold += count
+	}
+  }
+END{
+	if( countold > 2)
+  	print countold "\t" nameold
+  }
+  ' | sort -nr >searches
+
+/bin/rm junk99
+
+

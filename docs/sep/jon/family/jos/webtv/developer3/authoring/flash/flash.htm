@@ -1,0 +1,125 @@
+
+<html>
+
+<head>
+<base target="_top">
+<title>Macromedia Flash and WebTV</title>
+<!-- by Bud Smith -->
+<meta name="Microsoft Border" content="none, default">
+</head>
+
+<body bgcolor="#F7EFD6" link="#993333" vlink="#666633">
+<div align="center"><center>
+
+<table width="530" BORDER="0" CELLSPACING="0" CELLPADDING="0">
+  <tr>
+    <td valign="top"><font FACE="Helvetica"><strong><font size="5">Macromedia Flash and WebTV</font></strong>
+    <p><i>October 8, 1998</i></p>
+    <p>Macromedia Flash is one of the most exciting technologies on the Web. It allows you to
+    add animation and sound to your Web pages easily and &quot;cheaply&quot; -- that is,
+    without the user having to wait for a large download of new content. &quot;Flashed&quot;
+    Web pages can be a great deal of fun to use. Examples of Flash use can be found on the
+    <a href="http://www.macromedia.com/flash" target="_blank">Macromedia</a> Web site.
+    </p>
+    <p>WebTV Networks, Inc. supports the use of Flash as a tool for creating Web sites that
+    work well on both personal computers and WebTV systems. All WebTV systems support Flash 1,
+    and WebTV Plus systems support Flash 2. This article describes how best to use Flash with
+    WebTV systems. </p>
+    <p><strong><font size="4">Why use Flash?</font> </strong></p>
+    <p>Flash allows Web sites to animate with striking visual effects that often require a
+    small amount of data, often a few dozen kilobytes (KB) or less, adding only a few seconds'
+    wait to the download time for a Web page. (A typical home computer user or WebTV user
+    receives data at a rate of about 2-3 KB per second.) In cases where Flash content replaces
+    existing graphics, there may be no net impact on download times. Flash is a practical and
+    immediately useful step up from today's static Web pages to the full-motion but
+    non-interactive sound and video found on television. </p>
+    <p>Flash is one of the few plug-in technologies to have achieved widespread use among Web
+    authors and widespread support among Web users. Hundreds of sites have been
+    &quot;flashed&quot; and tens of millions of copies of Flash players have been downloaded
+    by users. Internet Explorer users who encounter Flash content automatically get a Flash 3
+    ActiveX control downloaded to them, and a plug-in version of the Flash 3 player is
+    integrated into new versions of Netscape Navigator. (The Flash player is only about 100 KB
+    in size.) </p>
+    <p><strong><font " size="4">Flash and WebTV</font></strong></p>
+    <p>So, what about Flash and WebTV? The fast downloads for animated content made possible
+    by Flash are a natural fit for the WebTV audience. As a result, WebTV is committed to
+    supporting Macromedia Flash. </p>
+    <p>At this time, WebTV supports different versions of Flash as follows: <ul>
+      <li>Flash 1: Animation, buttons. Supported by WebTV Classic and WebTV Plus.</li>
+      <li>Flash 2: Sound support, smaller downloads. Supported by WebTV Plus. </li>
+      <li>Flash 3: New animation effects, actions, transparency. Not currently supported by WebTV.
+      </li>
+    </ul>
+    <p>To reach the largest possible number of WebTV users, use Flash 1. If you want
+    additional features and are willing to target only WebTV Plus users, use Flash 2. </p>
+    <p><strong><font size="4">Authoring Flash for WebTV</font></strong></p>
+    <p>There is currently great opportunity in developing Flash content for WebTV. Working
+    with Flash on WebTV requires the developer to address a few issues:</p>
+    <p><strong>TV display</strong></p>
+    <p>WebTV uses a television as a display unit, and you need to test the appearance of your
+    Flash animations on one or more television sets so you can find and address any
+    differences with their appearance on computer monitors. You can create Flash content that
+    looks good on both kinds of displays or design TV-specific content and deliver it only to
+    WebTV systems using a <a href="../../design/sniffer/Default.htm">browser sniffer</a>. </p>
+    <p><strong>Memory limitations</strong></p>
+    <p>Since WebTV does not currently support Flash's streaming capability the WebTV unit must
+    receive all Flash data before it starts to play back, and can only play back Flash
+    animations and sounds that fit into the amount of memory available on the WebTV unit at
+    that time. The amount of available memory on a WebTV system can vary depending on the
+    content of the rest of the Web page and other factors. It's usually safe to assume 100 KB
+    of RAM is available to store downloaded data, but you need to test your Flash content on a
+    WebTV system to be sure it works.</p>
+    <p><strong>Implementation details</strong></p>
+    <p>Flash implementations on WebTV differ in some ways from the personal computer
+    implementations, and these differences are exacerbated by the memory limitations of WebTV.
+    Examples:<ul>
+      <li>When playing sound, WebTV stops anti-aliasing graphics in order to make more memory
+        available for sound. </li>
+      <li>If a sound file is too large to fit in memory, it won't play. </li>
+      <li>Synchronization between sound and animation is not as good as on a personal computer. </li>
+    </ul>
+    <p>As a result of these concerns, it's best to use sound sparingly in Flash content to be
+    played back on WebTV, or use MIDI, which can be controlled more easily and which takes up
+    much less room in memory. The best way to identify implementation differences is to build
+    up and test your Flash content one feature at a time. </p>
+    <p><strong>WebTV Viewer support</strong></p>
+    <p>Flash playback is supported on the WebTV Viewer, so you can do initial testing of your
+    Flash content on your PC using the Viewer. The WebTV Viewer currently supports the WebTV
+    Plus 2.2 code base and has some differences in memory management and graphics display from
+    a WebTV box, so you should test on actual WebTV systems (both the Classic and the Plus)
+    before publishing your Flash content on the Web. </p>
+    <p><strong><font size="4">The Create - Test - Revise Cycle for Flash and WebTV</font></strong></p>
+    <p>Whether on personal computers or WebTV, a little Flash goes a long way. A small Flash
+    animation downloads quickly and starts working before the user is even aware of it. Larger
+    animations and sound take longer to download, irritating the user. The smaller the size of
+    your Flash content, the more likely it is to have a positive impact on the user. </p>
+    <p>This &quot;less is more&quot; design guideline for Flash content is especially
+    important when developing Flash content for use on WebTV. The best way to create Flash
+    content that works on WebTV is to follow a strict plan of creating, testing, and revising
+    your content: <ul>
+      <li><strong>Create. </strong>Start by creating a very small Flash animation with no sound
+        for use on WebTV. Any animation that produces a visible result is acceptable for this
+        initial stage. </li>
+      <li><strong>Test. </strong>Host your animation on a Web site and access it via WebTV. (If
+        you need to support WebTV Classic systems, test on a Classic if possible.) Test the
+        animation's functionality and appearance. </li>
+      <li><strong>Revise. </strong>Once your simple animation is working, revise it. Gradually add
+        size, complexity and even sound to your animation, testing repeatedly, until you reach
+        your design goal. </li>
+    </ul>
+    <p>Once you have your Flash content working well on WebTV, you're ready for final testing.
+    Put the content in the actual Web page that will contain it, and test the page and its
+    Flash content on a WebTV Classic system and a WebTV Plus system. Make sure you've
+    eliminated any problems, then deploy the &quot;Flashed&quot; Web page. </p>
+    <p><strong><big>Flash Forward</big></strong></p>
+    <p>WebTV is interested in knowing more about your experiences in developing Flash content
+    for WebTV. Please use the <a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/wwwboard/webd/post.htm#post">Web
+    Design For WebTV</a> forum to relate any issues, successes or suggestions.</font></p>
+    <p><font FACE="Helvetica">&nbsp;</font></p>
+    <p><font FACE="Helvetica">&nbsp;</font></td>
+  </tr>
+</table>
+</center></div>
+</body>
+</html>
+

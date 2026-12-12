@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Metro Tabs 2.2 - Responsive Tabs with Metro UI</title>
+<meta name="description" content="Modern Metro UI Responsive Tab jQuery Plugin" />
+
+
+<script type="text/javascript">
+	if (top != self) {
+		window.open(self.location.href, '_top');
+	}
+</script>
+
+
+<link href='http://fonts.googleapis.com/css?family=Roboto|Wire+One|Economica' rel='stylesheet' type='text/css' />
+
+
+<!-- SONHLAB Base -->
+<link rel="stylesheet" href="https://sep-alumini.github.io/bob-teaching-research/sep/bob/css/sonhlab-base.css" type="text/css" />
+<!-- MetroTab CSS -->
+<link rel="stylesheet" href="https://sep-alumini.github.io/bob-teaching-research/sep/bob/css/metrotab-v2.css" type="text/css" />
+<meta name="viewport" content="width=device-width, user-scalable=no" />
+
+<!--[if lt IE 9]>
+<script type="text/javascript">
+document.createElement('header');
+document.createElement('section');
+document.createElement('figure');
+document.createElement('figcaption');
+</script>
+<![endif]-->
+
+
+<!-- Start jQuery Library -->
+
+<!--[if !IE]> -->
+<script type="text/javascript" src="https://sep-alumini.github.io/bob-teaching-research/sep/bob/js/jquery/jquery.min.2.1.0.js"></script>
+<!-- <![endif]-->
+
+<!--[if gte IE 9]>
+<script type="text/javascript" src="js/jquery/jquery.min.2.1.0.js"></script>
+<![endif]-->
+
+<!--[if lt IE 9]>
+<script type="text/javascript" src="js/jquery/jquery.min.1.11.js"></script>
+<![endif]-->
+
+<!-- End jQuery Library -->
+
+
+<!-- jQuery Easing Plugin -->
+<script type="text/javascript" src="https://sep-alumini.github.io/bob-teaching-research/sep/bob/js/jquery/jquery.easing.min.13.js"></script>
+
+<!-- the mousewheel plugin -->
+<script type="text/javascript" src="https://sep-alumini.github.io/bob-teaching-research/sep/bob/js/jscrollpane/jquery.mousewheel.min.js"></script>
+
+<!-- the jScrollPane script -->
+<script type="text/javascript" src="https://sep-alumini.github.io/bob-teaching-research/sep/bob/js/jscrollpane/jquery.jscrollpane.min.js"></script>
+
+<!-- Masonry Plugin -->
+<script type="text/javascript" src="https://sep-alumini.github.io/bob-teaching-research/sep/bob/js/masonry/jquery.masonry.min.js"></script>
+
+<!-- Modernizr Transition -->
+<script type="text/javascript" src="https://sep-alumini.github.io/bob-teaching-research/sep/bob/js/masonry/modernizr-transitions.js"></script>
+
+<!-- MetroTab Plugin -->
+<script type="text/javascript" src="https://sep-alumini.github.io/bob-teaching-research/sep/bob/js/metrotab-v2.dev.js"></script>
+
+<!-- Call MetroTab Plugin -->
+<script type="text/javascript">
+$(document).ready(function() {
+	
+	$('.metrotabs').metrotabs({
+			outeffect : 'swing',
+			ineffect :	'swing',
+			moveout : 'BottomOrRight', // TopOrLeft | BottomOrRight
+			movein : 'TopOrLeft', // TopOrLeft | BottomOrRight
+			outduration : 400,
+			induration : 400,
+			minibartitle: 'Click to Show All Tabs',
+			mtEffect : 'vertical' // vertical | horizontal | fade
+		});
+	
+	
+});
+</script>
+
+
+</head>
+
+<body>
+
+
+
+<section id="mainform">
+
+	<h1>
+    	<a href="http://docs.sonhlab.com/metrotab-responsive-metro-ui-tabs/" target="_blank">MetroTab</a>
+    </h1>
+
+
+
+	<!-- START METROTAB -->
+    <div class="metrotabs">
+    
+        <div class="mt-blocksholder floatleft">
+        
+       
+            <div id='tileboxjs' class="tile-bt-tall img-purtywood mt-tab mt-loadcontent">
+                <a href="javascript:void(0);">
+                <img src="https://sep-alumini.github.io/bob-teaching-research/sep/bob/images/metrotab/icon.png" alt="" />
+                <span class="light-text"><strong>TileBox JS</strong></span>
+                </a>
+            </div>
+			
+			<div id='openmes' class="tile-bt-large solid-green-2 mt-tab mt-loadcontent mt-active">
+                <a href="javascript:void(0);">
+                <img src="https://sep-alumini.github.io/bob-teaching-research/sep/bob/images/metrotab/icon.png" alt="" />
+                <span class="light-text">OpenMes</span>
+                </a>
+            </div>
+            
+            <div id='openpanel' data-ext="html" class="tile-bt-long solid-orange-2 mt-tab mt-loadcontent">
+                <a href="javascript:void(0);">
+                <img src="https://sep-alumini.github.io/bob-teaching-research/sep/bob/images/metrotab/icon.png" alt="" />
+                <span class="light-text">OpenPanel</span>
+                </a>
+            </div>
+            
+			<div id='openfooter' class="tile-bt-long img-wildoliva mt-tab mt-loadcontent">
+                <a href="javascript:void(0);">
+                <img src="https://sep-alumini.github.io/bob-teaching-research/sep/bob/images/metrotab/icon.png" alt="" />
+                <span class="light-text">OpenFooter</span>
+                </a>
+            </div>
+            
+            <div class="tile-bt solid-red mt-tab">
+                <a href="http://sonhlab.com" target="_blank">
+					<img src="https://sep-alumini.github.io/bob-teaching-research/sep/bob/images/metrotab/icon.png" alt="" />
+					<span class="light-text">Link</span>
+                </a>
+            </div>
+			
+			<div id='nuxion' class="tile-bt solid-blue-2 mt-tab mt-loadcontent">
+                <a href="javascript:void(0);">
+                <img src="https://sep-alumini.github.io/bob-teaching-research/sep/bob/images/metrotab/icon.png" alt="" />
+                <span class="light-text">Nuxion</span>
+                </a>
+            </div>
+
+			
+			<div id='tabionjs' class="tile-bt-large solid-red-2 mt-tab mt-loadcontent">
+                <a href="javascript:void(0);">
+                <img src="https://sep-alumini.github.io/bob-teaching-research/sep/bob/images/metrotab/icon.png" alt="" />
+                <span class="light-text">Tabion jQuery</span>
+                </a>
+            </div>
+
+        <div class="clearspace"></div>
+        
+        </div>
+        
+        <!-- START CONTENT -->
+        <div class="mt-contentblock mt-contentblockstyle floatleft">
+			<div class="mt-content"></div>
+        </div>
+        <!-- END CONTENT -->
+    
+     
+    </div><div class="clearspace"></div>
+	<!-- END METROTAB -->
+	
+	
+	
+
+
+	<div style="padding:20px 0px; margin:100px 5px;">
+        <div class="tile-bt-long solid-green hovershadow-green">
+            <a href="http://docs.sonhlab.com/metrotab-responsive-metro-ui-tabs/" target="_blank" title="MetroTab version 2.1 Docs">
+                <img src="https://sep-alumini.github.io/bob-teaching-research/sep/bob/images/metrotab/documents.png" alt="MetroTab Docs" />
+                <span class="light-text" style="margin-left:5px; font-size:20px;">Docs</span>
+            </a>
+        </div>
+    </div>
+
+
+</section>
+
+
+
+
+
+
+<div id="mt-station">
+
+
+<!-- MetroTab Content -->
+<div data-mtid="openmes">
+	<div class="">
+        
+        <h3 class="dark-text">
+			<a href="http://docs.sonhlab.com/openmes-jquery-open-animation-messages/" target="_blank" class="dark-text">
+			OPENMES JQUERY – OPEN MESSAGES WITH ANIMATION EFFECTS
+			</a>
+		</h3>
+                
+        <div class="dark-text">
+            
+                <p>
+                    OpenMes is a jQuery plugin that is used to create unlimited popups, lightbox, messages, notifications with a lot of animation effects, support text, images, videos and also complicated HTML code. Additionally, OpenMes allows to combine inline and AJAX content for best SEO and performance.
+                </p>
+                    
+                <p>
+                        <a href="http://docs.sonhlab.com/openmes-jquery-open-animation-messages/" target="_blank" class="resimg">
+                        <img src="https://sep-alumini.github.io/bob-teaching-research/sep/bob/images/demo/openmes-jquery-banner.png" alt="openmes-jquery-plugin" />
+                        </a>
+                </p>
+            
+            	<div class="readmore">
+					<a href="http://docs.sonhlab.com/openmes-jquery-open-animation-messages/" target="_blank" class="demoitem solid-black light-text floatleft">
+						READ MORE
+					</a>
+					<div class="clearspace"></div>
+				</div>
+            
+        </div>
+        
+	</div>
+
+</div>
+<!-- End MetroTab Content -->
+
+</div>
+<!-- END METROTAB STATION -->
+
+
+
+
+
+
+
+</body>
+</html>

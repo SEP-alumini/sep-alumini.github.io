@@ -1,0 +1,94 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+<HEAD>
+	<TITLE>Untitled</TITLE>
+	<script>
+		function loadRGB()
+	{
+		if(parent.loaded==1) // has formframe loaded?
+			parent.frames.formFrame.populateRGB(parent.frames.formFrame.getChoice());
+	}
+	</script>
+
+
+</HEAD>
+<body bgcolor="#000033" text="#e6e6e6" link="#33CC99" vlink="#33CC99" onLoad="loadRGB()">
+<form name="ColorForm" action="nothing" method="POST">
+<table>
+	<tr>
+		<td>
+			<font size=6 color=pink>1</font><font color=pink> <b>Select a page attribute</b>
+		</td>
+		<td>
+			<select name="optionList" size="1" onChange="populateRGB(getChoice())">
+				<option value="Background">Background</option>
+				<option value="Text">Text</option>
+				<option value="Link">Link</option>
+				<option value="Link">Visited Link</option>
+			</select>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<font size=6 color=pink>2</font><font color=pink> <b>Input a color</b> 
+		</td>
+		<td>
+<table border=0 cellpadding=0 cellspacing=0>
+
+        <tr>
+
+        <td><p align="left">R</td>
+
+        <td><input TYPE="text" name="r" value="0" size="3" onChange="parent.frames.formFrame.RGBchange(this.name)" align="left"></td>
+
+                <td align="right">H</td>
+
+                <td align="left"><input type="text" size="3" name="h" value="0" onChange="parent.frames.formFrame.HSBchange(this.name)">&#176;</td>
+				<td rowspan=4 valign="middle" align="center">
+				<input type=button onClick="document.location='uberBoxesb.html'" value="Basic"><BR>
+				<a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/RevisedColorpick2/javaColors.html" target="tvColor">Browser-Safe Palette</a>
+				</td>
+
+        </tr>
+
+        <tr>
+
+                <td><p align="left">G</td>
+
+                <td><input TYPE="text" name="g" value="0" size="3" onChange="parent.frames.formFrame.RGBchange(this.name)"> </td>
+
+          <td align="right">S</td><td> 
+          <input type="text" size="3" name="s" value="0"
+          onChange="parent.frames.formFrame.HSBchange(this.name)">%</td>
+    </tr>
+           <tr>
+              <td>
+        <p align="left">B</td><td>
+      <input TYPE="text" name="b" value="0" size="3" onChange="parent.frames.formFrame.RGBchange(this.name)"> </td>
+        <td align="right">B</td>
+                  <td  align="left"><input type="text"
+
+          size="3" name="v" value="0" onChange="parent.frames.formFrame.HSBchange(this.name)">%</font>
+      </td>
+    </tr>
+        <tr>
+                <td align="left" >&nbsp;</td>
+                <td><input type="text" name="theirHex" value ="000000" size=6 onChange="parent.frames.formFrame.hexChange(this.value)"></td>
+                <td align="right">Y</td>
+                <td><input type="text" size="3" name="Y" value="0" onChange="resetY()"></td>
+        </tr>
+</table>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<font size=6 color=pink>3</font><font color=pink><b> Press this button</b> 
+		</td>
+		<td>
+			<input type=button onClick="parent.frames.formFrame.change()" value="Show Color">
+		</td>
+	</tr>
+</table>
+</form>
+</BODY>
+</HTML>

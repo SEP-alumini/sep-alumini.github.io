@@ -1,0 +1,96 @@
+<font face=sans-serif>
+
+<head>
+<title>
+Standing Jos (panel movie)
+</title>
+</head>
+
+<body bgcolor='FFFFCC' onload="cycle()">
+
+<!--
+<img src=pic/withyunside.jpg width=117 height=482>
+<img src=pic/dutchside.jpg width=117 height=482>
+<img src=pic/sushiside.jpg width=117 height=482>
+<img src=pic/wedside.jpg width=117 height=482>
+<img src=pic/baldside.jpg width=117 height=482>
+<img src=pic/homercampbb.jpg width=117 height=482>
+<img src=pic/peeside.jpg width=117 height=482>
+<img src=pic/surfside.jpg width=117 height=482>
+<img src=pic/zoonar.jpg width=117 height=482>
+<img src=pic/turtleside.jpg width=117 height=482>
+-->
+
+
+<script><!--
+
+  var side1 = new Image;  side1.src = "pic/withyunside.jpg";
+  var tide1 = new Image;  tide1.src = "pic/dutchside.jpg";
+
+  var side2 = new Image;  side2.src = "pic/sushiside.jpg";
+  var tide2 = new Image;  tide2.src = "pic/wedside.jpg";
+
+  var side3 = new Image;  side3.src = "pic/baldside.jpg";
+  var tide3 = new Image;  tide3.src = "pic/homercampbb.jpg";
+
+  var side4 = new Image;  side4.src = "pic/peeside2.jpg";
+  var tide4 = new Image;  tide4.src = "pic/surfside.jpg";
+
+  var side5 = new Image;  side5.src = "pic/zoonar.jpg";
+  var tide5 = new Image;  tide5.src = "pic/turtleside.jpg";
+
+  var r1 = new Array( side1.src, tide1.src);
+  var r2 = new Array( side2.src, tide2.src);
+  var r3 = new Array( side3.src, tide3.src);
+  var r4 = new Array( side4.src, tide4.src);
+  var r5 = new Array( side5.src, tide5.src);
+	var i = 0;
+	var i1 = 0;
+	var i2 = 0;
+	var i3 = 0;
+	var i4 = 0;
+	var i5 = 0;
+	function cycle() {
+		if( document.images) {
+			document.doca.src = r1[i1];
+			document.docb.src = r2[i2];
+			document.docc.src = r3[i3];
+			document.docd.src = r4[i4];
+			document.doce.src = r5[i5];
+			setTimeout("cycle()", 4 * 800)
+			if( i==0) { i1++; if( i1==2) i1=0}
+			if( i==1) { i2++; if( i2==2) i2=0}
+			if( i==2) { i3++; if( i3==2) i3=0}
+			if( i==3) { i4++; if( i4==2) i4=0}
+			if( i==4) { i5++; if( i5==2) i5=0}
+			i++;  if( i == 5)  i = 0
+
+		}
+	}
+  //-->
+</script>
+
+	<table width=100% >
+	<tr>
+	<td>
+	<img name="doca" src=https://sep-alumini.github.io/sep/jon/family/jos/pic/turtleside.jpg width=200 height=820 border=1>
+	</td><td>
+	<img name="docb" src=https://sep-alumini.github.io/sep/jon/family/jos/pic/turtleside.jpg width=200 height=820 border=1>
+	</td><td>
+	<img name="docc" src=https://sep-alumini.github.io/sep/jon/family/jos/pic/turtleside.jpg width=200 height=820 border=1>
+	</td><td>
+	<img name="docd" src=https://sep-alumini.github.io/sep/jon/family/jos/pic/turtleside.jpg width=200 height=820 border=1>
+	</td><td>
+	<img name="doce" src=https://sep-alumini.github.io/sep/jon/family/jos/pic/turtleside.jpg width=200 height=820 border=1>
+	</td>
+	</tr>
+	</table>
+
+
+</body>
+
+<!--
+<img src=pic/homercampbb.jpg width=117 height=482>
+-->
+
+

@@ -1,0 +1,77 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+<HEAD>
+	<TITLE>Untitled</TITLE>
+	<script><!--
+	/*
+	function loadRGB() 
+	{
+    	if (parent.frames.formFrame) 
+    	{
+			parent.frames.formFrame.populateRGB(parent.frames.formFrame.getChoice());
+    	}
+    	else
+        	setTimeout('loadRGB()', 500);
+	}
+	*/
+	
+	function loadRGB()
+	{
+		if(parent.frames.length > 2) // has formframe loaded?
+			parent.frames.formFrame.populateRGB(parent.frames.formFrame.getChoice());
+	}
+	
+	//-->
+	</script>
+</HEAD>
+<body bgcolor="#000033" text="#e6e6e6" link="#e6e6e6" vlink="#e6e6e6" onLoad="loadRGB()">
+<form name="ColorForm" action="nothing" method="POST" onSubmit="fixValues()">
+<p align="left">
+<table border=0>
+<tr>
+<td>
+
+
+  <table border=0 cellpadding=0 cellspacing=0>
+	 <td>
+Red</td>
+	  <td><input TYPE="text" name="r" value="0" size="3" onChange="parent.frames.formFrame.RGBchange(this.name)" align="left"></td>
+</tr>
+<tr>
+	
+	<td>Green</td><td height="15"><input TYPE="text" name="g" value="0" size="3" onChange="parent.frames.formFrame.RGBchange(this.name)"></td>
+</tr>
+<tr>
+	<td>Blue</td>
+    <td><input TYPE="text" name="b" value="0" size="3" onChange="parent.frames.formFrame.RGBchange(this.name)"> </td>
+</tr>
+<tr>
+	<td><b>Hex</b></td>
+	<td><input type="text" name="theirHex" value ="000000" size=6 onChange="parent.frames.formFrame.hexChange(this.value)">
+</tr>
+ </table>
+ 
+
+
+
+<!--
+Red &nbsp;&nbsp;&nbsp;<input TYPE="text" name="r" value="0" size="3" onChange="parent.frames.formFrame.RGBchange(this.name)" align="left">
+<BR>Green <input TYPE="text" name="g" value="0" size="3" onChange="parent.frames.formFrame.RGBchange(this.name)">
+<BR>Blue &nbsp;&nbsp;&nbsp;<input TYPE="text" name="b" value="0" size="3" onChange="parent.frames.formFrame.RGBchange(this.name)">
+<BR><b>Hex</b> <input type="text" name="theirHex" value ="000000" size=6 onChange="parent.frames.formFrame.hexChange(this.value)">
+-->
+ 
+ 
+ </td>
+ <td>
+
+<li><a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/RevisedColorpick2/javaColors.html" target="tvColor">Browser-Safe Colors</a>
+<br><li><a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/RevisedColorpick2/extendedBoxes.html">More Options</a>
+
+</td>
+
+</tr>
+</table>
+</form>
+</BODY>
+</HTML>

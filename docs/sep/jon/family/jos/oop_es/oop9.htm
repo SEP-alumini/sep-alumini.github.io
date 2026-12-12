@@ -1,0 +1,124 @@
+<html>
+<head>
+<title>
+Tutorial de Java: &#161;No temas la POO!
+</title>
+<meta name="description" content="No temas a Java! Revisa ésta indolora introducción (incluso un poco entretenida).">
+<meta name="keywords" content="Java tutorial, object oriented, programming, java, tutorial, orientada a objetos, programacion, programación">
+</head>
+<body style="background:#ffffff; background-image:url(smalletters.gif); background-repeat: repeat-y;">
+
+<ul><ul>
+<p align=right><font size=2>Traducci&oacute;n, art&iacute;culo original <a href="https://sep-alumini.github.io/sep/jon/family/jos/oop/oop1.htm">aqu&iacute;</a></font></p>
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/littledontfear.gif" align = "right">
+<br>
+<br>
+<br>
+<p>Para &eacute;ste punto, Eunice est&aacute; muy orgullosa de ella misma, ha creado un villano que puede experimentar casi todo el rango de viles actividades que ellos hacen. Pero, solo para cerrar con broche de oro, Eunice decide que el villano debe tener la habilidad de secuestrar damiselas. Se prepara para escribir un m&eacute;todo mas. Lo que diferenc&iacute;a &eacute;ste m&eacute;todo de los otros, es que necesita informaci&oacute;n de alguien que no es un villano, para ser secuestrada, le vamos a llamar damisela. Para hacerla flexible (y para varias damiselas), Eunice deja la identidad de la damisela en blanco por ahora.</p>
+</font>
+<br>
+<hr>
+<br>
+<div align = center>
+<table width = 65% border = 3 cellpadding = 10>
+<tr>
+<td>
+<font color = green>
+	Si se supone que el villano secuestre una damisela, que secuestre a la damisela espec&iacute;fica, luego que aumente el n&uacute;mero de damiselas que ha secuestrado. Luego que imprima: "&#161;Oh Dios mio (damisela espec&iacute;fica) ha sido secuestrada!"
+</font>
+</td>
+</tr>
+</table>
+</div>
+<font color = green>
+<p>Ahora que ya pueden ver la flexibilidad que Eunice tiene al escribir sus historias; ella puede especificar ciertas cosas solo cuando la trama sea escrita. Y al escribir que la damisela va a tener cierto nombre, pero sin decir cual, podemos ver esa flexibilidad. Tambi&eacute;n ha usado un enunciado de impresi&oacute;n que va a mostrar la informaci&oacute;n que ha reunido el m&eacute;todo con el un evento. &#161;Qu&eacute; f&aacute;cil!</p>
+</font>
+<br>
+<hr>
+<br>
+<div align = center>
+<table width = 65% border = 3 cellpadding = 10>
+<tr>
+<td>
+
+<font color = #995500>
+	<dt>secuestrarDamisela (nombre)</dt>
+		<dd>agregar una al n&uacute;mero de damiselas que el villano ha secuestrado.</dd>
+		<dd>imprimir "&#161;Oh Dios mio (la damisela espec&iacute;fica) ha sido secuestrada!</dd>
+</font>
+</td>
+</tr>
+</table>
+</div>
+<font color = #995500>
+<p>No tengo nada que decirles. Si se sienten mal por entender todo hasta ahorita, entonces pueden leer la secci&oacute;n roja para &eacute;ste.</p>
+</font>
+<br>
+<hr>
+<br>
+<div align = center>
+<table width = 65% border = 3 cellpadding = 10>
+<tr>
+<td>
+<font color = red>
+	
+	<dt>public void secuestrarDamisela (Humanos damisela) {</dt>
+		<dd>this.damisela = damisela;</dd>
+		<dd>numeroDeDamiselas++;</dd>
+		<dd>System.out.println("El Villano ha secuestrado a " + damisela.comoTeLlamas());</dd>
+	<dt>}</dt>
+<br>
+}
+
+</font>
+</td>
+</tr>
+</table>
+</div>
+
+<font color = red>
+<p>Quiz&aacute;s se estar&aacute;n diciendo: "&#161;Geez! Me deb&iacute; haber quedado en la parte verde" No se preocupen. Se ve mucho peor de lo que en realidad es, y probablemente ya entendieron la mayor parte. 
+<br>
+<br>Primero, tenemos el nombre del m&eacute;todo: "secuestrarDamisela". Sin sorpresas hasta aqu&iacute;. Entonces, entre esos par&eacute;ntesis, tenemos "Humanos damisela". Lo que est&aacute; entre los par&eacute;ntesis se llama argumento. Nos ayuda a hacer el m&eacute;todo mas espec&iacute;fico. Cuando Eunice comienza a escribir la trama, en alg&uacute;n punto va a querer que su villano secuestre a una damisela (&#191;Qu&eacute; clase de libro del viejo oeste ser&iacute;a sin una damisela secuestrada?). Pero si ella escribe en la trama: "villano.secuestrarDamisela()", no ser&iacute;a muy divertido para el lector. &#191;Qui&eacute;n ha sido secuestrada? &#191;Cu&aacute;l es su nombre?. Sinti&eacute;ndose orgullosa de siempre tener personajes femeninos fuertes, Eunice quiere ponerle nombre a la damisela que es secuestrada. Entonces, cuando la trama dice "secuestrarDamisela", siempre va a decir el nombre de la damisela que est&aacute; siendo secuestrada como un argumento. "Humanos", que viene antes de "damisela", le dice al editor que la cosa que va a ser secuestrada es una humano. A su editor no le gustan las sorpresas, asi que saber que es una humano la secuestrada, y no una oveja por ejemplo, reduce el tiempo de conjeturas al final.</p>
+
+<p>La siguiente l&iacute;nea es otro intento de Eunice de complacer a su quisquilloso editor, &#161;Qu&eacute; es incluso mas exigente que ella! Incluso cuando ella ha mandado el nombre de la damisela como argumento, su editor no la va a dejar usarla en el m&eacute;todo hasta que haya anotado que la "damisela" que <a href = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/oop6.htm#damisela"> declar&oacute; como una variable de "Villanos"</a> sea igual al valor dado en el argumento del m&eacute;todo.</p>
+
+<p>Cumpliendo al fin todas las peripecias de su editor (no esperen entenderlo todo de inmediato, &#161;A Eunice le tom&oacute; un par de semanas!"), Eunice se pone a terminar su m&eacute;todo. Una vez que el villano ha secuestrado a la damisela, la variable "numeroDeDamiselas" va a aumentar por uno, as&iacute; que Eunice pone el mismo "++" despu&eacute;s de numeroDeDamiselas que hab&iacute;a puesto despu&eacute;s de "ebriedad" en el <a href = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/oop7.htm#tomar">ejemplo "tomarWhiskey".</a> </p>
+
+<p>Con el escenario preparado, Eunice decide que es tiempo de hacer saber a sus lectores lo que sigue. Entonces, el enunciado "System.out.println". Un poco verboso, pero le hace saber a su editor que lo que viene entre los par&eacute;ntesis va en el texto final de el libro; todo el texto que ella ponga entre comillas.
+<br><br> &#191;Pero, porqu&eacute; la variable 'damisela.comoTeLlamas' no est&aacute; entre comillas entonces? Por que no es una literal, es mas bien un <b>m&eacute;todo del objeto.</b> Al no poner las comillas, Eunice le hace saber a su editor que debe ir a buscar el objeto damisela (va a descubir que es parte de la clase "Humanos"), entonces va a buscar por el m&eacute;todo "comoTeLlamas" (va a ver que regresa el nombre de la damisela). &#161;Todo &eacute;sto para el nombre de la damisela!!</p>
+
+<p>Si ella hubiera escrito: damisela.comoTeLlamas dentro de comillas, el editor hubiera impreso el libro: "&#161;El villano ha secuestrado + damisela.comoTeLlamas!"... No hay Premio Pulitzer para eso.
+<br><br>Para que el editor substituya la variable del nombre por la palabra nombre, Eunice cierra las comillas antes de escribirlo. El signo "+" le dice al editor que ella quiere concatenar los dos enunciados.</p>
+
+<p>Por suerte para ustedes, la siguiente p&aacute;gina es de revisi&oacute;n.</p>
+</font>
+
+
+<br>
+<br>
+<br>
+<hr>
+<br>
+<table width = 100%>
+<tr>
+<td width = 33% >
+<a href = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/oop8.htm">
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/Back.gif" height = "38" width = "92" border = "0">
+</a>
+</td>
+<td width = "33%">
+<a href = "https://sep-alumini.github.io/sep/jon/family/jos/oop/index.html">
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/Home.gif" height = "38" width = "103" border = "0">
+</a>
+</td>
+<td width = "33%">
+<a href = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/oop95.htm">
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/Next.gif" height = "36" width = "87" border = "0">
+</a>
+</td>
+</tr>
+</table>
+</ul></ul>
+</body>
+</html>

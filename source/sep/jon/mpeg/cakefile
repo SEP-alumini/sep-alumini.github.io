@@ -1,0 +1,27 @@
+
+$Convert input-vplot-file output-mpeg-file #of-frames #of-x-raster #of-y-raster
+
+#define FIGLIST hole passfill ras18 seasat tenthou vesuvio whitepruf lace3 galilee 
+#define FIGLIST whitepruf
+
+#define SOURCE /jon/tdffigs/md
+
+now&:
+	ls -l SOURCE/whitepruf.v
+	vplot2mpeg SOURCE/whitepruf.v whitepruf.mpeg 1 300 300
+
+
+$mpegs&:  [[ sub -i X X.mpeg    FIGLIST ]]
+$
+$%.mpeg : SOURCE/%.v3 %.p		if     exist SOURCE/%.v3
+$	vplot2mpeg SOURCE/%.v3 %.mpeg par=%.p
+$
+$%.mpeg : SOURCE/%.v  %.p		if not exist SOURCE/%.v3
+$	vplot2mpeg SOURCE/%.v  %.mpeg par=%.p
+$
+$sweep&:
+$	-/bin/rm \*.v  \*.ps \*junk\*
+$
+$clean&: sweep
+$	-/bin/rm \*.gif
+

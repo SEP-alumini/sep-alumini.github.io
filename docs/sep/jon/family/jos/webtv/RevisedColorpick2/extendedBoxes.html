@@ -1,0 +1,150 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+
+
+
+<HTML>
+
+<HEAD>
+
+	<TITLE>Untitled</TITLE>
+
+	<script><!--
+
+	function loadRGB()
+
+	{
+
+		if(parent.frames.formFrame.document.getChoice())
+
+			parent.frames.formFrame.populateRGB(getChoice())
+
+	}
+
+
+
+	function showTV(tvObject)
+
+	{
+
+		alert("Optimized for television, the saturation is " + tvObject.saturation + ", the brightness is " + tvObject.brightness +" and the Y is "+tvObject.y);
+
+	}
+
+	//-->
+
+	</script>
+
+	
+
+</HEAD>
+
+
+
+<body bgcolor="#000033" text="#e6e6e6" link="#e6e6e6" vlink="#e6e6e6" onLoad="parent.frames.formFrame.populateRGB(parent.frames.formFrame.getChoice())">
+
+<form name="ColorForm" action="nothing" method="POST" onSubmit="fixValues()">
+
+<table>
+
+<tr>
+
+<td>
+
+<table border=0>
+
+	<tr>
+
+      	<td><p align="left">Red</td>
+
+      	<td><input TYPE="text" name="r" value="0" size="3" onChange="parent.frames.formFrame.RGBchange(this.name)" align="left"></td>
+
+		<td align="right">Hue</td>
+
+		<td align="left"><input type="text" size="3" name="h" value="0" onChange="parent.frames.formFrame.HSBchange(this.name)">&#176;</td>
+
+	</tr>
+
+	<tr>
+
+		<td><p align="left">Green</td>
+
+ 		<td><input TYPE="text" name="g" value="0" size="3" onChange="parent.frames.formFrame.RGBchange(this.name)"> </td>
+
+          <td align="right">Sat.</td><td> 
+
+          <input type="text" size="3" name="s" value="0"
+
+          onChange="parent.frames.formFrame.HSBchange(this.name)">%</td>
+
+    </tr>
+
+           <tr>
+
+	      <td>
+
+        <p align="left">Blue</td><td>
+
+      <input TYPE="text" name="b" value="0" size="3" onChange="parent.frames.formFrame.RGBchange(this.name)"> </td>
+
+	<td align="right">Bright.</td>
+
+	          <td  align="left"><input type="text"
+
+          size="3" name="v" value="0" onChange="parent.frames.formFrame.HSBchange(this.name)">%</font>
+
+      </td>
+
+    </tr>
+
+	<tr>
+
+		<td align="left" ><b>Hex</b></td>
+
+		<td><input type="text" name="theirHex" value ="000000" size=6 onChange="parent.frames.formFrame.hexChange(this.value)"></td>
+
+		<td align="right">Y</td>
+
+		<td><input type="text" size="3" name="Y" value="0" onChange="resetY()"></td>
+
+	</tr>
+
+</table>
+
+  
+
+</td>
+
+
+
+</td>
+
+<td>
+
+<ul>
+
+<li><a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/RevisedColorpick2/javaColors.html" target="tvColor">Browser-Safe Colors</a>
+
+<br><li><a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/RevisedColorpick2/selectionBoxes.html">Hide Extended Selections</a>
+
+<br><li><a href="javascript:showTV(parent.frames.formFrame.getChoiceTV())">Show TV stats</a>
+
+</ul>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+</form>
+
+
+
+
+
+</BODY>
+
+</HTML>
+

@@ -1,0 +1,85 @@
+
+<html>
+
+<head>
+<title>Colorpicker</title>
+<script src="jsFunk23.js">
+
+</script>
+<meta name="Microsoft Border" content="l, default">
+</head>
+
+<body bgcolor="#000033" text="#e6e6e6" link="#e6e6e6" vlink="#e6e6e6" onLoad="loadBlank()"><!--msnavigation--><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td valign="top" width="1%"></td><td valign="top" width="24"></td><!--msnavigation--><td valign="top">
+
+
+
+<form name="ColorForm" action="nothing" method="POST" onSubmit="fixValues()">
+  <table border=0 width="100%">
+    <tr>
+      <td align="left" rowspan=2>
+          <table width = 75%><tr><td>
+Colors will automatically update when you move between fields.</td></tr></table>
+</td>
+
+      <td >
+        <p align="left">Red</td><td align="left"> 
+      <input TYPE="text" name="r" value="0" size="3" onChange="RGBchange(this.name)" align="left"></td>
+          <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+      <td align="right">Hue</td><td align="left">
+          <input type="text" size="3" name="h" value="0" onChange="HSBchange(this.name)">&#176;</td>
+                </tr>
+                <tr>
+
+ <td>
+        <p align="left">Green</td><td>
+      <input TYPE="text" name="g" value="0" size="3" onChange="RGBchange(this.name)"> </td>
+          <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+          <td align="right">Sat.</td><td> 
+          <input type="text" size="3" name="s" value="0"
+          onChange="HSBchange(this.name)">%</td>
+    </tr>
+           <tr>
+                   <td align="center" valign="center">
+<select name="optionList" size="1" onChange="populateRGB()">
+        <option value="Background">Background</option>
+        <option value="Text">Text</option>
+        <option value="Link">Link</option>
+        <option value="Visited Link">Visited Link</option>
+      </select>  
+</td> 
+              <td>
+        <p align="left">Blue</td><td>
+      <input TYPE="text" name="b" value="0" size="3" onChange="RGBchange(this.name)"> </td>
+          <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+        <td align="right">Bright.</td>
+                  <td  align="left"><input type="text"
+          size="3" name="v" value="0" onChange="HSBchange(this.name)">%</font>
+      </td>
+    </tr>
+<tr>
+<td align="center" rowspan=2>
+<input type="checkbox" name="snap" onClick="doIcheckConflicts()"> Snap to TV-Friendly colors
+</td>
+<td align="left" >
+<b>Hex</b></td><td><input type="text" name="theirHex" value ="000000" size=6 onChange="theirHexChange(this.value)">
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td colspan="2" align="center">
+<font color="#e6e6e6"><a href="backchoose.html" target="colorframe">Browser-Safe Palette</a></font>
+</td>
+</tr>
+<tr>
+<td>
+Y </td><td><input type="text" size="3" name="Y" value="0" onChange="resetY()">  
+</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td colspan="2" align="center">
+
+<b><a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/tools/colorpick/instructions/Default.htm" target="_top">Help</a></b>
+<b>&nbsp;|&nbsp;</b>
+<b><a href="javascript:resetValues()">Reset</a></b>
+</td>
+</tr>
+  </table>
+</form>
+<!--msnavigation--></td></tr><!--msnavigation--></table></body>
+</html> 

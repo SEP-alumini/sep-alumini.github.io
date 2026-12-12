@@ -1,0 +1,163 @@
+<html>
+<head>
+<title>
+Tutorial de Java: &#161;No temas la POO!
+</title>
+<meta name="description" content="No temas a Java! Revisa ésta indolora introducción (incluso un poco entretenida).">
+<meta name="keywords" content="Java tutorial, object oriented, programming, java, tutorial, orientada a objetos, programacion, programación">
+</head>
+<body style="background:#ffffff; background-image:url(smalletters.gif); background-repeat: repeat-y;">
+
+<ul><ul>
+<p align=right><font size=2>Traducci&oacute;n, art&iacute;culo original <a href="https://sep-alumini.github.io/sep/jon/family/jos/oop/oop1.htm">aqu&iacute;</a></font></p>
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/littledontfear.gif" align = "right">
+<br>
+<br>
+<br>
+
+<p>Todo &eacute;ste trabajo con damiselas y trenes, hizo a Eunice sentirse un poco cansada, as&iacute; que decide dejar de trabajar en sus personajes por un momento y trabajar un poco en la trama principal. </p>
+
+<p>Toma su pluma y la coloca en la hoja llamada rutina principal (<b>main</b>).
+<br>
+<br>
+<div align = center>
+<table width = "65%" border = 3 cellpadding = 10>
+<tr>
+<td>
+<font color = "green">
+Aqu&iacute; es donde est&aacute; lo de la balacera en la cantina Old West: Hay un Pueblo del Oeste llamado Sweaty Post. Sweaty Post tiene dos cantinas, un comisario y cinco alborotadores. Hay un villano hombre llamado Maurice. Maurice tiene un sombrero negro, bigote rojo y un caballo llamado "Beer Gut". Maurice prefiere el whiskey Jack Daniels. Mary es una mujer humano. Ella tiene un caballo llamado "Midnight" y ella prefiere su whiskey solo. En nuestra historia, Maurice comienza tomando whiskey. Entonces les dice a todos que tan ebrio est&aacute;, y luego secuestra una mujer llamada Mary.
+</font>
+</td>
+</tr>
+</table>
+</div>
+
+<br>
+<hr>
+<br>
+<div align = center>
+<table width = "65%" border = 3 cellpadding = 10>
+<tr>
+<td>
+<font color = "#995500">
+Aqu&iacute; est&aacute; la trama principal de la balacera en la cantina Old West; 
+	<dt>En la novela Balacera;</dt>
+	<ul>	
+		<dt>Hay un pueblo llamado sweatyPost;</dt>
+			<dd>sweatyPost tiene dos cantinas;</dd>
+			<dd>sweatyPost tiene un comisario;</dd>
+			<dd>sweatyPost tiene cinco alborotadores;</dd><br><br>
+
+		<dt>Hay un nuevo villano llamado maurice;</dt>
+			<dd>maurice tiene sombrero negro;</dd>
+			<dd>maurice tiene bigote rojo;</dd>
+			<dd>maurice es hombre;</dd>
+			<dd>maurice tiene un caballo llamado "Beer Gut";</dd>
+			<dd>maurice prefiere el whiskey Jack Daniels;</dd><br><br>
+
+		<dt>Hay un nuevo humano llamado Mary;</dt>
+			<dd>mary es mujer;</dd>
+			<dd>mary tiene un caballo llamado "Midnight";</dd>
+			<dd>mary prefiere su whiskey solo;</dd><br><br>
+	</ul>
+	<dd>maurice toma algo de whiskey;</dd>
+	<dd>maurice dice que tan ebrio est&aacute;;</dd>
+	<dd>maurice secuestra una damisela llamada Mary</dd>
+
+</font>
+</td>
+</tr>
+</table>
+</div>
+<br>
+<hr>
+<br>
+
+<div align = center>
+<table width = 65% border = 3 cellpadding = 10>
+<tr>
+<td>
+<font color = red>
+public class Balacera {
+<br>
+public static void main(String arguments[]) {
+<ul>
+		<dd>PuebloDelOeste sweatyPost = new PuebloDelOeste();</dd>
+		<ul>
+		<dd>sweatyPost.cantinas = 2;</dd>
+		<dd>sweatyPost.comisarios = 1;</dd>
+		<dd>sweatyPost.alborotadores = 5;</dd>
+		</ul>
+		<br>
+		<dd>Villanos maurice = new Villanos();</dd>
+		<ul>
+		<dd>maurice.colorSombrero = "negro";</dd>
+		<dd>maurice.colorBigote = "rojo";</dd>
+		<dd>maurice.sexo = "hombre";</dd>
+		<dd>maurice.nombreCaballo = "Beer Gut";</dd>
+		<dd>maurice.preferenciaWhiskey = "Jack Daniels";</dd>
+		</ul>
+		<br>
+		<dd>Humanos mary = new Humanos();</dd>
+		<ul>
+		<dd>mary.sexo = "mujer";</dd>
+		<dd>mary.nombreCaballo = "Midnight";</dd>
+		<dd>mary.preferenciaWhiskey = "solo";</dd>
+		<dd>mary.nombre = "Mary";</dd>
+		</ul>
+		<br>
+		<dd>maurice.tomarWhiskey();</dd>
+		<dd>System.out.println(maurice.queTanEbrioEstoy());</dd>
+		<dd>maurice.secuestrarDamisela(mary);</dd>
+</ul>
+}
+<br>
+}
+</font>
+</td>
+</tr>
+</table>
+</div>
+<br>
+<br>
+
+"Te preguntar&aacute;s: &#191;&Eacute;ste es su libro?". "&#191;Diez penosas p&aacute;ginas de texto amarillo para esto?"</p>
+<p>Entonces, &#191;Qu&eacute; es tan especial acerca de &eacute;sta trama? Bueno, no es todo lo que pasa en la trama principal, sino lo que pasa tras bambalinas. Cuando Eunice cre&oacute; un pueblo llamado Sweaty Post, ella cre&oacute; (<b>instanci&oacute;</b>) un <b>objeto</b> del tipo Pueblo del Oeste. &Eacute;ste objeto tiene todas las caracter&iacute;sticas de un Pueblo del Oeste estandard (&#191;recuerdas los folders?). Lo mismo pasa con el objeto Maurice y el (perd&oacute;n por &eacute;sto) objeto Mary. Mientras que algunos de los rasgos de &eacute;stos objetos fueron especificados al momento de su creaci&oacute;n, la mayor&iacute;a de los rasgos fueron especificados en los folders, o clases. &Eacute;sto permiti&oacute; a Eunice decir mucho, cuando solo dec&iacute;a un poco en su rutina principal (<b>main</b>).</p>
+
+
+<p>As&iacute;, la trama principal (rutina principal) de Eunice result&oacute; ser solamente una colecci&oacute;n de referencias a objetos, que a su vez, son referencias a clases. Esto es, para mezclar met&aacute;foras de nuevo, federalismo literario, con todo tratado en el menor nivel posible.</p>
+
+<p>Y, &#191;Cu&aacute;les son los beneficios de &eacute;sto? Bueno, imagina que en lugar de una p&aacute;gina, el editor de Eunice quiere un libro de quinientas p&aacute;ginas. O digamos que Eunice decide que el villano Maurice no debe ser tan cruel. En lugar de regresar a la laboriosa tarea de cambiar todas las apariciones de Maurice comiendo gatitos y dispar&aacute;ndole a ancianos (o lo que sea que los malos hagan), Eunice podr&iacute;a solamente hacer algunos cambios al objeto Maurice en el momento de su instanciaci&oacute;n (creaci&oacute;n). O puede cambiar la clase Villanos, para que sea mas amistosa. O puede crear una *nueva* clase llamada VillanosAmistosos con el aspecto del personaje de Samuel L. Jackson en Tiempos Violentos (Pulp Fiction). Tiene muchas opciones, el punto es que ella solo necesita hacer los cambios en un lugar.</p>
+
+<p>Pero esa no es la &uacute;nica raz&oacute;n de Eunice para escribir sus libros en Java. Ella tiene una clara idea del futuro de los libros del Oeste. Ella ve interactividad. Y si, en lugar de estar limitada a p&aacute;ginas, sus personajes vivieran en objetos y clases, Eunice ser&iacute;a libre de crear un Sweaty Post virtual. Los lectores (en su p&aacute;gina web) podr&iacute;an incluir sus propias acciones y sus personajes podr&iacute;an responder de muchas maneras, de acuerdo a lo que est&aacute; escrito en sus clases. Usando Java,
+Eunice pudo al fin traer de nuevo a la vida el Viejo Oeste. Y claro, estoy seguro que ella no es la &uacute;nica que a&ntilde;ora los d&iacute;as de las letrinas, la sangre y el polvo.</p>
+
+<h2>Y bueno, &#191;Qui&eacute;n es nuestro amigo el editor?</h2>
+Han visto varias referencias al editor de Eunice en Nueva York. &#191;Qui&eacute;n es nuestro amigo? Bueno, &eacute;l conoce el mundo de los libros del Oeste de arriba a abajo, y sabe que algunas cosas simplemente no funcionan en un libro del Oeste. Por esto, el editor toma todos los escritos de Eunice, los lee y luego le regresa todos los errores que ella ha cometido (recuerden que les dije que es un muy quisquilloso). En la computadora, es llamado el <b>compilador</b>. Todos los programas de Java, deben ser <b>compilados</b> antes de que puedan funcionar. El compilador pacientemente (y repetidamente) va a decirles todo lo que hicieron mal. Y luego ustedes van a regresar a corregirlo y compilar de nuevo. Y bueno, as&iacute; es la vida literaria.</p>
+<br>
+<br>
+<br>
+<hr>
+<br>
+<table width = 100%>
+<tr>
+<td width = 33% >
+<a href = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/oop95.htm">
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/Back.gif" height = "38" width = "92" border = "0">
+</a>
+</td>
+<td width = "33%">
+<a href = "https://sep-alumini.github.io/sep/jon/family/jos/oop/index.html">
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/Home.gif" height = "38" width = "103" border = "0">
+</a>
+</td>
+<td width = "33%">
+<a href = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/oop11.htm">
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop_es/Next.gif" height = "36" width = "87" border = "0">
+</a>
+</td>
+</tr>
+</table>
+</ul></ul>
+</body>
+</html>

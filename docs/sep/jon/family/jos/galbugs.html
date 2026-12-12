@@ -1,0 +1,58 @@
+ <font face=sans-serif>
+
+ <body bgcolor='FFFFCC'>
+<title>
+Known bugs in Galoob, 9/27/99
+</title>
+<h2>
+Known bugs in Galoob, 9/27/99
+</h2>
+
+If you'd like to fix any of these bugs, 
+I can provide the game in a tar file for you.
+
+<ol>
+
+<li> galoob:
+	<ul>
+	    It uses some javascript code that is unstable.
+			It expects a newer version of netscape.  Seems to work on 
+      linux, netscape 4.51 and above.  Needs to be tested on
+      other new netscape/javascript versions.
+	</ul>
+
+<li>
+Current state
+	<ul>
+	<li>
+	    I left : wampusup.html so it works with my newer
+	   netscape version.  The correct solution is to ifdef
+	   dependant on version number.  
+	<li>
+	  Generally though the game appears to work.
+	</ul>
+
+<li>
+Converting from mac to unix
+<br>	
+ In /sep.../family/jos/galoob4 I left
+	<ul>
+	<li>
+	    dos2unix (which has been hard coded to mac2unix)
+	    If you run "dos2unix file" it will take 
+	    care of returns etc
+	<li>
+	    recursive.pl html <br>
+	    will convert all html (or whatever other suffix
+	    you choose) in a directory tree to unix from mac
+	<li>
+	    emacs will also do an automatic conversion 
+	   (just emacs file and save)
+	</ul>
+
+</ol>
+
+
+<p>
+<center><a href="https://sep-alumini.github.io/sep/jon/family/jos/index.html">return to the Life of Jos</a> </center>
+

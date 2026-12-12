@@ -1,0 +1,137 @@
+
+<html>
+
+<head>
+<title>Interactive TV Tips and Tricks</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+</head>
+
+<body bgcolor="#F7EFD6" link="#993333" vlink="#666633">
+<div align="center"><center>
+
+    <table width="530">
+      <tr> 
+        <td valign="top" height="1851"> <font face="Helvetica"> 
+          <p><font size="5"><b>Interactive TV Tips and Tricks</b></font></p>
+          <p><i> May 12, 1999<b></b></i></p>
+          <p>This article is for those of you creating interactive TV shows or 
+            planning to start doing so. All of these ideas come straight from 
+            developers here at WebTV Networks; they're things we stumbled across 
+            while working with broadcasters on their interactive programs, or 
+            while creating our own demos. </p>
+          <p><a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/itv/tipsAndTricks/main.htm#speed">First</a>, is a trick to reduce the load 
+            on your servers and make the interactive program seem to load faster 
+            to the TV audience. <a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/itv/tipsAndTricks/main.htm#switch">Second</a>, is a design 
+            tip that lets the TV audience quickly switch back and forth between 
+            full-screen TV and the interactive program (eliminating the repeated 
+            appearance of the interactive TV link icon). </p>
+          <h3><a name="speed"></a><b>The Speed Demon</b> </h3>
+          <p>To reduce number of server hits and improve perceived performance, 
+            we take advantage of caching features of the WebTV client. Here's 
+            how: 
+          <ol>
+            <li><b>Make as much of your content &quot;cacheable&quot; as possible. 
+              </b><br>
+              <br>
+              Cacheable means still valid or not expired. As long as a resource 
+              is valid, the WebTV client will use the copy in the cache instead 
+              of going to the server for a new copy. <br>
+              <br>
+              To see if a resource is cacheable, the WebTV proxy looks first for 
+              the <code>&quot;expires:&quot;</code> header in a meta tag, then 
+              for the last date the file was modified. So, make sure to set HTTP 
+              <code>&quot;expires:&quot;</code> headers for your content to a 
+              date far in the future. You can also make sure that the date the 
+              file was modified is as far back in the past as possible (through 
+              your server). <br>
+              <br>
+              This works because these headers are used to determine when files 
+              should be cached by WebTV proxies instead of grabbing a new copy 
+              for every viewer, and, there are only a small number of caches at 
+              the WebTV Network service center. So, if a resource (HTML page, 
+              image, etc.) is cached, you can expect less than 100 hits on it, 
+              no matter how many request are made for the resource. This is in 
+              contrast to results of CGI requests and other non-cacheable requests, 
+              which will be requested as many times as boxes ask for the data.<br>
+              <br>
+            </li>
+            <li><b>Use the CDF files to pre-cache your content on the WebTV-based 
+              Internet Receiver as much as possible.</b> <br>
+              <br>
+              The resources listed in the CDF file are grabbed in order, so resources 
+              that you expect to use first should be listed first in the file. 
+              Reference the CDF file on each top-level page that you display, 
+              so that if the viewer leaves that page before all the files have 
+              been loaded, the next page can continue loading them. For a description 
+              of CDF files, please refer to <a href="../embedtv/Default.htm" target="_top">Displaying 
+              TV Broadcasts in Web Pages</a>.<br>
+              <br>
+            </li>
+            <li><b>Keep all the links, anchors, and <code>HREF</code> tags accurate.<br>
+              </b><br>
+              The WebTV client doesn't remember if a resource request fails, the 
+              server tries to retrieve it each time it's used. This means that 
+              if your home page is cached, but an image or link on that page is 
+              not on the server (the link is incorrect), you will get a hit to 
+              the server for the missing resource every time the home page is 
+              requested, even if the page is cached.</li>
+          </ol>
+          
+
+ <h3><font face="Helvetica"><a name="switch"></a>The Quick Switch </font></h3>
+          <p><font face="Helvetica">To let the audience quickly switch back and forth 
+            between the interactive program and full-screen television, we actually 
+            create a Web page within the interactive program that looks like full-screen 
+            television. This lets you control the experience while the audience 
+            thinks they have left the interactive program and are just watching 
+            TV. It also eliminates the repeated appearance of the interactive 
+            TV link icon every time new interactive content is available. Here's 
+            how: </font> 
+          <ol>
+            <li><b>Create a &quot;Switch to TV&quot; button.</b><br>
+              <br>
+              Design your interactive program with a button that switches the 
+              displayed page to a full-screen transparent Web page with a <code>&quot;background=tv&quot;</code> 
+              tag. This looks to the audience like they are in full-screen TV 
+              mode, but they are actually still in your interactive program. <br>
+              <br>
+              For example, your interactive program could shrink the TV display 
+              to a 3/4-page inset and have a trivia question about the current 
+              TV scene. The viewer could answer the question, then click a button 
+              labeled &quot;TV&quot; to return the TV display to full-screen. 
+              If the viewer actually left the interactive program at this point, 
+              in order to let them answer another question, you would have to 
+              broadcast another interactive TV link, the viewer would have to 
+              select the interactive TV link icon, and reconnect to the service.<br>
+              <br>
+            </li>
+            <li><font face="Helvetica"><b>Add a link to the interactive program.</b><br>
+              <br>
+              On the transparent page, include space to display a button or link 
+              (for example, &quot;Answer Another Question&quot;) for viewers to 
+              switch back to the interactive program when new interactive content 
+              is available.<br>
+              <br>
+              Create a second page that actually shows the &quot;Answer Another 
+              Question&quot; button. When new interactive content is available, 
+              you can switch the display to this second page so the audience knows 
+              new interactive content is available.<br>
+              <br>
+              In our example, when a scene that has an associated trivia question 
+              is shown on TV, the &quot;Answer Another Question&quot; button would 
+              appear on the TV display. If the viewer selects it, they would return 
+              to the page described in Step 1. In effect, the TV audience thinks 
+              they are switching back and forth between TV and the Web, but they 
+              are really in your interactive program the entire time. </font> 
+            </li>
+          </ol>
+          </font></td>
+  </tr>
+</table>
+</center></div>
+
+<p align="left">&nbsp; </p>
+</body>
+</html>
+

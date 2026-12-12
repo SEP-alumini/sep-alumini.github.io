@@ -1,0 +1,73 @@
+
+		TO MAINTAIN THE SEARCHABILITY
+
+when the books are updated, run
+
+	swish-e -c /sepwww/pub/sep/prof/prof-config
+
+on Koko. Generating the index takes about 10 minutes.
+
+Sergey
+
+------------------------------------------------
+Instructions about generating indexes:
+
+1) To regenerate the index of SEP reports, run 
+
+swish-e -c /public/docs/toc_html/docs-congif
+
+on Koko, then move /public/docs/toc_html/docs-index1 to
+/public/docs/toc_html/docs-index. This could probably be in a makefile
+or in crontab.
+
+2) To generate an index of something else (like your personal stuff),
+copy /public/docs/toc_html/docs-congif and edit it, following the
+instructions inside, then run swish-e.
+
+Sergey
+------------------------------------------------
+
+Morgan and Paul,
+
+Traditionally, our recent reports are in /private, but their tables of
+contents should be in /public. I usually just copy
+/private/docs/sep??/toc_html to /public/docs/sep??/toc_html and
+hand-edit /public/docs/sep??/toc_html/index.html. The problem is that
+index.html sometimes refers to in-lined GIF images. You need to copy
+those images to /public as well, otherwise the page may look ugly. 
+
+This job could probably be done with a script. I just wanted to make
+sure you remember to do it for SEP-100. I have just copied SEP-97 and SEP-98.
+
+Thanks, Sergey
+
+------------------------------------------------
+
+
+OK, I've written a script that takes the TOC index page in
+/private/docs/sepXX/toc_html and automatically writes a version in
+/public/docs/sepXX/toc_html, with the relative links made absolute. 
+Also, I selectively pick out the LaTeX gifs needed by the TOC and move
+them to /public/docs/sepXX/toc_html.  I ran this script for sep95 and
+sep97, and if you go to /public/docs/sep95/toc_html or /sep97/toc_html,
+you'll see some strange gifs sitting there.  I renamed all the gifs,
+rather than having dummy "nameX" directories with only the TOC gifs. 
+Not a big deal.
+
+There may be bugs, and it certainly is not user-friendly, but it should
+do for now.
+
+Script: /private/docs/toc2pub.pl
+How to use it:  
+Go to /private/docs/sepXX/toc_html/ and type ../../toc2pub.pl at the
+command line.
+The file /public/docs/sepXX/toc_html/index.html is automatically
+generated.
+
+I realize that this script is a) hacked b) undocumented c) not general
+enough, but I can clean it up later.  Hopefully it would be buried in
+some batch file and never seen.
+
+Morgan
+
+

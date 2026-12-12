@@ -1,0 +1,12 @@
+function RGBtoHSB(red,green,blue)
+//takes red green and blue decimal values and returns saturation.
+{
+    values = bubbleSort(red,green,blue);
+    if (values[2] == 0)
+	return 0;
+    else
+    {
+    		Bri = values[2]/255;
+    		return (Bri - (values[0] / 255.0))/Bri;
+    }
+}

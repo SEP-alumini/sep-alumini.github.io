@@ -1,0 +1,49 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+	<title>WebCam!</title>
+	
+	<script><!--
+
+var pic1 = new Image;
+pic1.src = "2.0Mick.jpg";
+var pic2 = new Image;
+pic2.src = "2.1Mick.jpg";
+var pic3 = new Image;
+pic3.src = "2.2Mick.jpg";
+var pic4 = new Image;
+pic4.src = "2.3Mick.jpg";
+
+ var adImages = new Array("2.0Mick.jpg", "2.0Mick.jpg", "2.1Mick.jpg", "2.2Mick.jpg", "2.3Mick.jpg")
+                    var thisAd = 0
+                    var imgCt =5
+
+                        function cycle() {
+                                if (document.images) {
+                                        thisAd++
+                                        if (thisAd == imgCt) {
+                                                thisAd = 0
+                                        }
+                                        document.dana.src=adImages[thisAd]
+                                        setTimeout("cycle()", 2 * 1000)
+                                }
+                        }
+
+                   
+//-->
+</script>
+
+
+</head>
+
+<body onload="cycle()">
+<font size=+4><b>Terry's</font><font size=+3> WebCam-At-Work Page!!!</b></font>
+
+<p align="center">
+<font size=+3><b><a href=https://sep-alumini.github.io/sep/jon/family/jos/muffy/Webcam3.html>Click to reload!</a></font>
+<BR>
+<img src="https://sep-alumini.github.io/sep/jon/family/jos/muffy/2.0Mick.jpg" name="dana">
+</p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<font face=sans-serif>
+
+<head>
+<script><!--
+  var pic1 = new Image;  pic1.src = "pic/64x64.gif";
+  var pic2 = new Image;  pic2.src = "pic/512x512.gif";
+
+  var myImages = new Array( pic1.src,
+  			    pic2.src )
+	var i = 0
+	var n = 2
+	function cycle() {
+		if( document.images) {
+			i++
+			if( i == n) {
+				i = 0
+			}
+			document.mine.src=myImages[i]
+			setTimeout("cycle()", 4 * 200)
+		}
+	}
+  //-->
+</script>
+</head>
+
+<body bgcolor="#ffccff" onload="cycle()">
+    <img name="mine" src="https://sep-alumini.github.io/sep/jon/family/jos/pic/64x64.gif" width="512" height="512" border="0">
+<p>
+Andrew and Jos.
+
+</body>
+

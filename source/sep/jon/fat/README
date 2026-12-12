@@ -1,0 +1,12 @@
+Claerbout's fat monitoring software.
+
+"newawk" (or gawk, etc, but not oldawk) used by  fatplot, graph.awk
+Do this:
+        mkdir ~/pers/fat
+        cd    ~/pers/fat
+        sh < thisfile
+        rm thisfile
+        weigh NNN       (where NNN is your weight in pounds)
+After doing this for several days (or weeks)
+you should edit the file ~/pers/fat/i.weigh.93
+to remove Claerbout's weight history.

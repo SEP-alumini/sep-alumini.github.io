@@ -1,0 +1,62 @@
+(Message inbox:2378)
+Received: from smtp.efortress.com (smtp.efortress.com [205.181.175.207]) by kana.stanford.edu (980427.SGI.8.8.8/980728.SGI.AUTOCF) via ESMTP id JAA91934 for <jon@kana.stanford.edu>; Tue, 2 Nov 1999 09:38:21 -0800 (PST)
+Received: from computername (91-89.dialup.itsnet.com [192.41.91.89])
+	by smtp.efortress.com (8.9.3/8.9.3) with SMTP id MAA00045
+	for <jon@kana.stanford.edu>; Tue, 2 Nov 1999 12:38:35 -0500 (EST)
+Message-ID: <001101bf2559$80d939a0$595b29c0@computername>
+From: "Char Dastrup" <char@inquo.net>
+To: "Jon Claerbout" <jon>
+References: <199911020022.QAA79339@kana.stanford.edu>
+Subject: Re: digital proof 
+Date: Tue, 2 Nov 1999 10:41:29 -0700
+Organization: CR Bronzeworks
+MIME-Version: 1.0
+Content-Type: text/plain;
+	charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+X-Priority: 3
+X-MSMail-Priority: Normal
+X-Mailer: Microsoft Outlook Express 5.00.2314.1300
+X-MimeOLE: Produced By Microsoft MimeOLE V5.00.2314.1300
+
+This is just a pattern before it is cast.  The letters are not centered or
+glued yet.  When we do a layout for the customer we don't glue it until they
+aprove it.  It is real time consuming  to glue the plaque.  Then have to
+redo if the customer has a change.
+----- Original Message -----
+From: Jon Claerbout <jon@kana.stanford.edu>
+To: Char Dastrup <char@inquo.net>
+Cc: <dclaer@kana.stanford.edu>; <aclaer@webtv.net>; <powerscito@yahoo.com>
+Sent: Monday, November 01, 1999 9:22 AM
+Subject: Re: digital proof
+
+>
+>
+> > Here is some of the proofs that we have sent out.  I have a picture of a
+big
+> > marker ,but I can't find the disk that it on.  When I do I will e-mail
+it to
+> > you.
+>
+> Char,
+>
+> Thank you.
+> That worked fine.
+> It took me a little while to figure out how to decode it
+> but you can see I got 3 or 4 of your images at
+>
+> http://sepwww.stanford.edu/sep/jon/family/jos/bronze/
+>
+> I thought the digital proof was done before the casting.
+> It looks to me like I am seeing a finished product,
+> or is that what a mold looks like?
+> I was interested in verifying my design before you cast.
+>
+> I cannot help but notice that the lettering looks quite uneven on
+> http://sepwww.stanford.edu/sep/jon/family/jos/bronze/crb4.jpg
+>
+> Thank you again for your prompt assistance.
+>
+> jon claerbout
+>
+>

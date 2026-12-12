@@ -1,0 +1,136 @@
+
+<html>
+
+<head>
+<title>WebTV Proxies</title>
+
+<base target="_top"><!-- by Jos Claerbout -->
+<meta name="Microsoft Border" content="none, default">
+</head>
+
+<body bgcolor="#F7EFD6" link="#993333" vlink="#666633">
+<div align="center"><center>
+
+<table border="0" width="530">
+  <tr>
+    <td>
+          <h2><font face="Helvetica">WebTV Proxy Server Q&amp;A</font></h2>
+          <font face="Helvetica"><font size="3"><i>December 15, 1998</i></font><i></i></font>
+<p><font face="Helvetica" size="3">Like AOL users, WebTV subscribers access the
+    Internet through&nbsp; a &quot;<a href="http://webopedia.internet.com/TERM/p/proxy_server.html" target="_blank">proxy server</a>&quot;.
+    Proxy servers intercept traffic between servers and clients, &quot;tweak&quot; or cache
+    it, then pass it along. </font></font></p>
+    <table border="0" width="530">
+      <tr>
+        <td><font face="Helvetica"><img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/ssl/Q.gif" WIDTH="29" HEIGHT="29">Why does WebTV use proxy servers?<br>
+        <img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/ssl/A.gif" WIDTH="30" HEIGHT="30">Proxy servers allow WebTV to speed up users' Web sessions. By
+        caching web content, proxies can deliver popular pages without needing to retrieve a
+        unique copy from the Internet each time. Additionally, the proxy server can
+        &quot;tweak&quot; individual pages to ensure that they will display properly on a
+        television screen.</font><p><font face="Helvetica"><img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/ssl/Q.gif" WIDTH="29" HEIGHT="29">What is this
+        &quot;tweaking&quot;?<br>
+        <img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/ssl/A.gif" WIDTH="30" HEIGHT="30">To speed the download of pages, the proxy will optimize image and
+        audio formats in addition to the HTML before sending the Web page and associated files
+        along to a WebTV terminal. This process does not result in a visible alteration of Web
+        site content.</font></p>
+        <p><font face="Helvetica"><img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/ssl/Q.gif" WIDTH="29" HEIGHT="29">What version of HTTP does WebTV
+        implement?<br>
+        <img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/ssl/A.gif" WIDTH="30" HEIGHT="30"><a name="supported"></a>WebTV's servers implement HTTP 1.0, with
+        selected parts of 1.1.</font></p>
+        <p><font face="Helvetica"><img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/ssl/Q.gif" WIDTH="29" HEIGHT="29">Are all web pages cached?<br>
+        <img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/ssl/A.gif" WIDTH="30" HEIGHT="30"><a name="supported"></a>No. The following types of pages will not
+        be cached: </font></p>
+        <blockquote>
+          <ul>
+            <li><font face="Helvetica">Pages that are passed through an SSL(secure) connection</font></li>
+            <li><font face="Helvetica">Pages that have an associated cookie</font></li>
+            <li><font face="Helvetica">Any page that does not contain&nbsp; a &quot;last modified&quot;
+              date and an explicit &quot;expires&quot; date</font></li>
+          </ul>
+        </blockquote>
+        <p><font face="Helvetica"><img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/ssl/Q.gif" WIDTH="29" HEIGHT="29">How do I keep my pages from being
+        cached?<br>
+        <img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/ssl/A.gif" WIDTH="30" HEIGHT="30">The most reliable way to keep pages from being cached by proxy
+        servers is to alter your server configuration files. However, most Webmasters do not have
+        access to these files, so the use of &lt;meta&gt; tags to emulate HTTP headers is common.
+        WebTV proxy servers, unlike most other proxies, <strong>will</strong> honor
+        &quot;no-cache&quot; directives given in this fashion.</font></p>
+        <p><font face="Helvetica">There are several different ways of writing a
+        &quot;no-cache&quot; meta tag, and all of them are seen on Web pages. There is no harm in
+        inserting multiple &lt;meta&gt; tags within a document, but some are more useful than
+        others.</font></p>
+        <div align="center"><center><table border="1" cellpadding="4" cellspacing="4" width="90%" height="106">
+          <tr>
+            <td width="100%" height="21"><p align="center"><font face="Helvetica">&lt;META
+            HTTP-EQUIV=&quot;Expires&quot; CONTENT=&quot;Thu, 01 Dec 1994 16:00:00 GMT&quot;&gt;</font></td>
+          </tr>
+          <tr>
+            <td width="100%" height="57"><p align="left"><font face="Helvetica">The most reliable
+            method of ensuring that your content is not cached comes directly from the <a href="http://www.ics.uci.edu/pub/ietf/http/rfc1945.html#Expires" target="_blank">HTTP spec</a>. This meta
+            tag specifies an &quot;expires&quot; field that has already passed. Thus, the proxy will
+            not cache the content. <strong>Current WebTV proxies will honor this header.</strong></font></td>
+          </tr>
+        </table>
+        </center></div><p>&nbsp;</p>
+        <div align="center"><center><table border="1" cellpadding="4" cellspacing="4" width="90%" height="82">
+          <tr>
+            <td width="100%" height="1"><p align="center"><font face="Helvetica">&lt;META
+            HTTP-EQUIV=&quot;Expires&quot; CONTENT=&quot;0&quot;&gt;</font></td>
+          </tr>
+          <tr>
+            <td width="100%" height="76"><p align="left"><font face="Helvetica">A popular way of
+            specifying a date in the past is to specify the date as &quot;0&quot;. While this will
+            work, Webmasters should note that it is not strictly &quot;correct&quot;, and HTTP 1.0
+            servers are under no obligation to honor tags formed in this way.&nbsp; <strong>Current
+            WebTV proxies will honor this header.</strong><br>
+            </font></td>
+          </tr>
+        </table>
+        </center></div><p>&nbsp;</p>
+        <div align="center"><center><table border="1" cellpadding="4" cellspacing="4" width="90%">
+          <tr>
+            <td width="100%"><p align="center"><font face="Helvetica">&lt;META
+            HTTP-EQUIV=&quot;Cache-Control&quot; CONTENT=&quot;no-cache&quot;&gt;</font></td>
+          </tr>
+          <tr>
+            <td width="100%"><font face="Helvetica">This method of specifying a &quot;no cache&quot;
+            directive to a proxy server came about in HTTP 1.1. WebTV will be supporting this in the
+            next upgrade of its proxy servers.<strong> Current WebTV proxies will honor this header.</strong></font></td>
+          </tr>
+        </table>
+        </center></div><p>&nbsp;</p>
+        <div align="center"><center><table border="1" cellpadding="4" cellspacing="4" width="90%">
+          <tr>
+            <td width="100%"><p align="center"><font face="Helvetica">&lt;META
+            HTTP-EQUIV=&quot;Pragma&quot; CONTENT=&quot;no-cache&quot;&gt;</font></td>
+          </tr>
+          <tr>
+            <td width="100%"><font face="Helvetica">This meta tag is also commonly seen, although it
+            is incorrect for a server to send this to a client. HTTP 1.0 specifies &quot;pragma&quot;
+            as a header to be sent by <em>clients</em> when requesting a fresh copy of a page, not by
+            servers. However, due to its widespread use, WebTV will support this header in the next
+            upgrade of its proxy servers. <strong>Current WebTV proxies will honor this header.</strong></font></td>
+          </tr>
+        </table>
+        </center></div><p align="left"><font face="Helvetica"><img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/ssl/Q.gif" WIDTH="29" HEIGHT="29">Do WebTV
+        users have static IP addresses?<br>
+        <img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/ssl/A.gif" WIDTH="30" HEIGHT="30">To speed surfing, a WebTV terminal may issue requests through a
+        number of proxies; anywhere from two to a a dozen. This results in a correspondingly large
+        number of IP addresses for a single WebTV user during a single session <strong>for
+        non-secure connections</strong>. If a connection is made through SSL, the WebTV user will
+        bypass the proxy and have a static IP until an HTTP connection is resumed. Since the Web
+        is primarily <a href="http://webopedia.internet.com/TERM/s/stateless.html" target="_blank">stateless</a>,
+        multiple IP numbers are rarely a problem. However, if your site requires users to maintain
+        a static IP address during their non-secure sessions, please send an email to <a href="mailto:staticIP@webtv.net">staticIP@webtv.net</a>.This address is only valid for
+        Webmasters who need this service.</font></p>
+        <p>&nbsp;</p>
+        <p>&nbsp;</td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+</table>
+</center></div>
+</body>
+</html>
+

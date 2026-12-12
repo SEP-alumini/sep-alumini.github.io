@@ -1,0 +1,178 @@
+<html>
+
+<head>
+
+
+
+    <script language="javascript" type="text/javascript"><!-- 
+
+    { blank = new Image;(150,300)
+
+      blank.src = "blank.gif";
+
+      goodbad= new Image;(150,300)
+
+      goodbad.src = "goodbad.gif";
+
+	  snacktime= new Image;(150,300)
+
+      snacktime.src = "snacktime.gif";
+
+	}
+
+	
+
+function poke()
+
+	{
+
+	   if (parent.frames[1].active == "lightsaber")
+
+	   	parent.frames[0].location="wampusdown.html";
+
+	   else
+
+	   alert("He doesn't seem to be impressed by your fists.");
+
+	}
+
+
+
+function wampusPoke()
+
+	{
+
+	if (parent.frames[1].active == "lightsaber")
+
+	   	alert("You can't quite reach him.");
+
+	else
+
+		alert("What's your plan? You're going to poke him in the eye?");
+
+	}
+
+	// -->
+
+</SCRIPT>
+
+	 
+
+</head>
+
+<body bgcolor="#ffffff" text="#999999">
+
+<div align="center">
+
+<table>
+
+<tr>
+
+<td valign="bottom">
+
+<img name="words" src="https://sep-alumini.github.io/sep/jon/family/jos/galoob4/blank.gif" width="150" height="300" Xalt="" border="0">
+
+</td>
+
+<td>
+
+<table border="0"><!--Top Row -->
+
+<tr>
+
+<td bgcolor="#999999">
+
+|
+
+</td>
+
+<td bgcolor="#999999" align="center">
+
+\
+
+</td>
+
+<td bgcolor="#999999">
+
+|
+
+</td>
+
+</tr><!-- Picture row -->
+
+<tr>
+
+<td bgcolor="#999999">
+
+_
+
+</td>
+
+<td bgcolor="#999999">
+
+<img src="https://sep-alumini.github.io/sep/jon/family/jos/galoob4/wampusangry.jpg" width="300" height="225" Xalt="" border="0" usemap="#wampusangry">
+
+</td>
+
+<td bgcolor="#999999">
+
+\
+
+</td>
+
+</tr><!--bottom row -->
+
+<tr>
+
+<td bgcolor="#999999">
+
+_
+
+</td>
+
+<td bgcolor="#999999" align="center">
+
+\
+
+</td>
+
+<td bgcolor="#999999">
+
+_
+
+</td>
+
+</tr><!--caption -->
+
+</table>
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+
+
+
+
+<map name="wampusangry">
+
+<area shape="polygon" coords="29,177,149,152,161,180,77,195,53,183,40,198" href="#" OnMouseOver="document.images['words'].src='goodbad.gif'" OnMouseOut="document.images['words'].src='blank.gif'">
+
+
+
+<area shape="polygon" coords="234,55,250,205,177,207,193,49" href="javascript:poke()" OnMouseOver="document.images['words'].src='snacktime.gif'" OnMouseOut="document.images['words'].src='blank.gif'">
+
+
+
+<area shape="default" nohref>
+
+</map>
+
+</body>
+
+</html>
+

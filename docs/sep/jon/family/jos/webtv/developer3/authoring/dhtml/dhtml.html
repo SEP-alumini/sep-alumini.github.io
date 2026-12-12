@@ -1,0 +1,369 @@
+
+<html>
+
+<head>
+<title>Dynamic HTML and WebTV Plus</title>
+
+<base target="_top"><!-- by Cheryl Kadis-->
+<meta name="Microsoft Border" content="none, default">
+</head>
+
+<body bgcolor="#F7EFD6" link="#993333" vlink="#666633">
+<div align="center"><center>
+
+<table width="530">
+  <tr>
+    <td valign="top"><strong><font face="Helvetica" size="5">Dynamic HTML in the WebTV Plus
+    Browser</font> </strong><p><em><font face="Helvetica">October 8, 1998
+<br>  by Cheryl Kadis
+</font></em></p>
+    <p><font face="Helvetica">Dynamic HTML is a term used to describe the combination of HTML,
+    style sheets and scripts that allows Web content devolpers to animate documents. CSS is
+    one of three components in dynamic HTML; the other two are HTML and JavaScript (which is
+    being standardized under the name ECMAScript). The three components are glued together
+    with DOM, the document object model, which determines how the JavaScript in an HTML
+    document works in a browser. Dynamic HTML is still in its infancy and current
+    implementations are experimental. </font></p>
+    <p><font face="Helvetica">This document provides some guidelines for developers who wish
+    to design Web sites for the WebTV Plus audience that use DHTML and CSS. The current
+    implementation provides a proper subset of DHTML and CSS functionality that is targeted
+    primarily at support of interactive television capability. Also, it is designed to support
+    the subset of functionality that is supported in <b>both</b> Internet Explorer 4 and
+    Nescape Navigator 4. </font></p>
+    <p><font face="Helvetica">For a detailed list of the WebTV Plus implementation of CSS,
+    please read <a target="_top" href="../css/">WebTV Plus Support for Cascading Style Sheets,
+    Level&nbsp;1</a>. For detailed information about JavaScript and WebTV Plus, please see the
+    <a target="_top" href="../javascript/">JavaScript Guide</a>.</font></p>
+    <p><font face="Helvetica" size="4">Dynamic HTML Element Support</font> </p>
+    <p><font face="Helvetica">The WebTV Plus receiver fully supports DOM level 0
+    (functionality equivalent to that exposed in Netscape Navigator 3.0 and Microsoft Internet
+    Explorer 3), and the following additional elements:</font></p>
+    <blockquote>
+      <p><font face="Helvetica"><a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/dhtml/dhtml.html#offsetHeight" target="_self">offsetHeight
+      Property</a><br>
+      <a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/dhtml/dhtml.html#offsetLeft" target="_self">offsetLeft Property</a> <br>
+      <a target="_self" href="#offsetTop">offsetTop Property</a> <br>
+      <a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/dhtml/dhtml.html#offsetWidth" target="_self">offsetWidth Property</a> <br>
+      <a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/dhtml/dhtml.html#disabled" target="_self">disabled Property</a> <br>
+      <a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/dhtml/dhtml.html#readonly" target="_self">readOnly Property</a><br>
+      <a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/dhtml/dhtml.html#document.all" target="_self">document.all</a> <br>
+      <a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/dhtml/dhtml.html#visibility" target="_self">visibility Property</a></font></p>
+    </blockquote>
+    <h3><font face="Helvetica"><a name="offsetHeight"></a><font color="#008000">offsetHeight
+    Property </font></font></h3>
+    <hr size="1">
+    <p><font face="Helvetica">Retrieves the height of the <span replace>object</span> relative
+    to the document's top-left corner. </font></p>
+    <h5 class="ref"><font face="Helvetica">Syntax</font></h5>
+    <blockquote>
+      <p><font face="Helvetica">[&nbsp;<span class="range">iCoord</span> = ]&nbsp;<span class="moreinfo" title="Object refers to an object from the Applies To list below."><i>object</i></span>.<b>offsetHeight</b></font></p>
+    </blockquote>
+    <h5 class="ref"><font face="Helvetica">Possible Values</font></h5>
+    <blockquote>
+      <table>
+        <tr>
+          <td><font face="Helvetica"><span class="range">iHeight</span></font></td>
+          <td><font face="Helvetica">Integer representing the height, in pixels.</font></td>
+        </tr>
+      </table>
+      <p><font face="Helvetica">The property is read-only with no default value. </font></p>
+    </blockquote>
+    <h5 class="ref"><font face="Helvetica">Remarks</font></h5>
+    <blockquote>
+      <p><font face="Helvetica">Using a combination of <b>offset</b> properties, you can
+      determine the location, width, and height of an object. These numeric properties specify
+      the physical coordinates and dimensions of the object relative to the object's offset
+      parent. </font></p>
+      <p><font face="Helvetica">For more information on how to access the dimension and location
+      of elements on the page through the document object model, see <a href="http://www.microsoft.com/workshop/author/om/measuring.htm">Measuring
+      Element Dimension and Location</a> at Microsoft's Workshop. </font></p>
+    </blockquote>
+    <blockquote>
+      <div id="divCode" class="collapsed"></div><div id="divCode2"></div>
+    </blockquote>
+    <h5 class="ref"><font face="Helvetica">Applies To</font></h5>
+    <blockquote>
+      <table class="swtable">
+        <tr>
+          <td><font face="Helvetica">A, ACRONYM, ADDRESS, APPLET, AREA, B, BIG, BLOCKQUOTE, BODY,
+          BR, BUTTON, CAPTION, CENTER, CITE, CODE, COL, COLGROUP, COMMENT, DD, DEL, DFN, DIR, DIV,
+          DL, DT, EM, EMBED, FIELDSET, FONT, FORM, FRAME, Hn, HR, HTMLAREA, I, IFRAME, IMG, INPUT,
+          INS, KBD, LABEL, LEGEND, LI, LISTING, MAP, MARQUEE, MENU, NEXTID, OBJECT, OL, OPTION, P,
+          PLAINTEXT, PRE, Q, S, SAMP, SELECT, SMALL, SPAN, STRIKE, STRONG, SUB, SUP, TABLE, TBODY,
+          TD, TEXTAREA, TFOOT, TH, THEAD, TR, TT, U, UL, VAR, XMP </font></td>
+        </tr>
+      </table>
+      <p>&nbsp;</p>
+    </blockquote>
+    <h3><font face="Helvetica"><a name="offsetLeft"></a><font color="#008000">offsetLeft
+    Property </font></font></h3>
+    <hr size="1">
+    <p><font face="Helvetica">Retrieves the calculated left position of the <span replace>object</span>
+    in the object's parent coordinates. </font></p>
+    <h5 class="ref"><font face="Helvetica">Syntax</font></h5>
+    <blockquote>
+      <p><font face="Helvetica">[&nbsp;<span class="range">iCoord</span> = ]&nbsp;<span class="moreinfo" title="Object refers to an object from the Applies To list below."><i>object</i></span>.<b>offsetLeft</b></font></p>
+    </blockquote>
+    <h5 class="ref"><font face="Helvetica">Possible Values</font></h5>
+    <blockquote>
+      <table>
+        <tr>
+          <td><font face="Helvetica"><span class="range">iCoord</span></font></td>
+          <td><font face="Helvetica">Integer representing the left position.</font></td>
+        </tr>
+      </table>
+      <p><font face="Helvetica">The property is read-only with no default value. </font></p>
+    </blockquote>
+    <h5 class="ref"><font face="Helvetica">Remarks</font></h5>
+    <blockquote>
+      <p><font face="Helvetica">Using a combination of <b>offset</b> properties, you can
+      determine the location, width, and height of an object. These numeric properties specify
+      the physical coordinates and dimensions of the object relative to the object's offset
+      parent. </font></p>
+      <p><font face="Helvetica">For more information on how to access the dimension and location
+      of elements on the page through the document object model, see <a href="http://www.microsoft.com/workshop/author/om/measuring.asp">Measuring Element
+      Dimension and Location</a> at Microsoft's Workshop. </font></p>
+    </blockquote>
+    <blockquote>
+      <div id="divCode" class="collapsed"></div><div id="divCode2"></div>
+    </blockquote>
+    <h5 class="ref"><font face="Helvetica">Applies To</font></h5>
+    <blockquote>
+      <table class="swtable">
+        <tr>
+          <td><font face="Helvetica">A, ACRONYM, ADDRESS, APPLET, AREA, B, BIG, BLOCKQUOTE, BODY,
+          BR, BUTTON, CAPTION, CENTER, CITE, CODE, COL, COLGROUP, COMMENT, DD, DEL, DFN, DIR, DIV,
+          DL, DT, EM, EMBED, FIELDSET, FONT, FORM, FRAME, Hn, HR, HTMLAREA, I, IFRAME, IMG, INPUT,
+          INS, KBD, LABEL, LEGEND, LI, LISTING, MAP, MARQUEE, MENU, NEXTID, OBJECT, OL, OPTION, P,
+          PLAINTEXT, PRE, Q, S, SAMP, SELECT, SMALL, SPAN, STRIKE, STRONG, SUB, SUP, TABLE, TBODY,
+          TD, TEXTAREA, TFOOT, TH, THEAD, TR, TT, U, UL, VAR, XMP </font></td>
+        </tr>
+      </table>
+    </blockquote>
+    <p>&nbsp;</p>
+    <h3><font color="#008000" face="Helvetica"><a name="offsetTop">offsetTop Property </a></font></h3>
+    <hr size="1">
+    <p><font face="Helvetica">Retrieves the calculated top position of the&nbsp;<span replace>object</span>
+    in the object's parent coordinates. </font></p>
+    <h5 class="ref"><font face="Helvetica">Syntax </font></h5>
+    <blockquote>
+      <p><font face="Helvetica">[&nbsp;<span class="range">iCoord</span> = ]&nbsp;<span class="moreinfo" title="Object refers to an object from the Applies To list below."><i>object</i></span>.<b>offsetTop</b>&nbsp;
+      </font></p>
+    </blockquote>
+    <div class="ref"><h5><font face="Helvetica">Possible Values</font></h5>
+    </div><blockquote>
+      <p><font face="Helvetica">&nbsp; </font></p>
+      <table>
+        <tr>
+          <td><font face="Helvetica"><span class="range">iCoord</span></font></td>
+          <td><font face="Helvetica">Integer representing the top position.</font></td>
+        </tr>
+      </table>
+      <p><font face="Helvetica">The property is read-only with no default value. </font></p>
+    </blockquote>
+    <div class="ref"><h5 class="ref"><font face="Helvetica">Remarks</font></h5>
+    <p><font face="Helvetica">Using a combination of <b>offset</b> properties, you can
+    determine the location, width, and height of an object. These numeric properties specify
+    the physical coordinates and dimensions of the object relative to the object's offset
+    parent. </font></p>
+    <p><font face="Helvetica">For more information on how to access the dimension and location
+    of elements on the page through the document object model, see <a href="http://www.microsoft.com/workshop/author/om/measuring.asp">Measuring Element
+    Dimension and Location</a> at Microsoft's Workshop. </font></p>
+    </div><blockquote>
+      <div id="divCode" class="collapsed"></div><div id="divCode2"></div>
+    </blockquote>
+    <h5 class="ref"><font face="Helvetica">Applies To</font></h5>
+    <blockquote>
+      <table class="swtable">
+        <tr>
+          <td><font face="Helvetica">A, ACRONYM, ADDRESS, APPLET, AREA, B, BIG, BLOCKQUOTE, BODY,
+          BR, BUTTON, CAPTION, CENTER, CITE, CODE, COL, COLGROUP, COMMENT, DD, DEL, DFN, DIR, DIV,
+          DL, DT, EM, EMBED, FIELDSET, FONT, FORM, FRAME, Hn, HR, HTMLAREA, I, IFRAME, IMG, INPUT,
+          INS, KBD, LABEL, LEGEND, LI, LISTING, MAP, MARQUEE, MENU, NEXTID, OBJECT, OL, OPTION, P,
+          PLAINTEXT, PRE, Q, S, SAMP, SELECT, SMALL, SPAN, STRIKE, STRONG, SUB, SUP, TABLE, TBODY,
+          TD, TEXTAREA, TFOOT, TH, THEAD, TR, TT, U, UL, VAR, XMP </font></td>
+        </tr>
+      </table>
+    </blockquote>
+    <blockquote>
+      <p>&nbsp;</p>
+    </blockquote>
+    <h3><font face="Helvetica"><a name="offsetWidth"></a><font color="#008000">offsetWidth
+    Property </font></font></h3>
+    <hr size="1">
+    <p><font face="Helvetica">Retrieves the width of the <span replace>object</span> relative
+    to the document's top-left corner. </font></p>
+    <h5 class="ref"><font face="Helvetica">Syntax</font></h5>
+    <blockquote>
+      <p><font face="Helvetica">[ <span class="range">iWidth</span> = ] <i><span class="moreinfo" title="Object refers to an element from the Applies To list below.">object</span></i>.<b>offsetWidth</b></font></p>
+    </blockquote>
+    <h5 class="ref"><font face="Helvetica">Possible Values</font></h5>
+    <blockquote>
+      <table>
+        <tr>
+          <td><font face="Helvetica"><span class="range">iWidth</span></font></td>
+          <td><font face="Helvetica">Integer representing the width, in pixels.</font></td>
+        </tr>
+      </table>
+      <p><font face="Helvetica">The property is read-only with no default value. </font></p>
+    </blockquote>
+    <h5 class="ref"><font face="Helvetica">Remarks</font></h5>
+    <blockquote>
+      <p><font face="Helvetica">Using a combination of <b>offset</b> properties, you can
+      determine the location, width, and height of an object. These numeric properties specify
+      the physical coordinates and dimensions of the object relative to the object's offset
+      parent. </font></p>
+      <p><font face="Helvetica">For more information on how to access the dimension and location
+      of elements on the page through the document object model, see <a href="http://www.microsoft.com/workshop/author/om/measuring.asp">Measuring Element
+      Dimension and Location</a> at Microsoft's Workshop. </font></p>
+    </blockquote>
+    <blockquote>
+      <div id="divCode" class="collapsed"></div><div id="divCode2"></div>
+    </blockquote>
+    <h5 class="ref"><font face="Helvetica">Applies To</font></h5>
+    <blockquote>
+      <table class="swtable">
+        <tr>
+          <td><font face="Helvetica">A, ACRONYM, ADDRESS, APPLET, AREA, B, BIG, BLOCKQUOTE, BODY,
+          BR, BUTTON, CAPTION, CENTER, CITE, CODE, COL, COLGROUP, COMMENT, DD, DEL, DFN, DIR, DIV,
+          DL, DT, EM, EMBED, FIELDSET, FONT, FORM, FRAME, Hn, HR, HTMLAREA, I, IFRAME, IMG, INPUT,
+          INS, KBD, LABEL, LEGEND, LI, LISTING, MAP, MARQUEE, MENU, NEXTID, OBJECT, OL, OPTION, P,
+          PLAINTEXT, PRE, Q, S, SAMP, SELECT, SMALL, SPAN, STRIKE, STRONG, SUB, SUP, TABLE, TBODY,
+          TD, TEXTAREA, TFOOT, TH, THEAD, TR, TT, U, UL, VAR, XMP </font></td>
+        </tr>
+      </table>
+    </blockquote>
+    <p>&nbsp;</p>
+    <h3><font face="Helvetica"><a name="disabled"></a><font color="#008000">disabled Property </font></font></h3>
+    <hr size="1">
+    <p><font face="Helvetica">Disables a control. The control appears dimmed and does not
+    respond to user input. </font></p>
+    <h5 class="ref"><font face="Helvetica">Syntax</font></h5>
+    <blockquote>
+      <i><p><font face="Helvetica">object</i>.<b>disabled</b>[ = <i>disabled</i>]</font></p>
+    </blockquote>
+    <h5 class="ref"><font face="Helvetica">Possible Values</font></h5>
+    <blockquote>
+      <table>
+        <tr>
+          <td><font face="Helvetica"><span class="defvalue">false</span></font></td>
+          <td><font face="Helvetica">The style sheet is selected.</font></td>
+        </tr>
+        <tr>
+          <td><font face="Helvetica"><span class="literal">true</span></font></td>
+          <td><font face="Helvetica">The style sheet is not selected.</font></td>
+        </tr>
+      </table>
+      <p><font face="Helvetica">The property is read/write with a default value of <span class="defvalue">false</span>. </font></p>
+    </blockquote>
+    <h5 class="ref"><font face="Helvetica">Remarks</font></h5>
+    <blockquote>
+      <p><font face="Helvetica">The value of this property can also change per media-dependent
+      style sheets. The application of individual style sheets can be turned on and off
+      dynamically. Note that the value of this property is also controlled by whether titled
+      style sheets are applied. </font></p>
+    </blockquote>
+    <h5 class="ref"><font face="Helvetica">Applies To</font></h5>
+    <blockquote>
+      <table class="swtable">
+        <tr>
+          <th><font face="Helvetica"><b>HTML</b></font></th>
+          <td><font face="Helvetica">&lt;INPUT&gt; </font></td>
+        </tr>
+        <tr>
+          <th><font face="Helvetica"><b>Scripting</b></font></th>
+          <td><font face="Helvetica">styleSheet </font></td>
+        </tr>
+      </table>
+      <p>&nbsp;</p>
+    </blockquote>
+    <h3><font face="Helvetica"><a name="readonly"></a><font color="#008000">readOnly Property </font></font></h3>
+    <hr size="1">
+    <p><font face="Helvetica">Causes the element's contents to be read-only, meaning that the
+    user cannot enter or edit text in the control. </font></p>
+    <h5 class="ref"><font face="Helvetica">Syntax</font></h5>
+    <blockquote>
+      <i><p><font face="Helvetica">object</i>.<b>readOnly</b>[ = <i>readOnly</i>]</font></p>
+    </blockquote>
+    <h5 class="ref"><font face="Helvetica">Possible Values</font></h5>
+    <blockquote>
+      <p><font face="Helvetica">The property is read/write with a default value of <span class="defvalue">false</span>. </font></p>
+    </blockquote>
+    <h5 class="ref"><font face="Helvetica">Remarks</font></h5>
+    <blockquote>
+      <p><font face="Helvetica">This is different than disabled. Read-only still allows the
+      element to receive the focus, while disabled does not. </font></p>
+      <p><font face="Helvetica">The default value for this property is FALSE. </font></p>
+      <p><font face="Helvetica">This property has read/write permissions, meaning you can change
+      as well as retrieve its current value. </font></p>
+    </blockquote>
+    <h5 class="ref"><font face="Helvetica">Applies To</font></h5>
+    <p class="ref"><font face="Helvetica">INPUT (text and password types only), TEXTAREA </font></p>
+    <p><font face="Helvetica">&nbsp; </font></p>
+    <h3><font face="Helvetica"><font color="#008000"><a name="document.all"></a>document.all</font>
+    </font></h3>
+    <hr size="1">
+    <p><font face="Helvetica">Returns a reference to the collection of elements contained by
+    the <span replace>object</span>. </font></p>
+    <h5 class="ref"><font face="Helvetica">Syntax</font></h5>
+    <blockquote>
+      <table class="swtable">
+        <tr>
+          <td><font face="Helvetica"><b>[</b> <i>collAll</i><b> = ]</b> <i><span class="moreinfo" title="Object refers to an element from the Applies To list below.">document</span></i><b>.all</b>
+          </font></td>
+        </tr>
+      </table>
+    </blockquote>
+    <p><font face="Helvetica">Represents the HTML document in a given browser window. </font></p>
+    <h5 class="ref"><font face="Helvetica">Remarks</font></h5>
+    <blockquote>
+      <p><font face="Helvetica">You use the <b>document</b> object to retrieve information about
+      the document, to examine and modify the HTML elements and text within the document, and to
+      process events. </font></p>
+      <p><font face="Helvetica">The <b>document</b> object is available at all times. You can
+      retrieve the object by applying the <b>document</b> property to a window or an element
+      object. If used by itself, <b>document</b> represents the document in the current window. </font></p>
+    </blockquote>
+    <h5 class="ref" id="pMembers"><font face="Helvetica">Members</font></h5>
+    <blockquote>
+      <div datasrc="#mo" datafld="mo" id="divMembers"><p><font face="Helvetica">document Members
+      </font></p>
+      </div>
+    </blockquote>
+    <h5><font face="Helvetica">Note: The following tags are accessible through document.all[]
+    when named</font></h5>
+    <p><font face="Helvetica"><code>&lt;A&gt;, &lt;DIV&gt;, &lt;EMBED&gt;, &lt;FRAME&gt;,
+    &lt;IMG&gt;, &lt;FORM&gt;, &lt;IFRAME&gt;, &lt;INPUT&gt;, &lt;OBJECT&gt;,<br>
+    &lt;OPTION&gt;, &lt;SPAN&gt;, &lt;SELECT&gt;, &lt;TABLE&gt;, &lt;TEXT&gt;, &lt;TV&gt; </code></font></p>
+    <p><font face="Helvetica">&nbsp; </font></p>
+    <h3><font face="Helvetica"><a name="visibility"></a><font color="#008000">visibility
+    property </font></font></h3>
+    <hr>
+    <h5><font face="Helvetica">Description</font></h5>
+    <blockquote>
+      <p><font face="Helvetica">Returns the CSS visibility attribute, which specifies if the
+      content of the element is visible. </font></p>
+    </blockquote>
+    <h5><font face="Helvetica">Syntax</font></h5>
+    <blockquote>
+      <p><font face="Helvetica"><i>object</i><b>.visibility</b>[ <b>=</b> <i>visibility</i>]<br>
+      </font></p>
+    </blockquote>
+    <h5><font face="Helvetica">Remarks</font></h5>
+    <blockquote>
+      <p><font face="Helvetica">This property has read/write permissions, meaning you can change
+      as well as retrieve its current value. </font></p>
+    </blockquote>
+    <h5><font face="Helvetica">Applies To</font></h5>
+    <blockquote>
+      <p><font face="Helvetica">style </font></p>
+      <p><font face="Helvetica">&nbsp;</font></p>
+      <p><font face="Helvetica">&nbsp;</font></p>
+    </blockquote>
+    </td>
+  </tr>
+</table>
+</center></div>
+</body>
+</html>
+

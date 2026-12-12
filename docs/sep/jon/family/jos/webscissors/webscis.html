@@ -1,0 +1,53 @@
+
+<html>
+<head>
+<title>WebScissors.com</title>
+
+<META HTTP-EQUIV="Expires" CONTENT="Thu, 01 Dec 1994 16:00:00 GMT">
+<script>
+function showReferrer()
+{
+if (document.referrer != "")
+        document.myForm.url.value = document.referrer;
+else
+        alert("I was not able to find the referring URL. This will commonly happen if you have just come from a WebTV page, such as Mail or Favorites.");
+}
+
+function checkField()
+{
+if (document.myForm.url.value == "http://")
+{
+        alert ("Please enter a page address, like \"http://www.cnn.com\"");
+        return false;
+}
+else
+        return true;
+}
+</script>
+
+</head>
+ <body bgcolor="#336666" text='FFCCCC' link='AACCFF' vlink='CC33FF' hspace="0" vspace="0"> 
+<table bgcolor = "#330033" width=100%>
+<tr>
+<td width=45%>
+<b><font size=+1>WebScissors.com<br></font></b> </td> <td width="55%" align="right">
+<b>The</b> tool for adding images to <br>your PageBuilder scrapbook.
+</td>
+</tr>
+</table>
+<form method = "post" action="cgi-bin/puller28.cgi" name=myForm onSubmit="return checkField(this)">
+<p align="center">
+Enter the URL of the page that has the images you want.</p> 
+<font size="+1"><b>URL:</b></font>
+<input nosubmit name='url' size=33 type='text' value="http://index.html"><a href="javascript:showReferrer()"> Show Last URL Visited</a>
+<p>
+&nbsp;&nbsp;<input type = "submit" value="Show Images"> By clicking this button, you accept the terms.
+</form>
+<p><br>
+<b><i>Terms</i></b>: Look, no one wants your ripping off their images. It is your responsibility to receive permission for saving and re-publishing other people's work. Copying of copyrighted images is prohibited.
+<br><br><br>
+Send comments and bugs to <a href="mailto:a-jrogue@webscissors.com">the author</a>.<br><br>
+<font size=1>PageBuilder is probably a registered trademark of WebTV Networks Inc. WebTV Networks neither provides nor endorses this site. Use at your own risk. Do not look directly into the light.</font> 
+</body>
+</html>
+

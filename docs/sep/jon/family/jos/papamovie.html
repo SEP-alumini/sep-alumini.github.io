@@ -1,0 +1,48 @@
+<font face=sans-serif>
+
+<head>
+<script><!--
+  var pic1 = new Image;  pic1.src = "pic/papafrontb.jpg";
+  var pic2 = new Image;  pic2.src = "pic/papasideb.jpg";
+
+  var myImages = new Array( pic1.src,
+  			    pic2.src )
+	var n = 2
+	var x = Math.random()
+	var y = n*x
+	var i = Math.floor(y)
+	function cycle() {
+		if( document.images) {
+			i++
+			if( i == n)  i = 0
+			document.josclaerbout.src=myImages[i]
+			setTimeout("cycle()", 4 * 1400)
+		}
+	}
+  //-->
+</script>
+</head>
+
+<body bgcolor="#ffccff" onload="cycle()">
+
+Jos in his papa-bear toessel.
+<table>
+
+<tr>
+<td><img src=https://sep-alumini.github.io/sep/jon/family/jos/pic/papafrontb.jpg></td>
+<td><img src=https://sep-alumini.github.io/sep/jon/family/jos/pic/papasideb.jpg></td>
+</tr>
+
+<tr>
+<td>
+    <img name="josclaerbout" align=right width="459" height="596" border="0">
+</td>
+<td>
+	Jos in his papa-bear toessel.
+<td>
+</tr>
+
+</table>
+
+
+</body>

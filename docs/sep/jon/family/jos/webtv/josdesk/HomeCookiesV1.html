@@ -1,0 +1,466 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<HTML>
+<HEAD>
+	<TITLE>The first step is to create a &quot;Terms of Service/Login&quot; page</TITLE>
+	<META NAME="GENERATOR" CONTENT="StarOffice/5.1 (Linux)">
+	<META NAME="AUTHOR" CONTENT="jon claerbout">
+	<META NAME="CREATED" CONTENT="19990803;16150000">
+	<META NAME="CHANGEDBY" CONTENT="Jos Claerbout">
+	<META NAME="CHANGED" CONTENT="19990803;16150000">
+	<STYLE>
+	<!--
+		@page { size: 8.5in 11in; margin-right: 1.25in; margin-top: 1in; margin-bottom: 1in }
+	-->
+	</STYLE>
+</HEAD>
+<BODY>
+<P STYLE="margin-bottom: 0in"><FONT SIZE=4><B>Blocking Abusive WebTV
+Users with Home-Baked Cookies</B></FONT></P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-bottom: 0in"><B><FONT SIZE=3>Intended Use:</FONT></B>
+This document outlines a way to block an individual, abusive WebTV
+<!--
+<FONT FACE="Symbol, serif">&Ograve;</FONT>
+-->
+user from accessing your site, as well as a way to report specific
+abusers to WebTV Networks, Inc. This document is to be distributed
+only to individuals with whom WebTV Networks has an ongoing
+relationship. Under no circumstances should this document become
+generally available to the public, or made available without
+supervision of WebTV Networks.</P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-bottom: 0in"><B><FONT SIZE=3>Background: </FONT></B>Like
+any other Internet users, WebTV users occasionally act abusive on Web
+sites, and Webmasters may wish to ban them from re-entry. The most
+common method of doing this, IP blocking, is not an appropriate way
+of dealing with the problem. WebTV Networks&#146; use of proxies
+means that thousands of users may share the same IP at any given
+time. In addition, the ease with which WebTV users can create new
+users rules out user-specific cookies as a possible solution.</P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-bottom: 0in"><B><FONT SIZE=3>Proposal: </FONT></B>By
+using a WebTV-specific technology called &#147;Home-Baked Cookies,&#148;
+sites can effectively block a single WebTV subscriber, no matter how
+many different users that subscriber creates. When reported to WebTV
+Networks, the value attribute of these cookies enables a rapid
+identification of abusive users.</P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-bottom: 0in"><B><FONT SIZE=3>Technology: </FONT></B>A
+&#147;Home-Baked Cookie&#148; is set and retrieved like any other
+type of HTTP cookie. The key difference is that the cookie name has a
+prefix of  &#147;WTV-HomeBakedCookie&#148;. The initial cookie value
+is irrelevant.</P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-bottom: 0in">Once a cookie with the
+WTV-HomeBakedCookie prefix is written to a WebTV system, the WebTV
+Networks&#146; servers overwrite the original value of that cookie
+with an encrypted tracking number. Any user created on that WebTV
+system will receive the same encrypted tracking number when a
+WTV-HomeBakedCookie is issued. This makes it possible to block not
+only one user, but <I>all</I> users from an individual WebTV system. 
+</P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-bottom: 0in"><B><FONT SIZE=3>Additional
+Considerations: </FONT></B>Although not outlined here, Webmasters
+will need a way to associate abusive users with the value in their
+Home-Baked Cookies. An advanced chat site may wish to log the names
+of chatters with the contents of the cookie, while an anonymous
+message board may just log the contents of the cookie with the
+content of user posts. 
+</P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-bottom: 0in">Lastly, abusive users should be
+reported to abuse@corp.webtv.net for investigation.</P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-bottom: 0in"><B><FONT SIZE=3>Implementation Notes:
+</FONT></B>The implementation outlined below is simply one of many
+possibilities. If you decide to use these cookies on your site, your
+implementation will probably be quite different. View the example
+below only as an introduction to the technology.</P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-bottom: 0in">There are four parts to this system. 
+</P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<OL>
+	<LI><P STYLE="margin-bottom: 0in">A &#147;Terms of Service/Login&#148;
+	page. This page details the guidelines of the site and sends all
+	WebTV users to the &#147;checker.cgi&#148; script.</P>
+</OL>
+<P STYLE="margin-left: 0.5in; margin-bottom: 0in"><BR>
+</P>
+<OL>
+	<LI><P STYLE="margin-bottom: 0in">A &#147;checker.cgi&#148; script
+	will verify visitors are not currently banned from the site, and
+	assign them session cookies that they will need to enter.</P>
+</OL>
+<P STYLE="margin-left: 0.5in; margin-bottom: 0in"><BR>
+</P>
+<OL>
+	<LI><P STYLE="margin-bottom: 0in">&#147;banned.txt,&#148; a list of
+	blocked users created by the Webmaster.</P>
+</OL>
+<P STYLE="margin-left: 0.5in; text-indent: 0.03in; margin-bottom: 0in">
+<BR>
+</P>
+<OL>
+	<LI><P STYLE="margin-bottom: 0in">A small chunk of JavaScript that,
+	when placed on any page within the site, will block access from
+	unqualified users.</P>
+</OL>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-bottom: 0in">To understand how the system works,
+let&#146;s look at the experience of a WebTV user who lands on the
+&#147;Terms Of Service&#148; page.</P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<OL>
+	<LI><P STYLE="margin-bottom: 0in">The Terms of Service page has a
+	form with a button labeled &#147;I agree.&#148; Clicking on this
+	button sends a WebTV user to &quot;checker.cgi.&quot; Note that
+	WebTV users cannot manually disable JavaScript in their browsers.</P>
+</OL>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<P STYLE="text-indent: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">&lt;script&gt;</FONT></P>
+<P STYLE="text-indent: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">function
+checkWTV()</FONT></P>
+<P STYLE="text-indent: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">{</FONT></P>
+<P STYLE="margin-left: 0.5in; text-indent: 0.5in; margin-bottom: 0in">
+<FONT FACE="Courier, monospace">   if
+(navigator.appName.indexOf(&quot;WebTV&quot;) != -1)</FONT></P>
+<P STYLE="margin-left: 0.5in; text-indent: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">document.location
+= &quot;checker.cgi&quot;;</FONT></P>
+<P STYLE="text-indent: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">}</FONT></P>
+<P STYLE="text-indent: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">&lt;/script&gt;</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">		</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">		&lt;form&gt;</FONT></P>
+<P STYLE="margin-left: 0.5in; text-indent: 0.5in; margin-bottom: 0in">
+<FONT FACE="Courier, monospace">&lt;input type=submit
+onClick=&quot;checkWTV()&quot; value=&quot;I agree&quot;&gt;</FONT></P>
+<P STYLE="text-indent: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">&lt;/form&gt;</FONT></P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<OL>
+	<LI><P STYLE="margin-bottom: 0in">By attempting to log on to the
+	site, the WebTV user must first pass through the &#147;checker.cgi&#148;
+	script. The first thing the script does is to give a Home-Baked
+	Cookie to users who do not already have one.</P>
+</OL>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<P STYLE="text-indent: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">use
+CGI;</FONT></P>
+<P STYLE="text-indent: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">$query
+= new CGI;</FONT></P>
+<P STYLE="text-indent: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">$theirCookieID
+= $query-&gt;cookie('WTV-HomeBakedCookie-ID');</FONT></P>
+<P STYLE="text-indent: 1in; margin-bottom: 0in"><BR>
+</P>
+<P STYLE="text-indent: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">if
+($theirCookieID eq &quot;&quot;)</FONT></P>
+<P STYLE="text-indent: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">{</FONT></P>
+<P STYLE="margin-left: 0.5in; text-indent: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">print(&quot;Location:
+giveHBC.cgi\n\n&quot;);</FONT></P>
+<P STYLE="text-indent: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">}</FONT></P>
+<P STYLE="text-indent: 1in; margin-bottom: 0in"><BR>
+</P>
+<P STYLE="text-indent: 0.25in; margin-bottom: 0in">The &#147;giveHBC.cgi&#148;
+script simply gives the user a cookie and sends him back to
+&#147;checker.cgi.&#148;</P>
+<P STYLE="text-indent: 0.25in; margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">#!/usr/local/bin/perl</FONT></P>
+<P STYLE="text-indent: 0.25in; margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">print
+&quot;Content-type: text/html\n&quot;;</FONT></P>
+<P STYLE="margin-left: 1in; text-indent: 0in; margin-bottom: 0in"><FONT FACE="Courier, monospace">print
+&quot;Set-cookie: WTV-HomeBakedCookie-ID=nonesuch; expires=Tuesday,
+30-Apr-2002 12:00:00 GMT\n&quot;;</FONT></P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">print
+&quot;Location: http://your_domain_here/checker.cgi\n\n&quot;;</FONT></P>
+<P STYLE="text-indent: 1in; margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-left: 0.25in; text-indent: -0.25in; margin-bottom: 0in">
+<FONT FACE="Courier, monospace">	</FONT>If you are not familiar with
+CGI.pm, or the library is not installed on your server, you can find
+full documentation and installation instructions at:
+http://stein.cshl.org/WWW/software/CGI/cgi_docs.html 
+</P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<OL>
+	<LI><P STYLE="margin-bottom: 0in">At this point in the script, the
+	user must have a cookie, so we&#146;ll see if its value is in our
+	list of banned users.</P>
+</OL>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">open
+(BANNED, &quot;banned.txt&quot;);</FONT></P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">while
+(&lt;BANNED&gt;)</FONT></P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">{</FONT></P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">
+  if($_ =~ $theirCookieID)</FONT></P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">
+  {</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">			 
+close BANNED;</FONT></P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">
+       print &quot;Content-type: text/html\n&quot;;</FONT></P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">
+       print &quot;Set-cookie: goodguy=nope\n&quot;; </FONT>
+</P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in">        	    
+<FONT FACE="Courier, monospace">print(&quot;Location:
+http://your_domain/banned/\n\n&quot;);</FONT></P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">
+       exit;</FONT></P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">
+  }</FONT></P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">}</FONT></P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">close
+BANNED; </FONT>
+</P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-left: 0.25in; margin-bottom: 0in">If the user
+appears in this list, he&#146;s given a &#147;goodguy=nope&#148;
+session cookie, and sent to a page telling him he's been banned from
+the site.</P>
+<P STYLE="margin-left: 0.25in; margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-left: 0.25in; margin-bottom: 0in">The list of banned
+users is just a text file, with the cookie value of each banned user
+on separate lines.</P>
+<P STYLE="margin-left: 0.25in; margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-left: 0.25in; margin-bottom: 0in">6853e467c52a2362205217a2ee42100f</P>
+<P STYLE="margin-left: 0.25in; margin-bottom: 0in">fa8511416931aa61496e56972ed10078</P>
+<P STYLE="margin-left: 0.25in; margin-bottom: 0in">b1e4bd8348fcaa2ff25cc44396823d18</P>
+<P STYLE="margin-left: 0.25in; margin-bottom: 0in">9f5d3a91239fb1a0beb4a9daf00a449f</P>
+<P STYLE="margin-left: 0.25in; margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-left: 0.25in; margin-bottom: 0in">If you are
+comfortable with the code, you may prefer to store this list directly
+in an array, or in a database file tied to the script.</P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-left: 0.25in; text-indent: 0in; margin-bottom: 0in">If
+the user&#146;s ID does not show up in the &#147;banned&#148; file,
+he is given a &#147;goodguy=yup&#148; session cookie and allowed to
+enter the site.</P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">print
+&quot;Content-type: text/html\n&quot;;</FONT></P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">print
+&quot;Set-cookie: goodguy=yup\n&quot;;</FONT></P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">print
+&quot;Location: http://your_domain/welcome/\n\n&quot;;</FONT></P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><BR>
+</P>
+<P STYLE="text-indent: 1in; margin-bottom: 0in"><BR>
+</P>
+<OL>
+	<LI><P STYLE="margin-bottom: 0in">But what if the user goes directly
+	to a page within the site rather than going to the logon page first?
+	Insert the following JavaScript into <FONT FACE="Courier, monospace">&lt;head&gt;</FONT>
+	of any page you wish to protect from banned chatters:</P>
+</OL>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">&lt;script&gt;
+//Bill Dortch's cookie code</FONT></P>
+<P STYLE="margin-left: 0.5in; text-indent: 0.5in; margin-bottom: 0in">
+<FONT FACE="Courier, monospace">function getCookie(name){</FONT></P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">var
+cname = name + &quot;=&quot;;               </FONT>
+</P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">var
+dc = document.cookie;             </FONT>
+</P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">
+   if (dc.length &gt; 0) {              </FONT>
+</P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">
+   begin = dc.indexOf(cname);       </FONT>
+</P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">
+       if (begin != -1) {           </FONT>
+</P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">
+       begin += cname.length;       </FONT>
+</P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">
+       end = dc.indexOf(&quot;;&quot;, begin);</FONT></P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">
+           if (end == -1) end = dc.length;</FONT></P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">
+           return unescape(dc.substring(begin, end));</FONT></P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">
+       } </FONT>
+</P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">
+   }</FONT></P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">return
+null;</FONT></P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">}</FONT></P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">&lt;/script&gt;</FONT></P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-left: 0.25in; margin-bottom: 0in">Then, be sure to
+insert this small chunk somewhere in the <FONT FACE="Courier, monospace">&lt;body&gt;</FONT>
+of the document:</P>
+<P STYLE="margin-left: 0.25in; margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">&lt;script&gt;</FONT></P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">if
+(navigator.appName.indexOf(&quot;WebTV&quot;) != -1)</FONT></P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">{</FONT></P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">
+  if(getCookie(&quot;goodguy&quot;) == null)</FONT></P>
+<P STYLE="margin-left: 1in; text-indent: 0.5in; margin-bottom: 0in"><FONT FACE="Courier, monospace">document.location
+= &quot;termsOfService.html&quot;;</FONT></P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">
+  if(getCookie(&quot;goodguy&quot;) == &quot;nope&quot;)</FONT></P>
+<P STYLE="margin-left: 1in; text-indent: 0.5in; margin-bottom: 0in"><FONT FACE="Courier, monospace">document.location=&quot;banned.html&quot;;</FONT></P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">}</FONT></P>
+<P STYLE="margin-left: 1in; margin-bottom: 0in"><FONT FACE="Courier, monospace">&lt;/script&gt;</FONT></P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-left: 0.25in; text-indent: 0in; margin-bottom: 0in">This
+will bar entry from any user who does not have a &quot;goodguy=yup&quot;
+session cookie. Anyone without this session cookie will be
+re-directed to the Terms of Service page. Since WebTV users cannot
+manually disable the JavaScript engine in their browsers, this is an
+effective, but not infallible, way of blocking banned users from your
+site.</P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<P ALIGN=CENTER STYLE="margin-bottom: 0in; page-break-before: always">
+<FONT SIZE=2 STYLE="font-size: 11pt"><B>Attachment 1 - HTML for
+&#147;Terms of Service&#148; page.</B></FONT></P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">&lt;html&gt;</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">&lt;head&gt;</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">&lt;META
+HTTP-EQUIV=&quot;Expires&quot; CONTENT=&quot;Thu, 01 Dec 1994
+16:00:00 GMT&quot;&gt;</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">&lt;script&gt;&lt;!--</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">function
+checkWTV()</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">{</FONT></P>
+<P STYLE="text-indent: 0.5in; margin-bottom: 0in"><FONT FACE="Courier, monospace">if
+(navigator.appName.indexOf(&quot;WebTV&quot;) != -1)</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">       
+document.location = &quot;checker.cgi&quot;;</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">}</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">//--&gt;</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">&lt;/script&gt;</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">&lt;/head&gt;</FONT></P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">&lt;body&gt;
+</FONT>
+</P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">&lt;h1&gt;Welcome
+to our chat page!&lt;/h1&gt;</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">Please
+read our rules before continuing:</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">&lt;ul&gt;</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">&lt;li&gt;No
+spitting in the pool.</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">&lt;li&gt;No
+pulling your sister's hair.</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">&lt;li&gt;No
+jokes about the President!</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">&lt;/ul&gt;</FONT></P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">If you
+accept these terms of service, please click the &quot;I Accept&quot;
+button below.</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">&lt;br&gt;</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">&lt;br&gt;</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">&lt;form
+action=&quot;http://someForm.cgi&quot; method=&quot;post&quot;&gt;</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">  
+&lt;input type=submit onClick=&quot;checkWTV()&quot; value=&quot;I
+accept!&#148; &gt;</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">&lt;/form&gt;</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">&lt;/body&gt;</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">&lt;/html&gt;</FONT></P>
+<P ALIGN=CENTER STYLE="margin-bottom: 0in; page-break-before: always">
+<FONT SIZE=3><B>Attachment 2 - Perl code for CGI script</B></FONT></P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">#!/usr/local/bin/perl</FONT></P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">use
+CGI;</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">$query
+= new CGI;</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">$theirCookieID
+= $query-&gt;cookie('WTV-HomeBakedCookie-ID');</FONT></P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">if
+($theirCookieID eq &quot;&quot;)</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">{</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">   
+print(&quot;Location: giveHBC.cgi\n\n&quot;);</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">}</FONT></P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">open
+(BANNED, &quot;banned.txt&quot;);</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">while
+(&lt;BANNED&gt;)</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">{</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">  
+if($_ =~ $theirCookieID)</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">   { </FONT>
+</P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">       
+close BANNED;</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">       
+print &quot;Content-type: text/html\n&quot;;</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">       
+print &quot;Set-cookie: goodguy=nope\n&quot;; </FONT>
+</P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">       
+print&quot;Location: http://www.albion.com/netiquette/\n\n&quot;; </FONT>
+</P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">   }</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">}</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">print
+&quot;Content-type: text/html\n&quot;;</FONT></P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">print
+&quot;Set-cookie: goodguy=yup\n&quot;; </FONT>
+</P>
+<P STYLE="margin-bottom: 0in"><FONT FACE="Courier, monospace">print(&quot;Location:
+http://www.spies.com/~jos/webtv/cookies/samplePage.html\n\n&quot;);</FONT>
+</P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+</BODY>
+</HTML>

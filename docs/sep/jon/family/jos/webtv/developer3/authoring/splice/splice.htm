@@ -1,0 +1,213 @@
+
+<html>
+
+<head>
+
+<title>Untitled Document</title>
+
+
+
+<meta name="Microsoft Border" content="none, default">
+</head>
+
+
+
+<body bgcolor="#F7EFD6" link="#993333" vlink="#666633">
+<div align="center">
+<table><tr><td width="530&quot;">
+<h2><font face="Helvetica" size="5">Making Spliced Images Work</font></h2>
+<font face="Helvetica">
+        <p><i>April 28, 1999</i></p>
+
+        <p>In the ongoing battle against slow download speeds, many Web developers splice 
+          large images into several smaller pieces and then re-assemble them into 
+          an HTML table. Image splicing is a popular technique and has many <a href="http://www.digitalchi.com/Mag/mj98/AM/ImageSplicing.html" target="_blank">advantages</a>. 
+        <p> While slicing up large images can dramatically improve the download 
+          time of your pages, large spliced images can lose integrity, or &quot;break&quot;, 
+          when viewed through a WebTV browser. In the extreme example below, basic 
+          image integrity has been lost. 
+        <p><b>Note</b>: Image breaking can only occur in spliced images - normal 
+          JPEGs and GIFs will never exhibit the behavior below.</p>
+
+        <p>The good news is that it takes only a few small additions to your code 
+          to rehabilitate these broken images, without visible differences in 
+          other browsers. This article will cover the basics of making sure that 
+          your spliced images display well on a WebTV browser.</p>
+
+        <h4 align="center">Figure 1 - A spliced image can lose integrity</h4>
+
+<p align="center"><img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/splice/badBears.jpg" width="369" height="360"></p>
+
+<p align="center">&nbsp;</p>
+
+        <h4 align="center">Figure 2 - Same image - still spliced - with a few 
+          adjustments</h4>
+
+<h4 align="center"><img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/splice/goodBears.jpg" width="369" height="277"></h4>
+
+        <p>The spliced image in Figure 1 has broken apart instead of re-assembling 
+          properly in its table. Pieces seem randomly scattered around. The way 
+          in which this image broke, however, is not random at all, and is easy 
+          to avoid once we understand a little bit more about how the WebTV browser 
+          optimizes tables for display on television. 
+        <p><b><font size="4">Horizontal Real Estate on Television</font></b>
+
+  <p>Televisions have a <a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/resolution/Default.htm" target="_top">smaller 
+
+  screen resolution</a> than computer monitors, and the WebTV browser does not 
+
+  allow horizontal scrollbars. This means that all Web page content must be compressed 
+
+  or otherwise made to fit in a 544 pixel-wide space. The WebTV browser applies 
+
+  different rules to do this as gracefully as possible, but problems can sometimes 
+
+  arise. </p>
+
+        <p> HTML text is never compressed with the WebTV browser. <a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/text-readable/Default.htm" target="_top">Text 
+          will be &quot;re-flowed&quot;</a> to fit the space it is allotted, but 
+          the size of the HTML text will never change. Conversely, single images 
+          will be compressed as much as is necessary to make them fit into a 544 
+          pixel-wide space; there isn't any other option.</p>
+
+        <p> Once multiple images are placed inside of a table, as is done in image splicing, 
+          things get more complex. Wrapping a table row to the line below is an 
+          option, and might be preferable if the enclosed images are in danger 
+          of being compressed to the point of illegibility. Wrapping, unfortunately, 
+          harms the linear integrity of the table, and should be used only as 
+          a last resort. 
+        <p><b><font size="4">Scenarios For Table Compression</font>
+
+  </b><p>In order to make the best decision - to wrap or to compress - the WebTV 
+
+  browser applies a few intuitive rules when deciding how to present table data 
+
+  in a narrower space. If a table row is wider than 544 pixels, the browser must 
+
+  decide whether to wrap the row or compress the images. There are three possible 
+
+  scenarios for shrinking table rows; behavior will be different in each. 
+
+<p><b>Rule One:</b> Images that are stored in separate cells within a table row 
+
+  will never wrap to the next line. The browser will compress all the images in a table row as 
+
+  much as needed to fit on the screen.
+
+
+<p><b>Example: </b> </p>
+
+<blockquote> 
+
+  <p><code>&lt;TABLE name=&quot;No_Wrap_Table&quot;&gt; <br>
+
+    &nbsp;&nbsp;&nbsp;&lt;TR&gt;<br>
+
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;TD&gt;<br>
+
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;IMG src=&quot;Big_Image1&quot;&gt;<br>
+
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/TD&gt;<br>
+
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;TD&gt;<br>
+
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;IMG src=&quot;Big_Image2&quot;&gt;<br>
+
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/TD&gt;<br>
+
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;TD&gt;<br>
+
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;IMG src=&quot;Big_Image3&quot;&gt;<br>
+
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/TD&gt;<br>
+
+    &nbsp;&nbsp;&nbsp;&lt;/TR&gt;<br>
+
+    &lt;/TABLE&gt; </code></p>
+
+  <hr width="50%" align="center">
+
+
+
+</blockquote>
+
+<p><b>Rule Two:</b> When images are in the same table cell, but are either:
+<ul>
+<li> enclosed by &lt;NOBR&gt; tags, or
+<li> within a table or cell with an explicit width,
+</ul>
+the WebTV browser will attempt to fit the images on the same line by compressing 
+        cells to 80% of their original size, and wrapping any cells to the next 
+        line that still don't fit on the screen. 
+        <p></p>
+
+
+<p><b>Example: </b></p>
+
+<p><code>&lt;TABLE name=&quot;Compress_Then_Wrap_Table&quot;&gt; <br>
+
+  &nbsp;&nbsp;&nbsp;&lt;TR&gt;<br>
+
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;TD width=600&gt;</code><code><br>
+
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;NOBR&gt;<br>
+
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;IMG src=&quot;Big_Image1&quot;&gt;<br>
+
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;IMG src=&quot;Big_Image2&quot;&gt;<br>
+
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;IMG src=&quot;Big_Image3&quot;&gt;</code><code><br>
+
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/NOBR&gt;<br>
+
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/TD&gt;<br>
+
+  &nbsp;&nbsp;&nbsp;&lt;/TR&gt;<br>
+
+  &lt;/TABLE&gt;</code></p>
+
+<hr width="50%" align="center">
+
+        <p> <b>Rule Three</b>: If images are in the same table cell, and explicit 
+          width or &lt;NOBR&gt; tags are not present, the WebTV browser will wrap 
+          all images to the next line that don't fit in a 544 pixel-wide table 
+          row. 
+        <p><b>Example:</b> </p>
+
+<p><code>&lt;TABLE name=&quot;Wrap_And_Do_Not_Compress_Table&quot;&gt; <br>
+
+  &nbsp;&nbsp;&nbsp;&lt;TR&gt;<br>
+
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;TD&gt;</code><code> <br>
+
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;IMG src=&quot;Big_Image1&quot;&gt;<br>
+
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;IMG src=&quot;Big_Image2&quot;&gt;<br>
+
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;IMG src=&quot;Big_Image1&quot;&gt;</code><code> 
+
+  <br>
+
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/TD&gt;<br>
+
+  &nbsp;&nbsp;&nbsp;&lt;/TR&gt;<br>
+
+  &lt;/TABLE&gt;</code></p>
+
+<hr align="center" width="50%">
+
+        <p>These rules for table row wrapping attempt to anticipate the desire 
+          of the author. If adjacent images are not in separate cells, then the 
+          author's intent is probably not precise layout, but rather presentation. 
+          In that case, legibility is paramount and the images will not be compressed 
+          to more than 80% of their original size, even if that means wrapping 
+          the content of the cell to the next line. If, on the other hand, images 
+          <i>are</i> in distinct cells, layout is probably just as important as 
+          content, and table integrity must be maintained. </p>
+        </font></td>
+    </tr></table></div>
+</body>
+
+</html>
+
+

@@ -1,0 +1,132 @@
+
+<!-- saved from url=(0055)http://sep.stanford.edu/sep/jon/family/jos/oop/oop9.htm -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>
+Tutorial Java: Não tema a POO!
+</title>
+<meta name="description" content="Don&#39;t fear Java! Check out this
+painless (and even mildly entertaining) introduction.">
+<meta name="keywords" content="Java tutorial, object oriented, programming, java, tutorial">
+<style type="text/css"></style></head>
+<body style="background:#ffffff; background-image:url(smalletters.gif); background-repeat: repeat-y;">
+
+<ul><ul>
+
+<img src="https://sep-alumini.github.io/sep/jon/family/jos/oop_por/Java%20Tutorial_%20Don%27t%20Fear%20the%20Oop%21_files/littledontfear.gif" align="right">
+<br>
+<br>
+<br>
+<p>Nesse ponto Eunice está muito orgulhosa de si mesmo, tendo criado um vilão que pode fazer a maioria das atividades que os vilões fazem. Entretanto, apenas para fazer um bom fechamento, Eunice decide fornecer ao vilão a habilidade de capturar uma donzela. Ela se prepara para escrever mais um método. O que diferencia esse método de outros é que esse método precisa de informação sobre outra pessoa que não é o vilão; é a donzela (que será sequestrada). Para permitir flexibilidade (e variedade de donzelas), Eunice decide deixar a identidade da donzela em branco no momento.</p>
+
+<br>
+<hr>
+<br>
+<div align="center">
+<table width="65%" border="3" cellpadding="10">
+<tbody><tr>
+<td>
+<font color="green">
+	Se o vilão deve capturar a donzela, ao capturar uma donzela específica, é adicionada uma unidade ao número de donzelas capturadas. Então a seguinte mensagem é impressa: "Oh meu Deus! (a donzela específica) foi capturada!"
+</font>
+</td>
+</tr>
+</tbody></table>
+</div>
+<font color="green">
+<p>Então agora você pode ver a flexibilidade que Eunice possui ao escrever suas histórias; ela pode deixar certas coisas para serem especificadas somente quando a trama for escrita. E por escrever que a donzela terá um nome, mas não especificar qual nome será, podemos ver essa flexibilidade. 
+Ela também usou uma declaração de impressão que imprimirá a informação reunida pelo método como um evento em seu livro. Que fácil!
+</p>
+</font>
+<br>
+<hr>
+<br>
+<div align="center">
+<table width="65%" border="3" cellpadding="10">
+<tbody><tr>
+<td>
+
+<font color="#995500">
+	<dt>capturarDonzela (nome)</dt>
+		<dd>adiciona uma unidade ao número de donzelas que o vilão capturou.</dd>
+		<dd>Imprimir "Oh meu Deus! (a donzela específica) foi capturada!"</dd>
+</font>
+</td>
+</tr>
+</tbody></table>
+</div>
+<font color="#995500">
+<p>Não tenho nada a dizer para você. Se você se sente mal por compreender tudo até agora, então você pode ler a parte vermelha para um presente.
+</p>
+</font>
+<br>
+<hr>
+<br>
+<div align="center">
+<table width="65%" border="3" cellpadding="10">
+<tbody><tr>
+<td>
+<font color="red">
+	
+	<dt>public void capturarDonzela (Humanos donzela) {</dt>
+		<dd>this.donzela = donzela;</dd>
+		<dd>numeroDeDonzelas++;</dd>
+		<dd>System.out.println("O vilão capturou " + donzela.qualOSeuNome());</dd>
+	<dt>}</dt>
+<br>
+}
+
+</font>
+</td>
+</tr>
+</tbody></table>
+</div>
+
+<font color="red">
+<p>"Nossa! Eu deveria ter ficado com a escrita do tipo verde", você deve estar dizendo a si mesmo. Não se preocupe. Isso parece muito mais complicado do que realmente é, e você provavelente já entende a maior parte disso.   
+Primeiramente, nós temos o nome do método: "capturarDonzela". Nenhuma surpresa aqui. Então, entre os parênteses, nós temos "Humanos donzela". O que vem entre os parênteses é chamado argumentos. Eles ajudam a tornar o método mais específico. Quando Eunice começa a escrever sua trama, ela irá, em algum ponto, querer que seu vilão capture a donzela (que tipo de livro de Velho Oeste seria sem isso?). Mas se ela apenas escrever em sua trama, "vilao.capturarDonzela()", isso não seria muito divertido para o leitor. Quem foi capturado? Qual seu nome? Sempre orgulhosa por possuir fortes personagens femininos, Eunice quer adicionar o nome da donzela que está sendo capturada. Então, quando a trama diz "capturarDonzela", também dirá o nome da donzela que está sendo capturada como argumento. "Humanos", que vem antes de "donzela", diz ao editor que a coisa sendo sequestrada é um humano. Seu editor não gosta de surpresas, de modo que saber que um humando está sendo sequestrado, ao invés de dizer, uma ovelha, reduz a quantidade de trabalho de advinhação da sua parte.</p>
+
+<p>A próxima linha é outra tentativa de Eunice agradar seu perfeccionista editor, que é ainda mais exigente do que ela. Mesmo que ela tenha mandado o nome da donzela como um argumento, seu editor não deixará que ela use-o dentro do método até que ela tenha exposto que a "donzela" que <a href="https://sep-alumini.github.io/sep/jon/family/jos/oop/oop6.htm#damsel">
+ela declarou como uma variável do tipo "Viloes" </a>
+seja igual ao valor dado no argumento do método.</p>
+
+<p>Cumprindo finalmente todas as peripécias de seu editor (não espere entender tudo de uma só vez, Eunice precisou de algumas semanas para fazê-lo!), Eunice se põe a terminar o resto de seu método.  Uma vez que o vilão capturou a donzela, a variável "numeroDeDamas" incrementará uma unidade, então Eunice coloca o mesmo "++" que ela havia colocado depois de "embriaguez" no 
+<a href="https://sep-alumini.github.io/sep/jon/family/jos/oop/oop7.htm#drink">exemplo beberWhiskey".</a> </p>
+
+<p>Com o cenário preparado, Eunice decide que está na hora de deixar seus leitores sabendo o que está acontecendo. Por isso, a linha "System.out.println". Um pouco prolixo, porém deixa seu editor saber que o que vem entre parênteses aparecerá no texto final do livro (todo o texto que se coloca entre as aspas, dentro dos parênteses). Por que então a variável 'donzela.qualOSeuNome' não está entre aspas? Porque ele não é literal, e sim um <b>método do objeto</b>.
+Ao mantê-la fora das aspas, Eunice deixa seu editor saber que ele precisa procurar pelo objeto donzela (ele descobriria que pertence a classe "Humano") então para o método "qualOSeuNome" (ele veria que o método retornaria o nome da donzela). Tudo isso para o nome da donzela!"</p>
+
+<p> Se Eunice tivesse colocado donzela.qualOSeuNome entre aspas, seu editor teria impresso na cópia final do livro: "O vilão sequestrou + donzela.qualOSeuNome!". Não haveria prêmio Pulitzer (prêmio norte-americano nas áreas de literatura, jornalismo e composição musical) para isso.
+Para que o editor substitua a variável nome pelo conteúdo da palavra nome, Eunice fecha as aspas antes de escrevê-la. O "+" deixa o editor saber que ela quer unir duas afirmações.</p>
+
+<p>Por sorte sua, a próxima página é apenas revisão.</p>
+</font>
+
+
+<br>
+<br>
+<br>
+<hr>
+<br>
+<table width="100%">
+<tbody><tr>
+<td width="33%">
+<a href="https://sep-alumini.github.io/sep/jon/family/jos/oop_por/oop8.htm">
+<img src="https://sep-alumini.github.io/sep/jon/family/jos/oop_por/Java%20Tutorial_%20Don%27t%20Fear%20the%20Oop%21_files/Back.gif" height="38" width="110" border="0">
+</a>
+</td>
+<td width="33%">
+<a href="https://sep-alumini.github.io/sep/jon/family/jos/oop/index.html">
+<img src="https://sep-alumini.github.io/sep/jon/family/jos/oop_por/Java%20Tutorial_%20Don%27t%20Fear%20the%20Oop%21_files/Home.gif" height="38" width="103" border="0">
+</a>
+</td>
+<td width="33%">
+<a href="https://sep-alumini.github.io/sep/jon/family/jos/oop_por/oop95.htm">
+<img src="https://sep-alumini.github.io/sep/jon/family/jos/oop_por/Java%20Tutorial_%20Don%27t%20Fear%20the%20Oop%21_files/Next.gif" height="36" width="110" border="0">
+</a>
+</td>
+</tr>
+</tbody></table>
+</ul></ul>
+
+
+</body></html>

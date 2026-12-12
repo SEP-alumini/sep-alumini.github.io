@@ -1,0 +1,243 @@
+<html>
+
+<head>
+
+<title>
+
+Here is my title here.
+
+</title>
+
+
+
+<script language="javascript"><!-- 
+
+var active; 
+
+var theirStuff = new Array();
+
+var cookieLength;
+
+var tempCookieValue;
+
+
+
+
+
+function varAssign(thatimage)
+
+{
+
+alert("You've selected the "+thatimage+".");
+
+active = thatimage;
+
+}
+
+
+
+function setCookie(name, value, expires, path, domain, secure)
+
+	{
+
+      var curCookie = name + "=" + escape(value) +
+
+          ((expires) ? "; expires=" + expires.toGMTString() : "") +
+
+          ((path) ? "; path=" + path : "") +
+
+          ((domain) ? "; domain=" + domain : "") +
+
+          ((secure) ? "; secure" : "");
+
+      document.cookie = curCookie;
+
+    }
+
+	
+
+function showCookie()
+
+	{
+
+	   self.document.clear();
+
+	   
+
+	   if (getCookie("objects") != null)
+
+	   {
+
+	 		parent.frames[2].document.clear();
+
+			parent.frames[2].document.open();
+
+			cookieArray = getCookie("objects").split(",");
+
+			var q = cookieArray.length;//we shouldn't have to, but we do.
+
+			for(var i=0; i<q; i++)
+
+			{
+
+		 		tempCookieValue = cookieArray[i];
+
+		 		if (cookieArray[i].indexOf("hidden") == -1) //as long as it's not hidden, we'll print it.
+
+		  		{
+
+		 			parent.frames[2].document.writeln("<a href=javascript:parent.frames[1].varAssign('"+cookieArray[i]+"')>");
+
+		 			parent.frames[2].document.writeln("<img src='"+cookieArray[i]+".gif' border=0 name=" +cookieArray[i]+">");
+
+		 			parent.frames[2].document.writeln("</a><br>");
+
+		 		}
+
+			}
+
+		 	parent.frames[2].document.close();
+
+	   }
+
+		 
+
+	   else
+
+	   {
+
+	     parent.frames[2].document.clear();
+
+	     parent.frames[2].document.write("You still don't have anything<BR>");
+
+		 parent.frames[2].document.close();
+
+	   }
+
+	}
+
+
+
+
+
+function getCookie(name) //you never need to touch this
+
+	{
+
+      var dc = document.cookie;
+
+      var prefix = name + "=";
+
+      var begin = dc.indexOf("; " + prefix);
+
+      if (begin == -1) {
+
+        begin = dc.indexOf(prefix);
+
+        if (begin != 0) return null;
+
+      } else
+
+        begin += 2;
+
+      var end = document.cookie.indexOf(";", begin);
+
+      if (end == -1)
+
+        end = dc.length;
+
+      return unescape(dc.substring(begin + prefix.length, end));
+
+    }
+
+	
+
+function whatStuff() //you never need to touch this
+
+	//this function will find out what they already have in their cookie
+
+	//and then put it into the array, "theirStuff"
+
+	{
+
+		//split their cookie by spaces into an array 
+
+			theirStuff = parent.frames[1].getCookie("objects").split(' ');
+
+			return theirStuff;//Give back the array of goodies 
+
+		
+
+		
+
+	}
+
+	
+
+function giveStuff(thing)
+
+{
+
+	//This function will take what's been given and put it into the cookie
+
+	//We're doing if/else here so if have a cookie, we don't overwrite it.
+
+	if (parent.frames[1].getCookie("objects")!=null)
+
+	{						
+
+		cookieLength = whatStuff().length;
+
+		theirStuff[cookieLength] = thing; //put their item last in the array		
+
+		parent.frames[1].setCookie("objects",theirStuff,null,null,null,null);
+
+	}
+
+	
+
+	else
+
+	{
+
+		parent.frames[1].setCookie("objects",thing,null,null,null,null);
+
+	}
+
+
+
+	if (thing.indexOf("hidden") == -1)
+
+	{
+
+		alert("You've discovered the "+ thing + "!");
+
+		parent.frames[1].showCookie("objects");
+
+	}
+
+}
+
+    // -->
+
+	
+
+	</script>
+
+<body>
+
+<b>Click item to select:</b>
+
+
+
+<form>
+
+<input type="button" value="Refresh Your List" name="butDisplay" onclick="showCookie();">
+
+</form> 
+
+<!-- erase me! parent.frames[1].varAssign(parent.frames[1]. -->
+
+</body>
+
+</html>

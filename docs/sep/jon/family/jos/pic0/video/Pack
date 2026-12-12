@@ -1,0 +1,6 @@
+gawk '
+BEGIN{ # Pipe ls into this program
+        print "<center><body bgcolor=000000>"
+        }
+{ print "<img src=" $i " alt=" $i " width=608 height=464>"
+        }'

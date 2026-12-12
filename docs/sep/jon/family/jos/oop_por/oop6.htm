@@ -1,0 +1,139 @@
+
+<!-- saved from url=(0055)http://sep.stanford.edu/sep/jon/family/jos/oop/oop6.htm -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>
+Tutorial Java: Não tema a POO!
+</title>
+<meta name="description" content="Don&#39;t fear Java! Check out this
+painless (and even mildly entertaining) introduction.">
+<meta name="keywords" content="Java tutorial, object oriented, programming, java, tutorial">
+<style type="text/css"></style></head>
+<body style="background:#ffffff; background-image:url(smalletters.gif); background-repeat: repeat-y;">
+
+<ul><ul>
+
+<img src="https://sep-alumini.github.io/sep/jon/family/jos/oop_por/Java%20Tutorial_%20Don%27t%20Fear%20the%20Oop%21_files/littledontfear.gif" align="right">
+<br>
+<br>
+<br>
+
+<p>Por mais interessantes que as descrições dos humanos possam parecer, entretanto, elas não são muito específicas. Eunice prometeu ao seu editor uma nova história até sexta, então ela decidiu pegar firme no trabalho. Folheando o fichário "Humanos", ela encontra o primeiro capítulo "Vilões".
+</p>
+
+<br>
+<hr>
+<br>
+<div align="center">
+<table width="65%" border="3" cellpadding="10">
+<tbody><tr>
+<td>
+<font color="green">
+Vilões são baseados na ideia dos humanos. Eles são idênticos, exceto pelo fato que possuem algumas qualidades adicionais, sendo elas: um bigode, um chapéu, uma certa "aparência", um nível de embriaguez, e uma certa quantidade de donzelas em sua posse. O vilão padrão parecerá mau, começará o dia sóbrio, e ainda não terá capturado nenhuma donzela.
+</font>
+</td>
+</tr>
+</tbody></table>
+</div>
+
+<font color="green">
+<p>Nada novo aqui, exceto que nós nos aprofundamos um pouco mais nos fichários de Eunice (<b>classes</b>) para vermos uma subseção (<b>subclasse</b>).
+Essa subseção, Vilões, <b>extendeu</b> a ideia de Humanos.</p>
+</font>
+<br>
+<hr>
+<br>
+<div align="center">
+<table width="65%" border="3" cellpadding="10">
+<tbody><tr>
+<td>
+<font color="#995500">
+
+<dt>Vilão extende a ideia de Humanos.</dt>
+	<dd>Um Vilão</dd>
+<ul>
+	<dd>possui um bigode.</dd>
+	<dd>possui um chapéu.</dd>
+	<dd>possui uma certa "aparência".</dd>
+	<dd>possui algum nível de embriaguez.</dd>
+	<dd>possui um certo número de donzelas capturadas.</dd>
+</ul>
+<br>
+<br>
+<dt>Para um certo Vilão,</dt> 
+	<dd>Ele parecerá mau.</dd>
+	<dd>Ele começará sóbrio.</dd>
+	<dd>Ele começará o dia sem donzelas capturadas.</dd>
+</font>
+
+
+</td>
+</tr>
+</tbody></table>
+</div>
+<br>
+<hr>
+<br>
+
+<div align="center">
+<table width="65%" border="3" cellpadding="10">
+<tbody><tr>
+<td>
+<font color="red">
+
+	<dt>public class Vilao extends Humanos {</dt>
+		<dd>String corBigode;</dd>
+		<dd>String corChapeu;</dd>
+		<dd>String aparencia;</dd>
+		<dd>int embriaguez;</dd>
+		<dd>int numeroDeDonzelas;</dd>
+		<a name="damsel"><dd>Humanos donzela;
+<br>
+<br>
+	</dd><dt>public Vilao() {</dt>
+		<dd>aparencia = "Mau";</dd>
+		<dd>embriaguez = 0;</dd>
+		<dd>numeroDeDonzelas = 0;</dd>
+	<dt>}</dt>
+	<dt>}</dt>
+</a></font><a name="damsel">
+</a></td>
+</tr>
+</tbody></table>
+</div>
+
+<font color="red">
+<p>Acabamos de introduzir o conceito de subclasses. "Humanos" era uma classe, 
+e "Vilao" uma subclasse pertencente a ela.</p>
+
+<p>Você pode estar se perguntando porque Eunice declarou "Humanos donzela" nessa classe. Pense desse modo: se o vilão está prestes a capturar uma donzela, o editor de Eunice precisa saber o que uma donzela é. Ao declarar "Humanos donzela", seu editor saberá que donzela é um tipo de humano.</p>
+</font>
+
+
+<br>
+<br>
+<br>
+<hr>
+<br>
+<table width="100%">
+<tbody><tr>
+<td width="33%">
+<a href="https://sep-alumini.github.io/sep/jon/family/jos/oop_por/oop5.htm">
+<img src="https://sep-alumini.github.io/sep/jon/family/jos/oop_por/Java%20Tutorial_%20Don%27t%20Fear%20the%20Oop%21_files/Back.gif" height="38" width="110" border="0">
+</a>
+</td>
+<td width="33%">
+<a href="https://sep-alumini.github.io/sep/jon/family/jos/oop/index.html">
+<img src="https://sep-alumini.github.io/sep/jon/family/jos/oop_por/Java%20Tutorial_%20Don%27t%20Fear%20the%20Oop%21_files/Home.gif" height="38" width="103" border="0">
+</a>
+</td>
+<td width="33%">
+<a href="https://sep-alumini.github.io/sep/jon/family/jos/oop_por/oop7.htm">
+<img src="https://sep-alumini.github.io/sep/jon/family/jos/oop_por/Java%20Tutorial_%20Don%27t%20Fear%20the%20Oop%21_files/Next.gif" height="36" width="110" border="0">
+</a>
+</td>
+</tr>
+</tbody></table>
+</ul></ul>
+
+
+</body></html>

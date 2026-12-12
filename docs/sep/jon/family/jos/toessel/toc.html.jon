@@ -1,0 +1,184 @@
+<html>
+<head>
+<title>
+Welcome to Yossel's Toessels!
+</title>
+</head>
+<body bgcolor="#ffccff" text=#000000 link=#009B9B alink=#E0FFF0 vlink="#480060">
+<div align="center">
+<table width=75%><tr><td>
+<img src="./miscImages/titlemini.jpg" width=175 height=74 border="0">
+</td>
+<td align="right" valign="bottom">
+<font size="+2" color="#339999"><b>Toessels give the best head around.</b></font>
+</td>
+</tr>
+<tr>
+<td colspan=2 bgcolor="#000000">
+\
+</td>
+</tr>
+</table>
+
+
+<table BORDER=0 width=75%>
+<TR>
+<TD  align="center" rowspan=2>
+
+
+<script language=JavaScript>
+pic = new Array();
+pic[ 0] = '<img src=./pix/josbear.jpg><BR>Would you like to learn more about <a href=./models/modelpage3.html>Jos</a>?';
+pic[ 1] ='<img src=./pix/amy1.jpg><BR>Would you like to learn more about <a href="./models/modelpage4.html">Amy</a>?';
+pic[ 2] ='<img src=./pix/amy2.jpg><BR>Would you like to learn more about <a href="./models/modelpage4.html">Amy</a>?';
+pic[ 3] ='<img src=./pix/andrewthong1.jpg><BR>Would you like to learn more about <a href="./models/modelpage4.html">Andrew</a>?';
+pic[ 4] ='<img src=./pix/andrewthong2.jpg><BR>Would you like to learn more about <a href="./models/modelpage4.html">Andrew</a>?';
+pic[ 5] ='<img src=./pix/ashton.JPG><BR>Would you like to learn more about <a href="./models/modelpage6.html">Ashton</a>?';
+pic[ 6] ='<img src=./pix/camilo1.jpg><BR>Would you like to learn more about <a href="./models/modelpage3.html">Camilo</a>?';
+pic[ 7] ='<img src=./pix/camilo2.jpg><BR>Would you like to learn more about <a href="./models/modelpage3.html">Camilo</a>?';
+pic[ 8] ='<img src=./pix/ceej.jpg><BR>Would you like to learn more about <a href=./models/modelpage5.html> Ceej</a>?';
+pic[ 9] ='<img src=./pix/charlie.jpg><BR>Would you like to learn more about <a href=./models/modelpage5.html>Charlie</a>?';
+pic[10] ='<img src=./pix/cyndi.jpg><BR>Would you like to learn more about <a href="./models/modelpage7.html">Cindy</a>?';
+pic[11] ='<img src=./pix/danaWhimsy.jpg><BR>Would you like to learn more about <a href="./models/modelpage9.html">Dana</a>?';
+pic[12] ='<img src=./pix/danaSurprised.jpg><BR>Would you like to learn more about <a href="./models/modelpage9.html"> Dana</a>?';
+pic[13] ='<img src=./pix/dad1.jpg><BR>Would you like to learn more about <a href="./models/modelpage1.html"> Jon</a>?';
+pic[14] ='<img src=./pix/dad2.jpg><BR>Would you like to learn more about <a href="./models/modelpage1.html"> Jon</a>?';
+pic[15] ='<img src=./pix/deborah.jpg><BR>Would you like to learn more about <a href="./models/modelpage7.html">Deborah</a>?';
+pic[16] ='<img src=./pix/derek.jpg><BR>Would you like to learn more about <a href="./models/modelpage8.html"> Derek</a>?';
+pic[17] ='<img src=./pix/diane1.jpg><BR>Would you like to learn more about <a href="./models/modelpage2.html"> Diane</a>?';
+pic[18] ='<img src=./pix/diane2.jpg><BR>Would you like to learn more about <a href="./models/modelpage2.html"> Diane</a>?';
+pic[19] ='<img src=./pix/emily1.jpg><BR>Would you like to learn more about <a href="./models/modelpage3.html">Emily</a>?';
+pic[20] ='<img src=./pix/emily2.jpg><BR>Would you like to learn more about <a href="./models/modelpage3.html">Emily</a>?';
+pic[21] ='<img src=./pix/eric1.jpg><BR>Would you like to learn more about <a href="./models/modelpage2.html">Eric</a>?';
+pic[22] ='<img src=./pix/eric2.jpg><BR>Would you like to learn more about <a href="./models/modelpage2.html"> Eric</a>?';
+pic[23] ='<img src=./pix/ernie.jpg><BR>Would you like to learn more about <a href="./models/modelpage4.html">Amanda</a>?';
+pic[24] ='<img src=./pix/ernie2.jpg><BR>Would you like to learn more about <a href="./models/modelpage4.html">Amanda</a>?';
+pic[25] ='<img src=./pix/erniedog.jpg><BR>Would you like to learn more about <a href="./models/modelpage4.html">Amanda</a>?';
+pic[26] ='<img src=./pix/gwen.jpg><BR>Would you like to learn more about <a href="./models/modelpage1.html">Gwen</a>?';
+pic[27] ='<img src=./pix/gwen2.jpg><BR>Would you like to learn more about <a href="./models/modelpage1.html">Gwen</a>?';
+pic[28] ='<img src=./pix/heatherbowler.JPG><BR>Would you like to learn more about <a href="./models/modelpage6.html"> Heather</a>?';
+pic[29] ='<img src=./pix/jay.jpg><BR>Would you like to learn more about <a href="./models/modelpage2.html"> Jay</a>?';
+pic[30] ='<img src=./pix/josh1.jpg><BR>Would you like to learn more about <a href="./models/modelpage1.html"> Josh</a>?';
+pic[31] ='<img src=./pix/josh2.jpg><BR>Would you like to learn more about <a href="./models/modelpage1.html"> Josh</a>?';
+pic[32] ='<img src=./pix/kimathea.jpg><BR>Would you like to learn more about <a href="./models/modelpage9.html">Kimathea</a>?';
+pic[33] ='<img src=./pix/leona.jpg><BR>Would you like to learn more about <a href=./models/modelpage3.html>Leona</a>?';
+pic[34] ='<img src=./pix/paul.jpg><BR>Would you like to learn more about <a href="./models/modelpage7.html">Paul</a>?';
+pic[35] ='<img src=./pix/matt.jpg><BR>Would you like to learn more about <a href="./models/modelpage8.html"> Matt</a>?';
+pic[36] ='<img src=./pix/michwu.JPG><BR>Would you like to learn more about <a href="./models/modelpage6.html"> Michael</a>?';
+pic[37] ='<img src=./pix/mike.jpg><BR>Would you like to learn more about <a href=./models/modelpage2.html>Mike</a>?';
+pic[38] ='<img src=./pix/rachel.JPG><BR>Would you like to learn more about <a href="./models/modelpage5.html"> Rachel</a>?';
+pic[39] ='<img src=./pix/renee.jpg><BR>Would you like to learn more about <a href="./models/modelpage9.html"> Renee</a>?';
+pic[40] ='<img src=./pix/sairam.JPG><BR>Would you like to learn more about <a href="./models/modelpage6.html"> Sairam</a>?';
+pic[41] ='<img src=./pix/shelly.jpg><BR>Would you like to learn more about <a href="./models/modelpage8.html"> Shelly</a>?';
+pic[42] ='<img src=./pix/sid.jpg><BR>Would you like to learn more about <a href="./models/modelpage1.html"> Syd</a>?';
+pic[43] ='<img src=./pix/steve.jpg><BR>Would you like to learn more about <a href="./models/modelpage7.html">Steve</a>?';
+pic[44] ='<img src=./pix/tess.jpg><BR>Would you like to learn more about <a href="./models/modelpage8.html"> Tess</a>?';
+pic[45] ='<img src=./pix/timo.jpg><BR>Would you like to learn more about <a href="./models/modelpage4.html">Timo</a>?';
+var x = Math.random();
+var y = x*45;
+var i = Math.floor(y);
+document.write("<br>"+ pic[i]);
+</script>
+
+
+
+
+
+
+</TD>
+<td valign="top" rowspan=1 colspan=2>
+<font size="+1"><b>Q: </b>What makes this person so captivating?</font>
+</td>
+<td>
+<font color="#ffccff">.</font>
+</td>
+</tr>
+<tr>
+<td>
+<font color="#ffccff">.</font>
+</td>
+<TD ALIGN="RIGHT" VALIGN="BOTTOM" rowspan=1 colspan=2>
+<font size="+3"><B>A: </b>It's gotta be the toessel.</font>
+</td>
+</TR>
+</table>
+</div>
+<BR><BR><BR>
+<div align="center">
+<table cellpadding=5 cellspacing=0>
+<tr>
+<td align="right" valign="middle">
+<A HREF="./models/"><img src="./buttons/buttonModels.gif" width="121" height="32" border="0"></a>
+</td>
+<td valign="middle">
+<A HREF="./winter99.html"><img src="./buttons/winter99.gif" width="176" height="37" border="0"></a>
+</td>
+</tr>
+<tr>
+<td align="right" valign="middle">
+<a href="./ads/adOne.html"><img src="./buttons/buttonAdvertising.gif" width="181" height="39" border="0"></a>
+</td>
+<td valign="middle">
+<a href="./promotions/promotions.html"><img src="./buttons/buttonPromotions.gif" width="178" height="33" border="0"></a>
+</td>
+</tr>
+<tr>
+<td align="right" valign="middle">
+<a href="history.html"><img src="./buttons/buttonHistory.gif" width="120" height="35" border="0"></a>
+</td>
+<td valign="middle">
+<a href="./rants/rants.html"><img src="./buttons/buttonRants.gif" width="92" height="30" border="0"></a>
+</td>
+</tr>
+<tr>
+<td align="right" valign="middle">
+<A HREF="./hats/"><img src="./buttons/buttonHats.gif" width="76" height="30" border="0"></a>
+</td>
+<td valign="middle">
+<a href="order.html"><img src="./buttons/buttonOrder.gif" width="102" height="32" border="0"></a>
+</td>
+</tr>
+<tr>
+<td align="right" valign="middle">
+<a href="yossel.html"><img src="./buttons/buttonSendmail.gif" width="223" height="35" border="0"></a>
+</td>
+<td valign="middle">
+<a href="mail.html"><img src="./buttons/buttonReadmail.gif" width="220" height="36" border="0"></a>
+</td>
+</tr>
+
+</table>
+<hr>
+<p align="center">
+<font size="+1" face="Helvetica">
+<A HREF="./toc.html">Home</a>
+ &nbsp; | &nbsp; 
+<A HREF="./models/">Models</a>
+ &nbsp; | &nbsp; 
+
+
+<A HREF="./hats/">Hats</a>
+ &nbsp; | &nbsp; 
+<a href="./ads/adOne.html">Advertising</a>
+ &nbsp; | &nbsp; 
+ <a href="./promotions/promotions.html">Promotions</a>
+ &nbsp; | &nbsp; 
+<a href="history.html">History</a>
+<br>
+<A HREF="./rants/rants.html">Rants</a>
+ &nbsp; | &nbsp; 
+<A HREF="fortrade.html">For Trade</a>
+ &nbsp; | &nbsp; 
+<A HREF="order.html">Order</a>
+ &nbsp; | &nbsp; 
+<A HREF="./yossel.html">Send Me Mail</a>
+ &nbsp; | &nbsp; 
+<a href="mail.html">Read My Mail</a>
+<br>
+<BR><BR>
+
+
+<a href="index.html"><img src="./miscImages/logomini.jpg" border="0"></a>
+</p>
+</body>
+</html>

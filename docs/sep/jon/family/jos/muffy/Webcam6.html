@@ -1,0 +1,51 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+	<title>WebCam!</title>
+	
+	<script><!--
+
+var pic1 = new Image;
+pic1.src = "6.0SamAndFred.jpg";
+var pic2 = new Image;
+pic2.src = "6.1SamAndFred.jpg";
+var pic3 = new Image;
+pic3.src = "6.2SamAndFred.jpg";
+var pic4 = new Image;
+pic4.src = "6.3SamAndFred.jpg";
+var pic5 = new Image;
+pic5.src = "6.4SamAndFred.jpg";
+
+ var adImages = new Array("6.0SamAndFred.jpg", "6.0SamAndFred.jpg", "6.1SamAndFred.jpg", "6.2SamAndFred.jpg", "6.0SamAndFred.jpg", "6.3SamAndFred.jpg", "6.4SamAndFred.jpg")
+                    var thisAd = 0
+                    var imgCt = 7
+
+                        function cycle() {
+                                if (document.images) {
+                                        thisAd++
+                                        if (thisAd == imgCt) {
+                                                thisAd = 0
+                                        }
+                                        document.dana.src=adImages[thisAd]
+                                        setTimeout("cycle()", 2 * 1000)
+                                }
+                        }
+
+                   
+//-->
+</script>
+
+
+</head>
+
+<body onload="cycle()">
+<font size=+4><b>Terry's</font><font size=+3> WebCam-At-Work Page!!!</b></font>
+
+<p align="center">
+<font size=+3><b><a href=https://sep-alumini.github.io/sep/jon/family/jos/muffy/Webcam7.html>Click to reload!</a></font>
+<BR>
+<img src="https://sep-alumini.github.io/sep/jon/family/jos/muffy/6.0SamAndFred.jpg" name="dana">
+</p>
+</body>
+</html>

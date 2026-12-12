@@ -1,0 +1,23 @@
+
+#define FIGLIST hole passfill ras18 seasat tenthou vesuvio whitepruf lace3 galilee 
+#define FIGLIST whitepruf
+
+#define SOURCE /jon/tdffigs/md
+
+gifs&:  [[ sub -i X X.gif    FIGLIST ]]
+
+%.gif : SOURCE/%.v.save %.p		if     exist SOURCE/%.v.save
+	vplot2gif SOURCE/%.v.save %.gif par=%.p
+
+%.gif : SOURCE/%.v      %.p		if not exist SOURCE/%.v.save
+	vplot2gif SOURCE/%.v %.gif par=%.p
+
+try&:
+	pstaxi  SOURCE/whitepruf.v  whitepruf.gif  xsize=2. ysize=2.3
+
+sweep&:
+	-/bin/rm \*.v  \*.ps \*junk\*
+
+clean&: sweep
+	-/bin/rm \*.gif
+

@@ -1,0 +1,149 @@
+<html>
+<head>
+<title>
+Java Tutorial: Don't Fear the Oop!
+</title>
+<meta name="description" content="Don't fear Java! Check out this
+painless (and even mildly entertaining) introduction.">
+<meta name="keywords" content="Java tutorial, object oriented, programming, java, tutorial">
+</head>
+<body style="background:#ffffff; background-image:url(smalletters.gif); background-repeat: repeat-y;">
+
+<ul><ul>
+
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop/littledontfear.gif" align = "right">
+<br>
+<br>
+<br>
+
+<p>As interesting as these descriptions of humans may be, 
+however, they're not very specific. Eunice promised her editor a new 
+story by Friday, so she decides to get down to business. Flipping 
+through the "Humans" binder, she comes to the first chapter, entitled 
+"Villains"</p>
+</font>
+<br>
+<hr>
+<br>
+<div align = center>
+<table width = 65% border = 3 cellpadding = 10>
+<tr>
+<td>
+<font color = green>
+Villains are based on the idea of humans. They are identical, 
+except that they have some additional qualities, namely a mustache, 
+a hat, a certain "look", some level of drunkenness, and a certain 
+quantity of damsels in their possession. Your standard villain will look 
+mean, start the day out sober, and not yet have captured any damsels.
+</font>
+</td>
+</tr>
+</table>
+</div>
+
+<font color = green>
+<p>Nothing really new here, except that we have peered deeper 
+into Eunice's binders (<b>classes</b>) to see one of the subsections (<b>subclasses</b>). 
+This particular 
+subsection, villains, <b>extended</b> the idea of humans. </p>
+</font>
+<br>
+<hr>
+<br>
+<div align = center>
+<table width = 65% border = 3 cellpadding = 10>
+<tr>
+<td>
+<font color = #995500>
+
+<dt>Villain extends the idea of Humans.</dt>
+	<dd>A Vilain</dd>
+<ul>
+	<dd>has a mustache.</dd>
+	<dd>has a hat.</dd>
+	<dd>has a "look".</dd>
+	<dd>has some level of drunkenness.</dd>
+	<dd>has a certain number of damsels tied up.</dd>
+</ul>
+<br>
+<br>
+<dt>For a given Villain,</dt> 
+	<dd>He will look mean.</dd>
+	<dd>He will start out sober.</dd>
+	<dd>He will start the day without having any damsels tied up.</dd>
+</font>
+
+
+</td>
+</tr>
+</table>
+</div>
+<br>
+<hr>
+<br>
+
+<div align = center>
+<table width = 65% border = 3 cellpadding = 10>
+<tr>
+<td>
+<font color = red>
+
+	<dt>public class Villain extends Humans {</dt>
+		<dd>String mustacheColor;</dd>
+		<dd>String hatColor;</dd>
+		<dd>String look;</dd>
+		<dd>int drunkenness;</dd>
+		<dd>int numberOfDamsels;</dd>
+		<a name = "damsel"><dd>Humans damsel;
+<br>
+<br>
+	<dt>public Villain() {</dt>
+		<dd>look = "Mean";</dd>
+		<dd>drunkedness = 0;</dd>
+		<dd>numberOfDamsels = 0;</dd>
+	<dt>}</dt>
+	<dt>}</dt>
+</font>
+</td>
+</tr>
+</table>
+</div>
+
+<font color = red>
+<p>We have introduced here the idea of subclasses. "Humans" was a 
+class, and "Villains" a subclass of it.</p>
+
+<p>You may also be wondering why Eunice declared "Humans damsel" in this class.
+Think of it this way. If the villain is going to tie up a damsel, Eunice's 
+editor has to know what a damsel is. By declaring "Humans damsel", her
+editor will know that a damsel is a type of human.</p>
+</font>
+
+
+<br>
+<br>
+<br>
+<hr>
+<br>
+<table width = 100%>
+<tr>
+<td width = 33% >
+<a href = "https://sep-alumini.github.io/sep/jon/family/jos/oop/oop5.htm">
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop/Back.gif" height = "38" width = "92" border = "0">
+</a>
+</td>
+<td width = "33%">
+<a href = "https://sep-alumini.github.io/sep/jon/family/jos/oop/index.html">
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop/Home.gif" height = "38" width = "103" border = "0">
+</a>
+</td>
+<td width = "33%">
+<a href = "https://sep-alumini.github.io/sep/jon/family/jos/oop/oop7.htm">
+<img src = "https://sep-alumini.github.io/sep/jon/family/jos/oop/Next.gif" height = "36" width = "87" border = "0">
+</a>
+</td>
+</tr>
+</table>
+</ul></ul>
+</body>
+</html>

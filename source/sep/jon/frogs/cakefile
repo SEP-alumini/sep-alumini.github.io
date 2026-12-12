@@ -1,0 +1,29 @@
+$ original copy in ~/res/frogs
+#define TUBE tube -geometry 300x400
+#define USRLIBS TDFLIB
+#define FIGDIR .
+#include <SEP.defs>
+#define FIGLIST frogs
+#define TA2VPLOT Ta2vplot crowd=1 fastplot=20
+#define BYTE     Byte gainpanel=all
+
+default&: tube
+
+FIGDIR/frogs.v : frogs.x
+	Zero movie.H
+	frogs.x hello
+	<movie.H  BYTE | TA2VPLOT >junk.H out=FIGDIR/frogs.v
+
+frogs.mpeg&: FIGDIR/frogs.v
+	-@echo "Run me only on spur.  Unkillable"
+	sleep 10
+	vplot2mpeg FIGDIR/frogs.v frogs.mpeg 150 100 100
+
+install&: frogs.mpeg  clean
+	cp -r . /sepwww/pub/sep/jon/frogs
+	
+clean&: jclean
+
+#include <SEP.idoc.rules>
+#include <SEP.prog.rules>
+#include <SEP.obj.rules>

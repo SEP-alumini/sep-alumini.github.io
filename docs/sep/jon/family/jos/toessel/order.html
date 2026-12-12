@@ -1,0 +1,278 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+<HEAD>
+<TITLE>Toessel Order Form</TITLE>
+
+<SCRIPT LANGUAGE="JavaScript">
+function runSubmit (form, button) {
+	Ctrl = form.style;
+	if (Ctrl.value =="") {
+		validatePromt(Ctrl,"Make Yossel's life easy and pick a style, please.");
+		return (false);
+	} 
+	Ctrl = form.T;
+	if (Ctrl.value =="") {
+		validatePromt(Ctrl,"Cripes! I gotta know the temperature!");
+		return (false);
+	} 
+	Ctrl = form.yarn;
+	if (Ctrl.value =="") {
+		validatePromt(Ctrl,"Give me an idea of how much I should spend on yarn, eh?");
+		return (false);
+	} 
+	Ctrl = form.colors;
+	if (Ctrl.value =="") {
+		validatePromt(Ctrl,"Give me some idea on colors here...");
+		return (false);
+	} 
+	Ctrl = form.special;
+	if (Ctrl.value =="") {
+		validatePromt(Ctrl,"No special instructions at all?");
+		return (false);
+	} 
+	Ctrl = form.trade;
+	if (Ctrl.value =="") {
+		validatePromt(Ctrl,"You're not trying to stiff me here, are you? Please tell me what I get out of it.");
+		return (false);
+	} 
+	Ctrl = form.email;
+	if (Ctrl.value =="") {
+		validatePromt(Ctrl,"I'm not going to go too far without your email address.");
+		return (false);
+	} 
+	alert ("Thank You for Filling in All the Fields!");
+	document.form1.submit();
+	return(true);
+}
+function validatePromt(Ctrl, PromtStr) {
+	alert (PromtStr);
+	Ctrl.focus();
+	return(true);
+}
+</SCRIPT>	 
+
+</HEAD>
+
+
+
+<body bgcolor="#ffccff" text=#000000 link=#009B9B alink=#E0FFF0 vlink="#480060">
+
+
+<div align="left">
+<table width="100%" align="center">
+<tr>
+<td>
+<img src="https://sep-alumini.github.io/sep/jon/family/jos/toessel/miscImages/titlemini.jpg" width=175 height=74 border="0">
+</td>
+<td align="center">
+<A href="https://sep-alumini.github.io/sep/jon/family/jos/toessel/order.html"><IMG src="https://sep-alumini.github.io/sep/jon/family/jos/toessel/buttons/buttonOrder.gif" width="102" height="32" border="0"></A>
+</td>
+<td>
+&nbsp;
+</td align="center">
+</tr>
+</table>
+</div>
+
+<table width="100%">
+<tr>
+<td bgcolor="#000000">
+You should really upgrade your browser.
+</td>
+</tr>
+
+</table>
+
+
+<form name=form1 action="cgi-scripts/pref.cgi" method=POST>
+<br>
+<BR>
+<p align="center">
+Please make sure that you've read the
+<a href="https://sep-alumini.github.io/sep/jon/family/jos/toessel/rants/rant3.html">guidelines on toessel requests</a>
+before proceeding. Thanks.
+<BR>
+<BR>
+</p>
+
+<font size=+2>What style appeals to you most?</font>
+<P>
+<table width="100%" border=3>
+<tr align=center>
+	<td>
+		<b>The Homey</b>
+<br>
+		<a href="https://sep-alumini.github.io/sep/jon/family/jos/toessel/hats/homeyHat.html"><img src="https://sep-alumini.github.io/sep/jon/family/jos/toessel/thumbs/leonathumb.jpg"></a>
+		<br>
+		<input type=radio name=style value="homey">
+		<br>
+	</td>
+	<td>
+		<b>The Beret</b>
+<br>
+		<a href="https://sep-alumini.github.io/sep/jon/family/jos/toessel/hats/beretHat.html"><img src="https://sep-alumini.github.io/sep/jon/family/jos/toessel/thumbs/kathleenthumb.jpg"></a>
+		<br>
+		<input type=radio name=style value="beret">
+	</td>
+	<td>
+		<b>The Conqueror</b>
+<br>
+		<a href="https://sep-alumini.github.io/sep/jon/family/jos/toessel/hats/conquerorHat.html"><img src="https://sep-alumini.github.io/sep/jon/family/jos/toessel/thumbs/unclthumb.jpg"></a>
+		<br>
+		<input type=radio name=style value"conqueror">
+	</td>
+	<td>
+		<b>The Tube</b>
+<br>
+		<a href="https://sep-alumini.github.io/sep/jon/family/jos/toessel/hats/tubeHat.html"><img src="https://sep-alumini.github.io/sep/jon/family/jos/toessel/thumbs/josh2thumb.jpg"></a>
+		<br>
+		<input type=radio name=style value="tube">
+	</td>
+	</tr>
+	<tr align=center>
+		<td>
+		<b>The Uber</b>
+<br>
+		<a href="https://sep-alumini.github.io/sep/jon/family/jos/toessel/hats/uberHat.html"><img src="https://sep-alumini.github.io/sep/jon/family/jos/toessel/thumbs/rachelthumb.jpg" width="75" height="85"></a>
+		<br>
+		<input type=radio name=style value="uber">
+	</td>
+	<td>
+		<b>The Thong</b>
+<br>
+		<a href="https://sep-alumini.github.io/sep/jon/family/jos/toessel/hats/thongHat.html"><img src="https://sep-alumini.github.io/sep/jon/family/jos/toessel/thumbs/andrewthongthumb.jpg"></a>
+		<br>
+		<input type=radio name=style value="thong">
+	</td>
+	<td>
+		<b>The Bowler</b>
+<br>
+		<a href="https://sep-alumini.github.io/sep/jon/family/jos/toessel/hats/bowlerHat.html"><img src="https://sep-alumini.github.io/sep/jon/family/jos/toessel/thumbs/emilythumb.jpg"></a>
+		<br>
+		<input type=radio name=style value="bowler">
+	</td>
+	<td>
+		<b>The Papa Bear</b>
+<br>
+		<a href="https://sep-alumini.github.io/sep/jon/family/jos/toessel/hats/papaHat.html"><img src="https://sep-alumini.github.io/sep/jon/family/jos/toessel/thumbs/josbearthumb.jpg"></a>
+		<br>
+		<input type=radio name=style value="papa">
+	</td>
+</tr>
+<tr align=center>
+        <td>
+                <b>The Turban</b>
+<br>
+                <a href="https://sep-alumini.github.io/sep/jon/family/jos/toessel/hats/turbanHat.html"><img src="https://sep-alumini.github.io/sep/jon/family/jos/toessel/thumbs/kimatheathumb.jpg" width="75" height="75"></a>
+                <br>
+                <input type=radio name=style value="turban">
+        </td>
+        <td>
+                <b>The Cadillac</b>
+<br>
+                <a href="https://sep-alumini.github.io/sep/jon/family/jos/toessel/hats/cadillacHat.html"><img src="https://sep-alumini.github.io/sep/jon/family/jos/toessel/thumbs/shellythumb.jpg" width="75" height="75"></a>
+                <br>
+                <input type=radio name=style value="cadillac">
+        </td>
+        <td>
+                <b>The Angry Teapot</b>
+<br>
+                <a href="https://sep-alumini.github.io/sep/jon/family/jos/toessel/hats/angryteapotHat.html"><img src="https://sep-alumini.github.io/sep/jon/family/jos/toessel/thumbs/reneethumb.jpg" width="75" height="75"></a>
+                <br>
+                <input type=radio name=style value="teapot">
+        </td>	
+   <td>    
+                <b>The pHat</b>
+<br>    
+                <a href="https://sep-alumini.github.io/sep/jon/family/jos/toessel/hats/pHatHat.html"><img src="https://sep-alumini.github.io/sep/jon/family/jos/toessel/thumbs/hilarithumb.JPG" width="75" height="75"></a>
+                <br>    
+                <input type=radio name=style value="teapot">
+        </td>  	
+	
+</tr>
+</table>
+
+<br>
+
+<font size=+2>How hot is it where you live?</font>
+<br>
+
+		<input type=radio name="T" value="Hot">Hotter than two mice humping in a wool sock.
+		<br>
+		<input type=radio name="T" value="Medium">Tain't too hot, tain't too cold.
+		<br>
+		<input type=radio name="T" value="Cold">Polar bears huddle for warmth.
+<br>
+<br>
+<font size=+2>How much should I spend on the yarn?</font>
+<br>
+
+		<input type=radio name="yarn" value="Pricey">I'm very high-maintenance.
+		<br>
+		<input type=radio name="yarn" value="So-So">Whatever you feel I'm worth.
+		<br>
+		<input type=radio name="yarn" value="Cheap">Taco Bell is too pricey for me.
+<br>
+<br>
+<font size=+2>What colors would you like?</font>
+<br>
+<input type="text" cols="40" name="colors">
+<br>
+<br>
+<font size=+2>Special Orders don't upset us.</font>
+<br>
+<textarea name="special" rows="5" cols="40">
+</textarea>
+<BR>
+<BR>
+<font size=+2>What do I get out of it?</font>
+<br>
+Psst! Make sure you've read the <a href="https://sep-alumini.github.io/sep/jon/family/jos/toessel/promotions/promotions.html">the list of things I'm looking for</a> when considering what to put in this box. 
+<textarea name="trade" rows="5" cols="40">
+</textarea>
+<BR>
+<BR>
+<font size=+2>Your email address</font>
+<br>
+<input type="text" cols="40" name="email">
+<BR><BR>
+  <INPUT TYPE="button" Name="submitform1" VALUE="Make My Life Better!" onClick="runSubmit(this.form,this)">
+
+<br>Please be patient; this may take up to a minute.
+<p>
+<strong>Sorry. Orders are no longer being taken
+<a href=https://sep-alumini.github.io/sep/jon/family/jos/toessel/yossel.html>because...</strong>
+</form>
+
+<hr>
+<P align="center">
+<FONT size="+1" face="Helvetica">
+<A href="https://sep-alumini.github.io/sep/jon/family/jos/toessel/toc.html">Home</A>
+   |
+<A href="https://sep-alumini.github.io/sep/jon/family/jos/toessel/models/index.html">Models</A>
+   |
+ 
+<A href="https://sep-alumini.github.io/sep/jon/family/jos/toessel/hats/index.html">Hats</A>
+   |   
+<A href="https://sep-alumini.github.io/sep/jon/family/jos/toessel/ads/adOne.html">Advertising</A>
+   |   
+ <A href="https://sep-alumini.github.io/sep/jon/family/jos/toessel/promotions/promotions.html">Promotions</A>
+   |   
+<A href="https://sep-alumini.github.io/sep/jon/family/jos/toessel/history.html">History</A>
+<BR>
+<A href="https://sep-alumini.github.io/sep/jon/family/jos/toessel/rants/rants.html">Rants</A>
+   |   
+<A href="https://sep-alumini.github.io/sep/jon/family/jos/toessel/winter99.html">Winter '99</A>
+   |   
+<A href="https://sep-alumini.github.io/sep/jon/family/jos/toessel/order.html">Order</A>
+   |   
+<A href="https://sep-alumini.github.io/sep/jon/family/jos/toessel/yossel.html">Send Me Mail</A>
+   |   
+<A href="https://sep-alumini.github.io/sep/jon/family/jos/toessel/mail.html">Read My Mail</A>
+<BR>
+<BR><BR>
+
+<a href="https://sep-alumini.github.io/sep/jon/family/jos/toessel/index.html"><img src="https://sep-alumini.github.io/sep/jon/family/jos/toessel/miscImages/logomini.jpg" border="0"></a>
+</p>
+</body>
+</html>

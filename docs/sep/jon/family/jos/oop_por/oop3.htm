@@ -1,0 +1,150 @@
+
+<!-- saved from url=(0055)http://sep.stanford.edu/sep/jon/family/jos/oop/oop3.htm -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>
+Tutorial Java: Não tema a POO!
+</title>
+<meta name="description" content="Don&#39;t fear Java! Check out this
+painless (and even mildly entertaining) introduction.">
+<meta name="keywords" content="Java tutorial, object oriented, programming, java, tutorial">
+<style type="text/css"></style></head>
+<body style="background:#ffffff; background-image:url(smalletters.gif); background-repeat: repeat-y;">
+
+<ul><ul>
+
+<img src="https://sep-alumini.github.io/sep/jon/family/jos/oop_por/Java%20Tutorial_%20Don%27t%20Fear%20the%20Oop%21_files/littledontfear.gif" align="right">
+<br>
+<br>
+<br>
+<div align="center">
+<table width="65%" border="3" cellpadding="10">
+<tbody><tr>
+<td>
+<font color="green">
+Toda cidade do Velho Oeste possui alguns ingredientes principais: estábulos, 
+salões, xerifes, e alguns causadores de problemas. Uma cidade padrão teria 
+três estábulos e estaria localizada ao oeste do Mississippi, em torno de 1850.<p></p>
+</font>
+
+</td></tr>
+
+</tbody></table>
+</div>
+
+<p><font color="green">Esta descrição de uma cidade do Velho Oeste, mesmo não sendo tão profunda, 
+fez duas coisas importantes: 1) estabeleceu os ingredientes principais de uma cidade do Velho Oeste e
+2) deu diversos valores que podem ocorrer em uma cidade do Velho Oeste padrão. (Qualquer valor acima de três estábulos 
+fará o lugar começar a feder).
+</font></p>
+
+<br>
+<hr>
+<br>	
+
+
+<div align="center">
+<table width="65%" border="3" cellpadding="10">
+<tbody><tr>
+<td>
+<font color="995500">
+<dt>CidadeOeste </dt>
+	<dd>tem um certo número de estábulos</dd>
+	<dd>tem um certo número de salões</dd>
+	<dd>tem um certo número de xerifes</dd>
+	<dd>tem um certo número de causadores de problemas</dd>
+	<dd>está localizada em algum lugar</dd>
+	<dd>existe em um certo período no tempo</dd>
+<br>
+<dt>uma típica cidade do Velho Oeste terá </dt>
+	<dd>número de estábulos = 3</dd>
+	<dd>localização = Oeste dos Estados Unidos</dd>
+	<dd>período no tempo = 1850</dd>
+</font>
+</td></tr>
+
+</tbody></table>
+</div>
+
+<p><font color="#995500">
+Parece que Eunice tem uma maneira estranha de escrever, mas para ela o processo é direto e progressivo. A primeira linha da folha diz que Eunice
+está definindo uma Cidade do Velho Oeste. Você pode ter notado que quando Eunice
+precisa escrever duas palavras, ela não utiliza nenhum espaço. Existe uma
+razão para isso. Se ela acrescentar um espaço, seu editor em Nova York, muito rigoroso em detalhes, ficará confuso. </font></p><font color="#995500">
+
+<p>O próximo passo, logicamente, é declarar os tipos de <b>variáveis</b> (aquelas coisas que definem como a cidade se parecerá) que a <b>classe</b> da Cidade do Velho Oeste poderá ter. Xerifes, estábulos, causadores de problemas, etc. Tendo dito isso, tudo o que faltava era <b>construir</b> uma cidade de exemplo, com valores padrões para suas variáveis. Whew!"</p>
+</font><p></p>
+
+<br>
+<hr>
+<br>
+
+
+<div align="center">
+<table width="65%" border="3" cellpadding="10">
+<tbody><tr>
+<td>
+<font color="red">
+<pre>public class CidadeOeste    
+{      
+	int estábulos;	
+	int salões;	
+	int xerifes;	
+	int causadoresdeproblemas;	
+	String localizacao;	
+	int tempo;
+	
+	
+   public CidadeOeste()     
+   {	
+   	estbulos = 3;	
+   	localizacao = "Oeste dos Estados Unidos";
+    tempo = 1850;
+	}
+}
+</pre>
+</font>
+</td></tr>
+
+</tbody></table>
+</div>	
+
+<p><font color="red">
+Ao criar sua cidade do Velho Oeste, Eunice está definindo a <b>classe</b>, não a cidade em si (a cidade seria <b>objeto</b>).
+Uma <b>classe</b> é como uma (realmente misturando metáforas aqui) receita sem nenhuma medida. Ela diz quais elementos deveriam estar na cidade do Velho Oeste, mas não diz qual a quantidade dos mesmos.</font></p><font color="red">
+<p>Este é o processo de <b>declarar</b> como as <b>variáveis</b> serão chamadas, e que tipo de valores elas irão conter. Por agora, apenas se preocupe sobre "int"s e "String"s. <b>"int"</b> significa inteiro (integer), e <b>"String"</b> é para cadeia (string) de caracteres.</p>
+
+ <p>O ponto e vírgula é uma forma de Eunice avisar seu editor que ela terminou sua declaração (sentença) e que ele pode seguir para a próxima. 
+ Você pode pensar no ponto e vírgula (;) como um ponto final (.) em uma frase comum. </p>
+
+<p>Finalmente, você perceberá que sempre que Eunice quer agrupar um conjunto de declarações, ela usa chaves, "{". Mesmo que Eunice conheça seus personagens muito bem, utilizar as chaves permite que seu editor veja onde um grupo de declarações começa e termina. Qualquer <b>classe</b> sempre terminará com todas as chaves abertas sendo fechadas.</p>
+
+
+<p>Se Eunice criar (<b>instanciar</b>) uma cidade <b>objeto</b> em seu livro, seu editor irá procurar pela <b>classe</b> CidadeOeste para determinar como esta cidade do Velho Oeste deve parecer (Eunice enviará o fichário junto com seu manuscrito). Mas onde o editor encontrará o número de estábulos e outras variáveis? É aí que vemos o conceito do constructor.</p>
+
+<p>O constructor vem depois que todas as variáveis foram declaradas. Ele começa com public CidadeOeste(). As declarações que seguem são valores padrões (default) para suas variáveis; como o <b>objeto</b> cidade de Eunice pareceria se ela simplesmente o <b>instanciasse</b> em sua trama sem especificar nenhum de seus valores.</p>
+</font>
+
+
+<table width="100%">
+<tbody><tr>
+<td width="33%">
+<a href="https://sep-alumini.github.io/sep/jon/family/jos/oop_por/oop2.htm">
+<img src="https://sep-alumini.github.io/sep/jon/family/jos/oop_por/Java%20Tutorial_%20Don%27t%20Fear%20the%20Oop%21_files/Back.gif" height="38" width="110" border="0">
+</a>
+</td>
+<td width="33%">
+<a href="https://sep-alumini.github.io/sep/jon/family/jos/oop/index.html">
+<img src="https://sep-alumini.github.io/sep/jon/family/jos/oop_por/Java%20Tutorial_%20Don%27t%20Fear%20the%20Oop%21_files/Home.gif" height="38" width="103" border="0">
+</a>
+</td>
+<td width="33%">
+<a href="https://sep-alumini.github.io/sep/jon/family/jos/oop_por/oop4.htm">
+<img src="https://sep-alumini.github.io/sep/jon/family/jos/oop_por/Java%20Tutorial_%20Don%27t%20Fear%20the%20Oop%21_files/Next.gif" height="36" width="110" border="0">
+</a>
+</td>
+</tr>
+</tbody></table>
+</ul></ul>
+
+
+</body></html>

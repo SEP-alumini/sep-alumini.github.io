@@ -1,0 +1,67 @@
+#!/usr/local/bin/perl
+#<
+#rename
+#
+#Usage:
+#rename.x  <in.H >out.H 
+#
+#Input Parameters:
+#
+#
+#Output Parameters:
+#
+#
+#
+#Description:
+#
+#
+#
+#>
+#-------------------------------------------------
+#
+#Author: Robert Clapp, ESMB 463, 7230253
+#
+#Date Created:Thu Sep 16 13:06:30 PDT 1999
+#
+#Purpose: 
+#
+#
+
+#Initial arguments
+$selfoc="recursive.pl [suffix] from to
+ 
+Convert from mac to unix all files with given suffix
+ 
+";
+if($#ARGV <0) {
+  print STDERR $selfdoc;
+  exit; 
+}
+ 
+$from=$ARGV[1];
+$to=$ARGV[2];
+open(FIND,"find . -print |") or die "Can't run find: $!  \n";
+
+FILE:
+	while( $filename = <FIND>){
+		if($filename=~/$ARGV[0]$/){
+			open(FILE, $filename);$nl=0;
+			while($line=<FILE>){
+				$line=~s/$from/$to/gm;
+				$lines[$nl]=$line;
+				$nl++;
+			}
+			close(FILE);
+			open(FILE, ">$filename");
+			for($i=0; $i < $nl; $i++){ print FILE $lines[$i];}
+			close(FILE);
+		}
+	}
+			
+				
+
+
+
+ 
+
+

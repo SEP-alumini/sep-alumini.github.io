@@ -1,0 +1,7 @@
+Style:on
+Temperature:Medium
+Yarn:Cheap
+Colors:flesh
+Special:No special orders
+Trade:You won't get nayting
+Email:Dont have email

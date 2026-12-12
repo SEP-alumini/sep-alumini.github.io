@@ -1,0 +1,126 @@
+
+<html>
+
+<head>
+<title>WebTV - User Agents</title>
+
+<base target="_top"><!-- by Jos Claerbout -->
+<meta name="Microsoft Border" content="none, default">
+</head>
+
+<body bgcolor="#F7EFD6" link="#993333" vlink="#666633">
+<font face="helvetica"><div align="center"><center>
+
+<table border="0" width="530">
+  <tr>
+    <td><font size="5"><strong>Who do you want to be today? <br>
+    Only your user-agent knows for sure.</strong></font><p><font face="Helvetica" size="4">by
+    Jos Claerbout</font><br>
+    <font face="Helvetica">Web Engineer, WebTV Networks, Inc.<br>
+    <em>October 23, 1998</em></font></p>
+    <p><font face="Helvetica" size="3">A tidbit from &quot;<a href="http://www.lucasarts.com/products/monkey/default.htm" target="_blank">The Curse of
+    Monkey Island</a>&quot;: </p>
+    <blockquote>
+      <p><strong>Guybrush</strong>: What's your name?<br>
+      <strong>Slappy Cromwell</strong>: Cromwell, Slappy Cromwell. It's not my real name
+      actually. My agent told me my given name just didn't have star quality.<br>
+      <strong>Guybrush</strong>: What was your given name?<br>
+      <strong>Slappy Cromwell</strong>: Rex Fortune, Adventure Seeker.</p>
+    </blockquote>
+    <p>People have a sentimental attachment to their names. It may surprise you, then, that
+    names play a large role in an environment as emotionless as Internet architecture. Every
+    time that your Web browser requests a page, it&#146;s revealing a name and an address.
+    Now, before you get all squeamish that people are going to find out that you were visiting
+    <a href="http://www.bored.com" target="_blank">Bored.com</a>, I should note that your browser
+    isn't giving out <em>your</em> name, but rather its own name and <a href="http://webopedia.internet.com/TERM/I/IP_address.html" target="_blank">IP address</a>. </p>
+    <p>This browser name is called a &quot;user-agent string&quot;. This name may not look
+    like &quot;Fanny O&#146;Browser&quot; or &quot;Alexander Webbiecakes&quot;, but it&#146;s
+    a legitimate name nonetheless. Like the name &quot;Rex Fortune, Adventure Seeker&quot;,
+    user-agent strings give Web servers an indication of what a browser is capable of. Some
+    examples of user-agent strings:<ul>
+      <li>Netscape Navigator: Mozilla/4.05 [en] (WinNT; U)</li>
+      <li>MSIE: Mozilla/4.0 (compatible; MSIE 4.01; Windows NT) </li>
+    </ul>
+    <p align="left">Between them, these two browsers account for 85%-90% of the market. There
+    are, however, dozens more. <a href="http://browserwatch.internet.com/browsers/browsers-big.html" target="_blank">Browserwatch.com</a>
+    lists pages and pages of&nbsp; browsers, from <a href="http://www.amsd.com/products.htm" target="_blank">Ariadna</a>,
+    a Russian-only browser, to <a href="http://www.vr2.com/hexabit/junior/index.htm" target="_blank">Hexabit
+    Junior</a>, a browser designed just for kids. Each one of these browsers has a unique
+    user-agent string.</p>
+    <p>So why do servers insist of retrieving these user-agent strings from browsers that
+    visit them? Two main reasons: <ul>
+      <li>To track the browser and operating system of site visitors for use in design decisions</li>
+      <li>To deliver specific content to users according to the capability of their browsers</font></li>
+    </ul>
+    <p><font face="Helvetica" size="4"><strong>So, You Want to Write a User-Agent ...</strong></font></p>
+    <p><font face="Helvetica" size="3">Which brings us around to WebTV. When our engineers
+    coded the first WebTV&nbsp; browser, they had to come up with a user-agent string that the
+    browser could use to send to sites. How to do it?</font></p>
+    <p><font face="Helvetica" size="3">Well, the true geeks in the audience will want to refer
+    to the <a href="http://www.w3.org/Protocols/rfc2068/rfc2068" target="_blank">HTTP spec</a>, but I'll give
+    you the juicy tidbits to save you the trouble:</font></p>
+    <blockquote>
+      <font face="Helvetica" size="3"><p>&quot;The [user-agent string] can contain multiple
+      product tokens and comments identifying the agent and any subproducts which form a
+      significant part of the user agent.&quot;</p>
+    </blockquote>
+    <p>What's a &quot;product token&quot;?</p>
+    <blockquote>
+      <p>&quot;Product tokens should be short and to the point -- use of them for advertising or
+      other non-essential information is explicitly forbidden<font face="Helvetica" size="3">.&quot;</font></p>
+    </blockquote>
+    <p>Sorry folks, but the user-agent string</p>
+    <blockquote>
+      <p><font face="Helvetica" size="3"><em>Eat at Joes 4.0/WinNT(compatible: Pepsi is the
+      choice of a new generation;2.5)</em></font></p>
+    </blockquote>
+    <p><font face="Helvetica" size="3">just ain't going to fly with the good folks at the <a href="http://www.w3.org/" target="_blank">W3C</a>. And you don't want to mess with them; they're <em>international</em>.</font></p>
+    <p>Given the guidelines above, WebTV chose a user-agent string <font face="Helvetica" size="3">that well described its browser:</font></p>
+    <blockquote>
+      <p><em>Mozilla/3.0 WebTV/1.2 (compatible; MSIE 2.0)</em><a name="1top" href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/user-agent/useragent.htm#1" target="_blank"><sup>1</sup></a></p>
+    </blockquote>
+    <p>This user-agent string identifies both the particular WebTV version (1.2 in this case)
+    as well as saying that the browser is compatible with Netscape 3.0 (Mozilla) and IE 2.0
+    (it would say IE 3.0, but WebTV doesn't support <a href="http://webopedia.internet.com/TERM/V/VBScript.html" target="_blank">VBScript</a>)</p>
+    <p><big><strong>It Gets More Complicated ...</strong></big></p>
+    <p>WebTV users access the Internet through <a href="http://webopedia.internet.com/TERM/p/proxy_server.html" target="_blank">proxy servers</a>, which are
+    never sure exactly what version of WebTV sent the request. Due to this, the user-agent
+    string that is sent via HTTP is a&nbsp; &quot;catch all&quot; for the oldest possible
+    WebTV browsers that are out there.</p>
+    <blockquote>
+      <p><em>Mozilla/3.0 WebTV/1.2 (compatible; MSIE 2.0)</em></p>
+    </blockquote>
+    <p>This means that if your site is trying to block older versions of the WebTV browser, <strong>you
+    will be unable to determine this with the user-agent string returned via HTTP</strong>. To
+    get the user-agent string of a specific WebTV box, <a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/sniffer/sniffer.htm#JavaScript_script" target="_self">you must instead use JavaScript</a>, as that information will return
+    directly from the client box, rather than the proxy server. Note that there are some small
+    eccentricities in the user-agent strings returned via Javascript.</p>
+    <p>User-agent string for the current WebTV Plus build:</p>
+    <blockquote>
+      <p><em>Mozilla/3.0 WebTV/2.2.2 (Compatible; MSIE 2.0)</em></p>
+    </blockquote>
+    <p>User-agent string for the current WebTV Classic build:</p>
+    <blockquote>
+      <p><em>Mozilla/3.0 WebTV;1.4 (Compatible MSIE 2.0)</em></p>
+    </blockquote>
+    <p><big><strong>So How Did We Get On This Topic In the First Place?</strong></big></p>
+    <p>There are hundreds of different user-agents floating around on the Web, identifying
+    themselves as anything from &quot;ANT Fresco-1.72/Mozilla-Spoofer Mozilla/2.02
+    (compatible; ANT Fresco/1.72; RISC OS 3.70)&quot; to &quot;ZzZ&quot;. User-agents serve as
+    another reminder that even though you must have an identity on the Internet, that identity
+    can be anything you want. As <a href="http://us.imdb.com/Name?Pidgeon,+Rebecca" target="_blank">Rebecca
+    Pidgeon</a> said in the <a href="http://us.imdb.com/Title?Spanish+Prisoner,+The+(1997)" target="_blank">Spanish
+    Prisoner</a>, &quot;You never know who anybody is, except me. I am who I am.&quot; </p>
+    <p>Really.</p>
+    </font><hr width="50%" size="3">
+    <p><font face="Helvetica" size="2"><a name="1"><sup>1</sup></a>The WebTV Viewer, because
+    it is not running through the WebTV proxy servers, will return an inaccurate HTTP
+    user-agent string. It returns &quot;WebTV/2.2&quot; instead of &quot;WebTV/1.2&quot;. <a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/user-agent/useragent.htm#1top" target="_self">Back up</a></font></p>
+    <p><font face="Helvetica" size="2">&nbsp;</font></p>
+    <p><font face="Helvetica" size="2">&nbsp;</font></td>
+  </tr>
+</table>
+</center></div></font>
+</body>
+</html>
+

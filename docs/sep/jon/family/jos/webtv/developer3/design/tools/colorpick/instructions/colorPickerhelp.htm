@@ -1,0 +1,163 @@
+<html>
+<head>
+<title>Using the ColorPicker</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+</head>
+
+<body bgcolor="#F7EFD6" link="#993333" vlink="#666633">
+<div align="center"> 
+  <table width="530">
+    <tr> 
+      <td> <font face="Helvetica"> 
+        <h2>TV-Friendly ColorPicker Guide</h2>
+        </font> 
+        <p><i><font face="Helvetica">March 24, 1999</font></i></p>
+        <font face="Helvetica"> 
+        
+          <p><i>A guide to the WebTV <a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/tools/colorpick/Default.htm" target="_top">ColorPicker</a>, an easy-to-use tool that will help you pick colors that display 
+            well on television.</i> </p>
+        
+        <ul>
+          <li><a href="#selectingColors">Selecting Colors</a></li>
+          <li><a href="#link">Selecting Background, Text or Link Colors</a></li>
+          <li><a href="#tvcolors">"TV-Friendly" Colors</a></li>
+          <li><a href="#bugs">Bugs</a></li>
+        </ul>
+        While computer monitors and televisions work through the same basic cathode 
+        ray technology, colors can appear dramatically different on each display. 
+        This is caused by several factors, including the general lower quality 
+        of the television hardware, and the composite signal that televisions 
+        receive. 
+        <p> If Webmasters ignore these limitations, some colors and color combinations 
+          on their pages may distort when viewed on a television screen. The purpose 
+          of this tool and accompanying documentation is to help Webmasters identify 
+          problem colors and avoid them easily. 
+        <p> While this help file gives some background regarding colors on television, 
+          readers more interested in the topic should read our article, <a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/satcolor/Default.htm" target="_top">Avoiding 
+          Color Distortion on Television</a>, which investigates this topic in 
+          depth. 
+        <p> The tool works by modifying individual colors as well as color combinations 
+          in an attempt to make them "TV-Friendly". While it is still possible 
+          to pick bad colors and combinations with this tool, the chances are 
+          greatly reduced.</p>
+        <hr>
+        <a name="selectingColors"><b><font size=+1>Selecting Colors</font></b></a> 
+        <p>Taking up most of the space on the screen are the color selection fields. 
+          There are two columns of fields, the left column containing RGB information, 
+          and the right containing HSB. The "Y" value from the "YUV" color model 
+          is on the bottom of the RGB column. The ColorPicker currently converts 
+          RGB to HSB and RGB to YUV, but only the "Y" field is displayed. 
+        <p> 
+        <p align="center"><img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/tools/colorpick/instructions/ColorFields.gif"></p>
+        <p align="left">Entering data into any of these text fields will automatically 
+          cause all the other fields to update with fresh values. "Y" is the only 
+          field that you cannot manually change. And if you mis-type an entry, 
+          don't worry, the ColorPicker will find the closest usable value. 
+        <p> Let's go into more detail about each one of these &quot;color spaces&quot;, 
+          and how the ColorPicker represents it.</p>
+        <p><b>RGB</b></p>
+        <blockquote> 
+          <p align="left">Red, Green, Blue. The most common model of color, RGB 
+            defines a color as a combination of varying amounts of red, green 
+            and blue light. While not very intuitive, it has a basis in biology 
+            - the human eyeball has photoreceptors for red, green and blue light. 
+            Also, televisions create a picture by illuminating red, green or blue 
+            phosphors on the screen.</p>
+          <p align="center"><img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/tools/colorpick/instructions/RGBfields.gif"></p>
+          <p align="left">In the ColorPicker, values are entered into the Red, 
+            Green and Blue fields as numbers between 0 and 255. </p>
+          <p> If you prefer to enter RGB values as <a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/color/xpcolor.htm#hex" target="_self">Web 
+            Hex triplets</a>, all valid hex values entered into this field will 
+            automatically update the colors on the page; invalid entries will 
+            be discarded. 
+        </blockquote>
+        <p><b>HSB</b> </p>
+        <blockquote> 
+          <p>Hue, Saturation, Brightness. The most intuitive model of color, HSB 
+            defines a color as a combination of: its Hue, the position around 
+            a 360 degree color wheel; its Saturation, the &quot;purity&quot; of 
+            the color; and its Brightness, the lightness or darkness of the color. 
+            <a href="http://www.engr.csulb.edu/~jewett/colors/hsb.html" target="_top">This chart</a> 
+            may help you visualize the model. </p>
+          <p align="center"><img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/tools/colorpick/instructions/HSBfields.gif"></p>
+          <p align="left">In the ColorPicker, Hue is measured from 0 to 359 degrees, 
+            and Saturation and Brightness as percentages from 0 to 100. </p>
+        </blockquote>
+        <p><b>YUV</b> </p>
+        <blockquote> 
+          <p>Y = luminance, UV = chrominance. The most complex and specialized 
+            model of color, YUV is the color model used for constructing the color 
+            television signal. Because the "U" and "V" values are not important 
+            to this tool, they are not displayed. For more detail on the YUV color 
+            space, please read our article on <a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/satcolor/Default.htm" target="_top">avoiding 
+            color distortion on television.</a></p>
+        </blockquote>
+        <p align="center"><img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/tools/colorpick/instructions/Yvalue.gif"></p>
+        <blockquote> 
+          <p>In the ColorPicker, &quot;Y&quot; is measured from 0 to 255, and 
+            cannot be modified manually. 
+        </blockquote>
+        <p> <b>Browser-Safe Colors</b> 
+        <p> Under the HSB selection fields, there is a link called "Browser-Safe 
+          Palette". </p>
+        <p align="center"><img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/tools/colorpick/instructions/BrowserSafe.gif"></p>
+        <p>Clicking this will allow you to pick a color from the<a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/color/xpcolor.htm#palette" target="_self"> 
+          Netscape 216 browser safe color palette</a>. Although these colors will 
+          not dither on a computer monitor, most of them are not &quot;TV-Friendly&quot;. 
+          <a href="#tvcolors" target="_self">TV-Friendly colors</a> are explained 
+          at the end of this document. 
+        <p> 
+        <hr>
+        <a name="link"><b><font size=+1>Selecting Text, Background or Link Colors</font></b></a> 
+        <p>On the left-hand side of the screen, there is a pull-down menu which 
+          allows you to modify the background, text, link or visited link color. 
+        </p>
+        <p align="center"><img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/tools/colorpick/instructions/pull-menu.gif" width="166" height="119"></p>
+        <p> Color choices that you make in the selection fields will only affect 
+          the component that is selected in the pull-down menu.</p>
+        <hr>
+         
+        <a name="tvcolors"></a><b><font size="+1">&quot;TV-Friendly&quot; Colors</font></b> 
+        <p align="center"><img src="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/tools/colorpick/instructions/snapBox.gif" width="207" height="49"></p>
+        <p>Certain colors and color combinations may distort when viewed on a 
+          television. By checking the &quot;Snap to TV-Friendly Colors&quot; option, 
+          your color choices will be instantly checked and - if necessary - modified 
+          by the ColorPicker to display well on an NTSC television screen. 
+        <p> Depending on your computer, the ColorPicker may take up to several 
+          seconds to make your color choices &quot;TV-Friendly&quot;. If you find 
+          the tool too slow, consider changing colors with the &quot;Snap To&quot; 
+          option unchecked. When you have found a color combination you like, 
+          check the &quot;Snap To&quot; box, and the tool will find the closest 
+          "TV-Friendly" alternative.</p>
+        <p><b><font size="3">How Does It Work?</font></b></p>
+        <p>The &quot;Snap To TV-Friendly Colors&quot; options works based on the 
+          principles described in our article, <a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/design/satcolor/Default.htm" target="_top">Avoiding 
+          Color Distortion on Television</a>. These principles are:</p>
+        <ol>
+          <li>Avoid colors saturated over 80%, and certain color combinations 
+            where the hue is very far apart should be kept to even lower saturations.</li>
+          <li>Avoid &quot;pure white&quot; backgrounds, as they can cause some 
+            television screens to &quot;bow&quot;.</li>
+          <li>Keep the luminance (Y) values for color combinations far apart.</li>
+        </ol>
+        <p>Any color that you choose will show up immediately in the bottom frame. 
+          If you have &quot;Snap To TV-Friendly Colors&quot; checked, the ColorPicker 
+          will then attempt to ensure your background and text color choices will 
+          display properly on a television. Again, depending on your computer, 
+          this may take up to several seconds.</p>
+        <a name="bugs"></a> 
+        <p><b><font size="+1">Bugs</font></b> 
+        <p> Although this tool has been extensively tested, bugs may still exist. 
+          If you find what you believe to be a bug in the ColorPicker, please 
+          send an e-mail to the <a href="mailto:futureshake@webtv.net">author</a>. 
+        </font><p>
+<BR><BR><BR><BR><BR><BR><BR><BR><BR><BR><BR><BR><BR><BR><BR><BR><BR><BR><BR><BR><BR><BR><BR><BR><BR>
+</td>
+    </tr>
+  </table>
+
+
+</div>
+</body>
+</html>
+

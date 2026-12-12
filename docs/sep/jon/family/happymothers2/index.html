@@ -1,0 +1,41 @@
+<center>
+<font face=sans-serif>
+
+<head>
+<script><!--
+  var pic1 = new Image;  pic1.src = "hmd1.jpg";
+  var pic2 = new Image;  pic2.src = "hmd2.jpg";
+  var pic3 = new Image;  pic3.src = "hmd3.jpg";
+  var pic4 = new Image;  pic4.src = "hmd4.jpg";
+  var pic5 = new Image;  pic5.src = "hmd5.jpg";
+
+  var myImages = new Array( pic1.src,
+  			    pic2.src,
+  			    pic3.src,
+  			    pic4.src,
+  			    pic5.src )
+	var i = 0
+	var n = 5
+	function cycle() {
+		if( document.images) {
+			i=i+1
+			if( i == n) {
+				i = 0
+			}
+			document.forMumsie.src = myImages[i]
+			setTimeout("cycle()", 16 * 400)
+		}
+	}
+  //-->
+</script>
+</head>
+
+<body bgcolor="#ffccff" onload="cycle()">
+
+<img name="forMumsie" src="https://sep-alumini.github.io/sep/jon/family/happymothers2/hmd1.jpg" width="640" height="480"
+	alt="Image will take a few moments to load">
+
+<p>
+</center>
+</body>
+

@@ -1,0 +1,76 @@
+
+<html>
+  <head>
+    <title>Re: Getting values from FORM objects</title>
+  </head>
+  <body bgcolor=#F7EFD6 link=#993333 vlink=#666633>
+    <blockquote>
+    <table width=500>
+    <center>
+      <h1>Re: Getting values from FORM objects</h1>
+    </center>
+<hr size=7 width=75%>
+<center>[ <a href="#followups">Follow-ups</a> ] [ <a href="#postfp">Post Follow-up</a> ] [ <a href="http://developer.webtv.net/wwwboard/java/post.htm">WWWBoard for WebTV Developers</a> ]</center>
+<hr size=7 width=75%><p>
+Posted by <a href="mailto:futureshake@webtv.net">Jos Claerbout</a> on August 17, 1999 at 11:01:15:<p>
+In Reply to: <a href="955.html">Getting values from FORM objects</a> posted by John Martin on August 15, 1999 at 16:22:07:<p>
+John - <p>I'm having a hard time following this one. If you're reloading the page, won't that reset all the values of the form elements anyway? Since you're using frames, you may want to store all the variables in a frame that *doesn't* get reloaded.<p>Sorry if I misunderstood this one.<p>Regards,<p>Jos<p><br>: For some reason this script doesn't work on WebTV.  It reloads the page properly but the forms value are<br>: undefined (empty, not null):<p>: &lt;script language=&quot;javascript&quot;&gt;<br>: function GetModel()<br>: {<br>:   var locstring = &quot;search.asp?key=model&makeid=";<br>:   locstring += makemodelform.make.value;<br>:   locstring += &quot;&year=" + makemodelform.year.value;<br>:   locstring += &quot;&keyword=" + <br>:           escape(makemodelform.keyword.value);<br>:   top.location.href = locstring;<br>: }<br>: &lt;/script&gt;<p>: Any Help?<p>: Thanks<p>: John<p>
+<br>
+<br><hr size=7 width=75%><p>
+<a name="followups">Follow-ups:</a><br>
+<ul><!--insert: 961-->
+</ul><!--end: 961-->
+<br><hr size=7 width=75%><p>
+<a name="postfp">Post a Follow-up</a><p>
+<form method=POST action="http://developer.webtv.net/cgi-bin/wwwboard.pl?java">
+<input type=hidden name="followup" value="955,961">
+<input type=hidden name="origname" value="Jos Claerbout">
+<input type=hidden name="origemail" value="futureshake@webtv.net">
+<input type=hidden name="origsubject" value="Re: Getting values from FORM objects">
+<input type=hidden name="origdate" value="August 17, 1999 at 11:01:15">
+Name: <input type=text name="name" size=50><br>
+E-Mail: <input type=text name="email" size=50><p>
+Subject: <input type=text name="subject"value="Re: Getting values from FORM objects" size=50><p>
+Comments:<br>
+<textarea name="body" COLS=50 ROWS=10>
+: John - 
+
+: I'm having a hard time following this one. If you're reloading the page, won't that reset all the values of the form elements anyway? Since you're using frames, you may want to store all the variables in a frame that *doesn't* get reloaded.
+
+: Sorry if I misunderstood this one.
+
+: Regards,
+
+: Jos
+
+: 
+: : For some reason this script doesn't work on WebTV.  It reloads the page properly but the forms value are
+: : undefined (empty, not null):
+
+: : &lt;script language=&quot;javascript&quot;&gt;
+: : function GetModel()
+: : {
+: :   var locstring = &quot;search.asp?key=model&makeid=";
+: :   locstring += makemodelform.make.value;
+: :   locstring += &quot;&year=" + makemodelform.year.value;
+: :   locstring += &quot;&keyword=" + 
+: :           escape(makemodelform.keyword.value);
+: :   top.location.href = locstring;
+: : }
+: : &lt;/script&gt;
+
+: : Any Help?
+
+: : Thanks
+
+: : John
+
+</textarea>
+<p>
+Optional Link URL: <input type=text name="url" size=50><br>
+Link Title: <input type=text name="url_title" size=48><br><BR>
+<input type=submit value="Submit Follow Up"> <input type=reset>
+<p><hr size=7 width=75%>
+<center>[ <a href="#followups">Follow-ups</a> ] [ <a href="#postfp">Post Follow-up</a> ] [ <a href="http://developer.webtv.net/wwwboard/java/post.htm">WWWBoard for WebTV Developers</a> ]</center>
+</body></html>
+

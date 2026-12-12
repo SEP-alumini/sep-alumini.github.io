@@ -1,0 +1,409 @@
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>New WebTV-based Internet Receiver FAQ</TITLE>
+<META content="text/html; charset=iso-8859-1" http-equiv=Content-Type>
+<META content="Microsoft FrontPage 4.0" name=GENERATOR></HEAD>
+<BODY bgColor=#f7efd6 link=#993333 vLink=#666633 hspace="0" vspace="0">
+<DIV align=center>
+<CENTER>
+<TABLE width=530>
+  <TBODY>
+      <TR> 
+        <TD height=5956 vAlign=top> <FONT face=helvetica> 
+          <P><FONT size=5><b>Frequently Asked Questions About the Interactive TV 
+            Capabilities of WebTV-based Internet Receivers</b></font></P>
+          <I>June 09, 1999</I> 
+          <P>This article provides answers to questions commonly asked by people 
+            developing interactive TV programs for Microsoft® WebTV-based Internet 
+            Receivers. Also included are answers to questions about designing 
+            Web pages for interactive TV programs and WebTV-specific HTML attributes 
+            that determine appearance and functionality. </P>
+          <P>The first section of this article refers to a new client software 
+            release, while the remaining questions refer to both existing and 
+            new receivers.</P>
+          <P>Please bookmark this page and check back as we plan to update it 
+            periodically. </P>
+          <H2>Contents</H2>
+          <H3><A href="#newsoftware">Questions About the Latest Client Software 
+            Release</A></H3>
+          <P><A href="#new"><font size="2">What's new?</font></A><font size="2"><BR>
+            <A 
+      href="#whatRec">What receivers are affected by the update?</A><BR>
+            <A 
+      href="#reconnect">Do TV viewers still have to change from TV mode to Web 
+            mode to reconnect to an interactive TV enhancement?</A><BR>
+            <A 
+      href="#urls">Can I send scripts to more than one Web page?</A><BR>
+            </font><font color=#993333><a href="#enhance"><font size="2">What 
+            happened to the "Enhance TV" button?</font></a></font><font size="2"><BR>
+            <A href="#onload">Does the client still load triggers before the Web 
+            page is fully loaded?</A><BR>
+            <A href="#epg">Does the receiver still end an interactive TV enhancement 
+            at the end of the TV program?</A><BR>
+            <A href="#iframe">Does the initial Web page of an enhancement contained 
+            in an IFRAME still pop up as a single Web page? </A></font></P>
+          <H3> </H3>
+          <H3><A href="#all">Questions About All WebTV-based Internet Receivers</A> 
+          </H3>
+          <P><A 
+      href="#general">General Questions<BR>
+            </A><A 
+      href="#html">HTML-related Questions</A><A 
+      href="#general"><BR>
+            </A><A 
+      href="#design">Design Questions</A><BR>
+            <A 
+      href="#javascript">JavaScript Questions</A></P>
+          <HR>
+          <H3><A name=newsoftware></A>Questions About the Latest Client Software 
+            Release</H3>
+          <P><B><A name=new></A><FONT color=#993333>What's new?</FONT></B><BR>
+            WebTV Networks has updated the client software used by WebTV-based 
+            Internet Receivers (set-top boxes that use the Microsoft® WebTV Network&#153; 
+            Plus service). </P>
+          <P><B><A name=whatRec></A><FONT color=#993333>What receivers are affected 
+            by the update?</FONT></B><BR>
+            All WebTV-based Internet Receivers that use the WebTV Network Plus 
+            service. This means that all existing receivers will automatically 
+            download the new client software, and all new receivers will come 
+            with the new client software already installed. </P>
+          <P><B><FONT color=#993333><A name=reconnect></A>Do TV viewers still 
+            have to change from TV mode to Web mode to reconnect to an interactive 
+            TV enhancement?</FONT></B><BR>
+            No. If the receiver disconnects from the WebTV Network service during 
+            an enhancement and the viewer selects a link that is not cached, the 
+            receiver will automatically reconnect to the service to download the 
+            requested information. In previous releases of the client software, 
+            users had to switch to Web mode to follow an interactive TV link after 
+            being disconnected. </P>
+          <P><FONT color=#993333><B><A name=urls></A>Can I send scripts to more 
+            than one Web page?</B><BR>
+            </FONT>Yes. With the new client software, receivers can send a single 
+            trigger or script contained in an interactive TV link to multiple 
+            URLs. This reduces the need to design interactive TV programs using 
+            frames, which can cause memory fragmentation over time. This feature 
+            is called Trigger Matching and is described in detail in <a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/itv/links/main.htm#matching" target ="_self">Creating 
+            Interactive TV Links</a>.</P>
+          <P><B><FONT color=#993333><A name=enhance></A>What happened to the "Enhance 
+            TV" button?</FONT></B><FONT color=#000000><BR>
+            It was renamed "Go Interactive". WebTV Networks continually performs 
+            usability testing on our user interface, and our users found the Enhance 
+            TV button confusing. After more testing, we found that <B>Go Interactive</B> 
+            was more descriptive and better received. So, we made the change.</FONT> 
+          </P>
+          <P><font color="#000000" face="helvetica"><B><FONT color=#993333><A name=onload></A>Does 
+            the client still load triggers before the Web page is fully loaded?</FONT></B><BR>
+            No. </font><font face="helvetica">ECMAScript (JavaScript)</font> <font face="helvetica"></font><font color="#000000" face="helvetica">triggers 
+            are now ignored until the Web page has loaded completely (until <CODE>onload()</CODE> 
+            has been called). Errors can occur if a script is processed before 
+            the page is fully loaded because parts of the script may be set up 
+            later on the page.</font> </P>
+          <P><B><FONT color=#993333><A name=epg></A>Does the receiver still end 
+            an interactive TV enhancement at the end of the TV program?</FONT></B><BR>
+            No. With the new client software, interactive television enhancements 
+            don't end until the user chooses to end them, for example, by changing 
+            channels or pressing the HOME button. Earlier versions of the client 
+            software automatically ended an interactive television enhancement 
+            at the time the electronic program guide (EPG) indicated the television 
+            program ended. This made it difficult to create enhancements that 
+            spanned programs. </P>
+          <P><B><FONT color=#993333><A name=iframe></A>Does the initial Web page 
+            of an enhancement contained in an IFRAME still pop up as a single 
+            Web page?</FONT></B><BR>
+            No. Web pages in IFRAMES are displayed correctly, whenever they occur. 
+          </P>
+          <H3> <A name=all></A>Questions About All WebTV-based Internet Receivers<BR>
+          </H3>
+          <P><B><A name=general></A>General Questions</B></P>
+          <p><b><font color="#993333">I designed my interactive TV program for 
+            WebTV-based Internet Receivers and it doesn't work on WebTV</font><font face=helvetica><b><font face="helvetica" color="#993333">®</font></b></font><font color="#993333"> 
+            for Windows</font><font face="helvetica" color="#993333">®</font><font color="#993333">. 
+            Can I make a different experience for Windows users?</font></b><br>
+            Yes. You can redirect WebTV for Windows browsers to a different URL 
+            then the one designed for WebTV browsers. The best solution is to 
+            create content that works across multiple platforms (see Microsoft's 
+            <a href="http://www.microsoft.com/dtv/default.asp"  target="self">Interactive
+            Television</a> 
+            and <a href="http://www.microsoft.com/atvef/default.asp"  target="self">ATVEF</a> 
+            Web sites). If this is not possible, redirect Windows browsers to 
+            a safe Web page that is related to the broadcast.</p>
+          <p>Example </p>
+          <blockquote> 
+            <pre><code>&lt;SCRIPT LANGUAGE=&quot;JavaScript&quot;&gt;
+ // If the receiver is not WebTV redirect to a different url
+ if (navigator.appVersion.indexOf(&quot;WebTV&quot;) == -1)
+ top.location = &quot;http://www.msnbc.com&quot;;
+&lt;/SCRIPT&gt;</code></pre>
+          </blockquote>
+          <p><font color="#993333"><b>Where can I find more information about 
+            how WebTV-based Internet Receivers handle JavaScript, HTML, and all 
+            that stuff?</b></font><br>
+            Right here the on http://developer.webtv.net Web site. For example, 
+            check out the <a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/html/Default.htm" target ="_top">WebTV 
+            HTML Reference Guide</a>, and the <a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/javascript/Default.htm" target ="_top">WebTV 
+            JavaScript Guide</a>. There are many other articles in the Designing 
+            for WebTV and Authoring for WebTV sections as well. Another Web site, 
+            maintained by a WebTV Networks engineer, has lots of valuable information: 
+            <a href="http://itv.webtv.net/templates">http://itv.webtv.net/templates</a> 
+            has several templates for interactive TV programs, and <a href="http://itv.webtv.net/itv/">http://itv.webtv.net/itv/</a> 
+            has many small pieces of code that you can copy and use in your own 
+            interactive TV shows.</p>
+          <P><B><FONT color=#993333>Can I turn off the cache? If not, how can 
+            I guarantee that I'm looking at the most recent version of the page 
+            I'm developing?<BR>
+            </FONT></B>No. The cache cannot be turned off. However, you can reload 
+            any page by pressing (<code>CMD + R</code>). This will reload the 
+            current page. To reload a page in the WebTV Viewer, press (<code>CMD 
+            + R</code>) twice and you will see the "Getting Enhancement" screen, 
+            assuring you that the page is reloading.</P>
+          <P><font color="#993333"><b>Are there more keyboard shortcuts I can 
+            use?</b></font><br>
+            Yes. Here are a few:</P>
+          <P><code>CMD + Power</code>&#151;Hangs up the phone <br>
+            <code>CMD + Options</code>&#151;Opens Advanced Options <br>
+            <code>CMD + Delete</code>&#151;Deletes whole line of text <br>
+            <code>CMD + Scroll Up</code>&#151;Go to the top of page <br>
+            <code>CMD + Scroll Down</code>&#151;Go to the bottom of page <br>
+            <code>CMD + F</code>&#151;Open the Find panel <br>
+            <code>CMD + G</code>&#151;Go to the next Found word <br>
+            <code>CMD + B</code>&#151;Go to the previous Found word <br>
+            <code>CMD + Left Arrow</code>&#151;Go to the beginning of the line 
+            <br>
+            <code>CMD + Right Arrow</code>&#151;Go to the end of the line <br>
+            <code>CMD + CTRL</code>&#151;Show the address of the highlighted link 
+            <br>
+            <code>CMD + R</code>&#151;Reload page <br>
+            <code>CMD + A</code>&#151;Highlight all of the text on the page <br>
+            <code>CMD + C</code>&#151;Copy the highlighted text <br>
+            <code>CMD + X</code>&#151;Cut the highlighted text <br>
+            <code>CMD + V</code>&#151;Paste text <br>
+            <code>CTRL + I</code>&#151;Go to the next link <br>
+            <code>Tab</code>&#151;Go to the next link <br>
+            <code>CTRL + M</code>&#151;Enter <br>
+            <code>Shift + Arrow Key</code>&#151;Highlight text </P>
+          <P><B><FONT color=#993333>While viewing a page in Web mode, can I make 
+            the URL of a given link appear in the status bar at the bottom of 
+            the screen?</FONT></B><BR>
+            Yes. While the yellow selector box is around a link, hold down the 
+            Control and Command keys at the same time (<code>Ctrl + Cmd</code>) 
+            and the URL of the link will appear in the status bar. This is only 
+            possible when viewing a page in Web mode, because there is no status 
+            bar in TV mode.</P>
+          <P><B><FONT color=#993333>When I view a page for an interactive TV program, 
+            I see the status bar at the bottom of the page. How can I view pages 
+            that I'm developing in TV mode?</FONT></B><BR>
+            The best thing to do is create a simple HTML "jump page" that can 
+            be accessed from Web mode. The "jump page" enables you to click on 
+            a link, which will take you to the specified page in TV mode. The 
+            link must have the <CODE>"view=tv"</CODE> attribute included to put 
+            you into TV mode.</P>
+          <P>Example</P>
+          <BLOCKQUOTE> 
+            <P><CODE>&lt;A HREF = "http://www.itvpage.com/index.html" view=tv&gt; 
+              Click Here to see the application in TV mode&lt;/a&gt;</CODE></P>
+          </BLOCKQUOTE>
+          <P><FONT color=#993333><B>When I create a link in a TV mode page that 
+            goes to Web mode (<CODE>"view=web"</CODE> attribute), the URL of the 
+            link appears in the drop down panel. Can I specify what text appears 
+            in this drop down panel?<BR>
+            </B></FONT>Yes. The URL of the link will appear by default unless 
+            you specify the text you want to appear with the <CODE>"title" </CODE>attribute 
+            of the anchor tag.</P>
+          <P>Example</P>
+          <BLOCKQUOTE> 
+            <P><CODE>&lt;A HREF = http://www.webtv.net view=web title="Visit my 
+              Web site"&gt;</CODE></P>
+          </BLOCKQUOTE>
+          <P><B><A name=html></A>HTML-related Questions</B></P>
+          <P><B><FONT color=#993333>When I create a page with frames I get a gray 
+            border around the page. How can I remove this?<BR>
+            </FONT></B>Make sure that you declare <CODE>HSPACE=0</CODE> and <CODE>VSPACE=0</CODE> 
+            inside the <CODE>&lt;BODY&gt;</CODE> tag of the frameset. You can 
+            also include this script called a &quot;browser sniffer&quot;, which 
+            detects WebTV browsers:</P>
+          <BLOCKQUOTE> 
+            <PRE><code>if (navigator.appVersion.indexOf(&quot;WebTV&quot;) != -1 )
+   {
+   document.write(&quot;&quot;);
+   }</code></PRE>
+          </BLOCKQUOTE>
+          <P><B><FONT color=#993333>Whenever I go from one page to another page 
+            in an interactive TV program, I always see the "Getting Enhancement" 
+            page. Is it possible to seamlessly move from one page to another and 
+            avoid the interim "Getting Enhancement" screen each time?<BR>
+            </FONT></B>Not exactly. The "Getting Enhancement" screen appears whenever 
+            the browser has to fetch a new URL, so to avoid the screen, you need 
+            to design your interactive show so that it acts as it is always at 
+            the same URL. One way to do this is to build the entire application 
+            inside of a top-level frameset. This means that the URL of the application 
+            never changes, only the frame source changes. A convenient solution 
+            is to write a JavaScript function in your top-level frameset page 
+            that sets the frame source to the value of the filename passed to 
+            it.</P>
+          <P>Example</P>
+          <BLOCKQUOTE> 
+            <PRE><CODE>function set_page (val)
+{
+window.frames[0].document.location = val;
+current_page = val;
+}</CODE></PRE>
+          </BLOCKQUOTE>
+          <FONT color=#993333><B>How can I maintain state in my application when 
+          the audience moves between various pages? </B></FONT><BR>
+          Build the application inside of a top-level frameset to maintain state 
+          as the user moves through various pages of the application. 
+          <P><FONT color=#993333><B>Can I control how the yellow selection box 
+            moves around the page from link to link? <BR>
+            </B></FONT>No. The yellow selection box follows a logical path across 
+            the page from link to link. For example, pressing the right arrow 
+            key will move the selection box to the next closest selectable area 
+            that is to the right and down. You can, however, control the behavior 
+            of the four directional arrows by adding an attribute to the anchor 
+            tag specifying which element on the page the selection box should 
+            move to when one of the four direction arrows is pressed. For example, 
+            if you wanted the selection box to move from "my_link" to "my_form" 
+            when the user presses the right directional arrow, you could specify 
+            this in the anchor tag for link A with the "nextright" attribute. 
+          </P>
+          <P><CODE>&lt;A HREF="#" ID="my_link" NEXTRIGHT="my_form"&gt;Click on 
+            my link&lt;/a&gt;</CODE></P>
+          <P>This applies to the other directional arrows, <CODE>NEXTUP</CODE>, 
+            <CODE>NEXTDOWN,</CODE> and <CODE>NEXTLEFT</CODE>.</P>
+          <P>This is useful in an application where the logical movement of the 
+            selection box is not occurring because the links are not lined up 
+            properly on the page.</P>
+          <P><FONT color=#993333><B>How does WebTV handle <CODE>&lt;SELECT&gt;</CODE> 
+            elements?<BR>
+            </B></FONT>Select lists are used inside a form to create a list of 
+            items from which the TV audience can choose one or more options. Select 
+            lists can be useful controls in an interactive TV program. The <a href="http://itv.webtv.net/templates/">Interactive 
+            TV News Template</a> is a good example of dynamically adding information, 
+            such as news headlines, to a list. With the <CODE>&lt;SELECT&gt;</CODE> 
+            tag there are a few WebTV-specific attributes that can be used to 
+            control the look and behavior. </P>
+          <BLOCKQUOTE> 
+            <P><CODE>AUTOACTIVATE</CODE>&#151;activates the list automatically 
+              when the viewer selects it </P>
+            <P><CODE>USESTYLE</CODE>&#151;renders text in the style currently 
+              in effect for the page</P>
+            <P><CODE>NOCHECKBOXES</CODE>&#151;removes the checkboxes next to each 
+              item in the list</P>
+            <P><CODE>EXCLUSIVE</CODE>&#151;prevents duplicate entries in the list</P>
+          </BLOCKQUOTE>
+          <P><FONT color=#993333><B>How can I change the height of an <CODE>&lt;INPUT 
+            TYPE=text&gt;</CODE> control? </B></FONT><BR>
+            The height of a text input is determined by the size of the font. 
+            You can also make the text input slightly smaller by setting <CODE>BORDER=0</CODE> 
+            inside the <CODE>&lt;INPUT&gt;</CODE> tag. </P>
+          <P><FONT color=#993333><B>Can I set the cursor color and text color 
+            in a text area?<BR>
+            </B></FONT>Yes. You can specify the cursor color with the attribute 
+            <CODE>CURSOR</CODE> in the <CODE>&lt;INPUT&gt;</CODE> tag. You can 
+            render text to be in the style currently in effect for the page with 
+            the <CODE>USESTYLE</CODE> attribute. </P>
+          <P>Example</P>
+          <BLOCKQUOTE> 
+            <P><CODE>&lt;FONT COLOR=green&gt;&lt;INPUT TYPE=text CURSOR=blue USESTYLE&gt;</CODE></P>
+          </BLOCKQUOTE>
+          <P><FONT color=#993333><B>Can I prevent the yellow selection box from 
+            appearing when the user selects a control?<BR>
+            </B></FONT>Yes. You can remove the yellow selection box with the attribute 
+            <CODE>NOHIGHLIGHT</CODE>. Since the text entry field, defined by <CODE>&lt;INPUT 
+            TYPE=text&gt;</CODE>, draws a cursor to indicate that the user can 
+            type there, it's not necessary to indicate the selected field with 
+            a yellow highlight rectangle.</P>
+          <P><FONT color=#993333><B>Does WebTV support the <CODE>innerHTML</CODE> 
+            tag? If not, is there a way to set the content of a specific element?<BR>
+            </B></FONT>No. WebTV-based Internet Receivers do not currently support 
+            <CODE>innerHTML</CODE>. However, you can dynamically set the content 
+            of input elements. For example, you can set the content of an <CODE>&lt;INPUT 
+            TYPE="text"&gt;</CODE> or a <CODE>&lt;TEXTAREA&gt;</CODE> field by 
+            setting the value:</P>
+          <blockquote> 
+            <p><CODE>document.my_form.my_textarea.value = "New Content";</CODE></p>
+          </blockquote>
+          <P>There are several WebTV-specific attributes to the <CODE>&lt;TEXTAREA&gt;</CODE> 
+            tag that control how text appears on the page.</P>
+          <BLOCKQUOTE> 
+            <P><CODE>NOHARDBREAKS</CODE>&#151;prevents the user from entering 
+              hard breaks in the text area</P>
+            <P><CODE>NOSOFTBREAKS</CODE>&#151;prevents receivers from sending 
+              soft breaks when the form is submitted</P>
+            <P><CODE>USESTYLE</CODE>&#151;renders text in the style currently 
+              in effect for the page</P>
+            <P><CODE>TRANSPARENCY</CODE>&#151;determines the level of transparency 
+              for content in a textarea<FONT color=#0000cc> </FONT></P>
+          </BLOCKQUOTE>
+          <P>There are also WebTV-specific attributes that can control functionality 
+            and design. See the <a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/html/Default.htm" target ="_top">WebTV 
+            HTML Reference Guide</a> for more details. </P>
+          <P><B><A name=design></A>Design Questions</B></P>
+          <P><FONT color=#993333><B>What are the maximum dimensions of a page</B></FONT><FONT color=#993333><B>?<BR>
+            </B></FONT>The screen size dimensions are 560 pixels wide by 420 pixels 
+            high. Ideally, you should not make you're pages any larger than this. 
+            If the page is wider, the receiver will resize your page proportionally 
+            to fit within the 560-pixel width. If a page is taller than 420 pixels, 
+            the remaining content will be chopped off since it is not possible 
+            to scroll a page up and down in TV mode.</P>
+          <P><B><FONT color=#993333>The yellow selection box appears around the 
+            outer edge of my selected area, but sometimes the selection box overlaps 
+            nearby text, graphics, or the TV display. If the selection box is 
+            near the edge of a page, sometimes it gets chopped off. How can I 
+            prevent this?<BR>
+            </FONT></B>By using an attribute to the <CODE>&lt;A&gt;</CODE> tag 
+            called <CODE>INSETSELECTION</CODE>. Instead of putting the yellow 
+            selection box along the outer edge of your selected area, <CODE>INSETSELECTION</CODE> 
+            positions the selection box along the inner edge so it doesn't overlap 
+            any images, text, or the TV window that may be adjacent. You can not 
+            use <CODE>INSETSELECTION</CODE> around the TV object. </P>
+          <P><font color="#993333" face="helvetica"><B>Can I determine which link 
+            the yellow selection box appears around when the page loads?<BR>
+            </B></font><font face="helvetica">Yes. The <CODE>SELECTED</CODE> attribute 
+            of the <CODE>&lt;A&gt;</CODE> tag, used in conjunction with the <CODE>HREF</CODE> 
+            attribute, indicates that an anchor will be selected with a yellow 
+            highlight box. (See the <a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/html/Default.htm" target ="_top">WebTV 
+            HTML Reference Guide</a> for details.)</font></P>
+          <P></P>
+          <P><B><FONT color=#993333>I've noticed some WebTV Network pages use 
+            gradients of two colors to create cool backgrounds. How can I do this?<BR>
+            </FONT></B>There are two attributes you can use in conjunction with 
+            the <CODE>BGCOLOR</CODE> attribute within <CODE>&lt;BODY&gt;</CODE>, 
+            <CODE>&lt;TABLE&gt;</CODE>, and <CODE>&lt;TD&gt;</CODE> tags to create 
+            gradients. The attributes are <CODE>GRADCOLOR</CODE> and <CODE>GRADANGLE</CODE>. 
+            Set the <CODE>BGCOLOR</CODE> to the start color, <CODE>GRADCOLOR</CODE> 
+            to the end color, and <CODE>GRADANGLE</CODE> to a numeric value between 
+            0 and 90 for the angle of the gradient. The <a href="http://itv.webtv.net/templates">Interactive 
+            TV Standard Template</a> shows an example of how a gradient is used.<FONT 
+      color=#3300cc> </FONT></P>
+          <P><FONT color=#993333><B>I've noticed that WebTV-based Internet Receivers 
+            don't support different font faces. How can I change the appearance 
+            of text?<BR>
+            </B></FONT>WebTV-based Internet Receivers display all text in the 
+            Helvetica font because it is easy to read on a television. To achieve 
+            different effects on a font you can set the font effect to one of 
+            three possible values: <CODE>EMBOSS</CODE>, <CODE>RELIEF</CODE>, or 
+            <CODE>SHADOW</CODE>. You can also render text in a double-weight boldface 
+            font by enclosing it with the HTML tags <CODE>&lt;BLACKFACE&gt;&lt;/BLACKFACE&gt;</CODE>.</P>
+          <P><FONT color=#993333><B>Users can go into their settings and set the 
+            text size to small, medium, or large. Can I hard code the text size 
+            in my interactive TV show so it isn't altered when a user changes 
+            the text size settings?<BR>
+            </B></FONT>Yes. Although it is preferable to allow users to adjust 
+            text size settings, some interactive TV programs are dependent on 
+            a fixed text size. To fix the text size, set the <CODE>FONTSIZE</CODE> 
+            attribute in the <CODE>&lt;BODY&gt;</CODE> tag of your Web page.</P>
+          <P><B><A name=javascript></A>JavaScript Questions</B></P>
+          <P><FONT color=#993333><B>When I load a file into an &lt;IFRAME&gt; 
+            or an &lt;EMBED&gt;, JavaScript code in that file doesn't work. Do 
+            IFRAMES and/or EMBEDS support JavaScript? </B></FONT><BR>
+            Neither support JavaScript very well, although better support will 
+            be available in the future. If possible, try to design your application 
+            so that the files loaded into an <CODE>&lt;IFRAME&gt;</CODE> or <CODE>&lt;EMBED&gt;</CODE> 
+            are free of JavaScript.</P>
+          <P><FONT color=#993333><B>Why doesn't my <CODE>".js"</CODE> get updated?<BR>
+            </B></FONT>A <CODE>".js"</CODE> file gets cached and will not refresh. 
+            It's best not to use a <CODE>".js"</CODE> file for an application 
+            that requires constant refreshing. </P>
+          </FONT></TD>
+      </TR></TBODY></TABLE></CENTER></DIV></BODY></HTML>
+

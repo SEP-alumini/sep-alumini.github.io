@@ -1,0 +1,248 @@
+
+<html>
+
+<head>
+
+<title>WebTV and The Magic of Frames</title>
+<base target="_top">
+<!-- by Jos Claerbout -->
+<meta name="Microsoft Border" content="none, default">
+</head>
+
+<body bgcolor="#F7EFD6" link="#993333" vlink="#666633">
+<div align="center"><center>
+
+<table border="0" width="530" cellspacing="0" cellpadding="0">
+  <tr>
+    <td><font face="Helvetica" size="5"><strong>WebTV Frames Things a Different Way</strong></font><font FACE="Helvetica"><p><i>September 30,1998</i></font></p>
+    <p><font FACE="Helvetica">Frames-based pages can work great for WebTV users, but a few
+    eccentricities can sneak up on an unwary developer, rendering some pages dramatically
+    different than what the author intended. This article will attempt to explain both the
+    reasoning behind the WebTV browser's interpretation of frames as well as the specific
+    issues that this implementation evokes.</font></p>
+    <font FACE="Helvetica"><p>Optimizing web pages for a television screen makes it very
+    difficult for WebTV to support frames in the same way that a computer browser does. Due to
+    navigation and television resolution issues<sup><a name="iamback"></a><a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/frames/frames.htm#image">1</a></sup>, it became clear that the WebTV browser would need to
+    modify frames for the sake of a pleasant user experience.</font></p>
+    <font FACE="Helvetica"><p>WebTV supports frames by &quot;breaking them out&quot; into a
+    table. This means that all of the content within the frames will be displayed, but no
+    individual frame will remain static. Here is an illustration of what a user might see on a
+    frames-based page that she visits.</font></p>
+    <p><b><font FACE="Helvetica" SIZE="4">1. Frames are turned into a table.</font></b><br>
+    </p>
+    <table width="100%">
+<!--this table is just to keep the pictures pretty-->
+      <tr>
+        <td width="200"><table width="200" height="200" border="1" align="center">
+          <tr>
+            <td rowspan="2" valign="top" width="60" bgcolor="#AAAAFF"><font FACE="Helvetica">Here is
+            some content in this frame.<br>
+            Look at me fill it up.</font></td>
+            <td height="50" bgcolor="#7ABCBC"><font FACE="Helvetica">Here is some more content.</font>
+            </td>
+          </tr>
+          <tr>
+            <td><font FACE="Helvetica">And this is the last little bit on content. Here are my
+            favorite links: </font></td>
+          </tr>
+        </table>
+        </td>
+        <td valign="middle"><font FACE="Helvetica">1. When they first visit a page, WebTV users
+        and computer users will see the same thing.</font> </td>
+      </tr>
+    </table>
+    <table width="100%">
+      <tr>
+        <td width="200"><table width="200" height="200" border="1" align="center">
+          <tr>
+            <td rowspan="2" valign="top" width="60" bgcolor="#AAAAFF"><font FACE="Helvetica">Here is
+            some content in this frame.<br>
+            Look at me fill it up.</font> </td>
+            <td height="50" bgcolor="#7ABCBC"><font FACE="Helvetica">Here is some more content </font></td>
+          </tr>
+          <tr>
+            <td valign="top"><font FACE="Helvetica">my favorite links:<br>
+            <a href="http://www.theonion.com">The Onion</a> <br>
+            <a href="http://wwwfights.com/">WWW Grudge Match</a> <br>
+            <a href="http://www.patents.ibm.com/">IBM Patent Server</a></font></td>
+          </tr>
+        </table>
+        </td>
+        <td valign="middle"><font FACE="Helvetica">2. When the computer user scrolls down, this is
+        what he will see. Note that the content of the main (uncolored) frame has changed while
+        the other two frames have remained static.</font></td>
+      </tr>
+    </table>
+    <table width="100%">
+      <tr>
+        <td width="200"><table width="200" height="200" border="1" align="center">
+          <tr>
+            <td valign="top" width="60" bgcolor="#AAAAFF"><font FACE="Helvetica">fill it up.</td>
+            <td valign="top" rowspan="2"><font face="Helvetica">my favorite links:<br>
+            <a href="http://www.theonion.com">The Onion</a> <br>
+            <a href="http://wwwfights.com/">WWW Grudge Match</a> <br>
+            <a href="http://www.patents.ibm.com/">IBM Patent Server</a></font></td>
+          </tr>
+        </table>
+        </td>
+        <td valign="middle"><font FACE="Helvetica">3. After scrolling down, the WebTV user will
+        see the top (green) frame disappear, as well as much of the content of the left (blue)
+        frame.</font> </td>
+      </tr>
+    </table>
+    <p><font FACE="Helvetica">Since the frames were essentially turned into table cells, the
+    top frame scrolls off the top when the user pages down. The content of the left-hand frame
+    has gone off the top as well.</font></p>
+    <p><b><font FACE="Helvetica" SIZE="4">2. Frame sizes are determined by content.</font></b></p>
+    <p><font FACE="Helvetica">The WebTV browser allocates frame size according to a given
+    frame's content. To see an example of this, let's look at an example where the green and
+    blue frames are &quot;content-heavy&quot;: </font></p>
+    <table width="100%">
+<!--this table is just to keep the pictures pretty-->
+      <tr>
+        <td width="200"><table width="200" height="200" border="1" align="center">
+          <tr>
+            <td rowspan="2" valign="top" width="60" bgcolor="#AAAAFF"><font FACE="Helvetica">Here is
+            some content in this frame.</font></td>
+            <td height="50" bgcolor="#7ABCBC"><font FACE="Helvetica">This is a lot of content that I
+            am writing ... </font></td>
+          </tr>
+          <tr>
+            <td><font FACE="Helvetica">And this is the last little bit on content. Here are my
+            favorite links: </font></td>
+          </tr>
+        </table>
+        </td>
+        <td valign="middle"><font FACE="Helvetica">1. Computer users will see the frames laid out
+        according to the dimensions given by the author within the &quot;frameset&quot; tags.
+        Scroll bars allow them to scroll through content-laden frames.</font></td>
+      </tr>
+    </table>
+    <table>
+      <tr>
+        <td width="200"><table width="200" height="200" border="1" align="center">
+          <tr>
+            <td valign="top" width="60" bgcolor="#AAAAFF" rowspan="2"><font FACE="Helvetica">Here is
+            some content in this frame.<br>
+            <br>
+            Look at me fill it up. </font></td>
+            <td bgcolor="#7ABCBC"><font FACE="Helvetica">This is a lot of content that I am writing to
+            fill up this frame. WebTV will expand the frame so all the content is displayed. </font></td>
+          </tr>
+          <tr>
+            <td valign="top"><font FACE="Helvetica">And this is the last little bit ... </font></td>
+          </tr>
+        </table>
+        </td>
+        <td><font FACE="Helvetica">2. The WebTV browser will attempt to respect
+        &quot;frameset&quot; dimension, but will expand the green frame until all of its content
+        is displayed, regardless of what is specified in the &quot;frameset&quot; tags.</font> </td>
+      </tr>
+    </table>
+    <table>
+      <tr>
+        <td width="200"><table width="200" height="200" border="1" align="center">
+          <tr>
+            <td valign="top" width="60" bgcolor="#AAAAFF"><font FACE="Helvetica">...fill it up. I will
+            keep on putting content in this frame because I have so much to say.</font> </td>
+            <td valign="top" rowspan="2"><font FACE="Helvetica">... Thanks for visiting!</font> </td>
+          </tr>
+        </table>
+        </td>
+        <td valign="middle"><font FACE="Helvetica">3. The user has now scrolled to the bottom of
+        the page. Note that the page will now be as long as the content in the left (blue) frame.
+        This means that, with a &quot;content-heavy&quot; sidebar, much of the main (uncolored)
+        frame display on WebTV will be blank. </font></td>
+      </tr>
+    </table>
+    <p><b><font FACE="Helvetica" SIZE="4">WebTV Classic boxes have some eccentricities.</font></b></p>
+    <p><font FACE="Helvetica">There are several different versions of the <a href="../sysgde/Default.htm">WebTV box</a>, the WebTV Classic
+    and the WebTV Plus. While the browsers that the two boxes use are very similar,
+    there are occasionally discrepancies in how they perform. The &quot;Classic&quot; box is
+    much more sensitive to &quot;content-light&quot; frames, and will truncate frames
+    accordingly. Example: </font></p>
+    <table width="100%">
+      <tr>
+        <td width="200"><table width="200" height="200" border="1" align="center">
+          <tr>
+            <td valign="top" width="60" bgcolor="#AAAAFF" rowspan="2"><font FACE="Helvetica">Almost
+            nothing here.</font> </td>
+            <td bgcolor="#7ABCBC"><font FACE="Helvetica">Not much here either.</font> </td>
+          </tr>
+          <tr>
+            <td valign="top"><font FACE="Helvetica">I have nothing to say.</font> </td>
+          </tr>
+        </table>
+        </td>
+        <td valign="middle"><font FACE="Helvetica">1. The frameset above contains very little
+        content in each individual frame. This graphic is exactly how WebTV Plus and PC users will
+        see the frameset.</font> </td>
+      </tr>
+    </table>
+    <table>
+      <tr>
+        <td width="200"><table width="200" height="200" border="1" align="center">
+          <tr>
+            <td valign="top" width="60" bgcolor="#AAAAFF" rowspan="2"><font FACE="Helvetica">Almost
+            nothing here.</font> </td>
+            <td bgcolor="#7ABCBC"><font FACE="Helvetica">Not much here either.</font> </td>
+          </tr>
+          <tr>
+            <td valign="top"><font FACE="Helvetica">I have nothing to say.</font> </td>
+          </tr>
+          <tr>
+            <td BGCOLOR="gray" colspan="2" height="100"><font face="Helvetica" color="gray">Here is
+            nothing look at nothing feed on nothing </font></td>
+          </tr>
+        </table>
+        </td>
+        <td valign="middle"><font FACE="Helvetica">2. The WebTV Classic browser has truncated this
+        frameset once it ran out of content, regardless of what was specified in the &lt;
+        frameset&gt; code.</font> </td>
+      </tr>
+    </table>
+    <p><b><font FACE="Helvetica" SIZE="4">Some Guidelines for WebTV and Frames</font></b></p>
+    <p><font FACE="Helvetica">In the vast majority of cases, the WebTV browser handles frames
+    admirably, with a minimum of mangling. There are, however, a few guidelines that you may
+    want to consider as you design your frames-based site: <ul>
+      <li>As shown in example 2, avoid putting a lot of content in a horizontal frame you intend
+        to keep small. I made this exact mistake on my first site, and was shocked when I saw it
+        on a WebTV. On a computer, the frame took up only two inches of screen real estate. On a
+        WebTV, it scrolled down for pages. </li>
+      <li>Beware nested framesets. Without getting into it too much, nested frames can display
+        strangely on the WebTV browser. Nested framesets without &quot;enough&quot; content can
+        end up being &quot;truncated&quot; as we saw in example 3, even if the user is on a Plus
+        box. </li>
+      <li>If you are a WebTV user, you might have noticed that some pages in the WebTV Network,
+        such as your mail page or the WebTV newsletter, do indeed use scrolling frames. This is
+        accomplished by a proprietary WebTV tag that is only used on internal pages. Because of
+        the specific nature and limitations of this tag, however, we don't recommend its use by
+        external developers<sup><a name="lastback"></a><a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/frames/frames.htm#secrettag">2</a></sup>.</font></li>
+    </ul>
+    <hr>
+    <a name="image"><font FACE="Helvetica" size="3"><p></font><font FACE="Helvetica" size="2"><sup>1</sup>
+    There are two main reasons why the WebTV browser does not implement &quot;scrolling&quot;
+    frames. First, the poor resolution of a television does not happily lend itself to having
+    its real-estate divided up into even smaller frames. Second, The WebTV interface does not
+    use a cursor. Thus, there is no convenient way to scroll through or resize individual
+    frames. WebTV users navigate the Web with a selection box that highlights the links on a
+    page, or with scroll buttons that can page through content. Only on imagemaps, where a
+    cursor is absolutely necessary, will WebTV users see a &quot;traditional&quot; pointer. It
+    is then controlled with the arrow keys. Moving out of the image map will cause this
+    pointer to disappear. </a><a href="https://sep-alumini.github.io/sep/jon/family/jos/webtv/developer3/authoring/frames/frames.htm#iamback" target="_self">Back to where you
+    were.</a> </p>
+    <p><a name="secrettag"><sup>2</sup> The astute reader will note that I did not tell you
+    the <i>name</i> of this WebTV proprietary tag. The main reason for this is that once you
+    start publicizing these things, you've got to answer all the questions about them. For
+    this reason, it remains undocumented. That being said, its use has leaked out over time,
+    and the adventurous reader may be able to hunt down this tag (among many others) for late
+    night HTML experimentation. Just don't say I didn't warn you. </a></font></p>
+    <p>&nbsp;</p>
+    <p><a name="secrettag"><small><br>
+    </small></a></td>
+  </tr>
+</table>
+</center></div>
+</body>
+</html>
+

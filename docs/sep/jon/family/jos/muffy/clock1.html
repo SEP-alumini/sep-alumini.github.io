@@ -1,0 +1,70 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+	<title>Untitled</title>
+	
+		<script><!--
+
+var pic1 = new Image;
+pic1.src = "secs12.gif";
+var pic2 = new Image;
+pic2.src = "secs13.gif";
+var pic3 = new Image;
+pic3.src = "secs14.gif";
+var pic4 = new Image;
+pic4.src = "secs15.gif";
+var pic5 = new Image;
+pic5.src = "secs16.gif";
+var pic6 = new Image;
+pic6.src = "secs17.gif";
+var pic7 = new Image;
+pic7.src = "secs18.gif";
+
+ var adImages = new Array("secs12.gif", "secs12.gif", "secs13.gif", "secs14.gif", "secs15.gif", "secs16.gif", "secs17.gif", "secs18.gif");
+                    var thisAd = 0
+                    var imgCt = 8
+
+                        function cycle() {
+                                if (document.images) {
+                                        thisAd++
+                                        if (thisAd == imgCt) {
+                                                thisAd = 0
+                                        }
+                                        document.dana.src=adImages[thisAd]
+                                        setTimeout("cycle()", 1 * 1000)
+                                }
+                        }
+
+                   
+//-->
+</script>
+
+</head>
+
+<body onLoad="cycle()">
+<table width=100%>
+<tr>
+<td>
+<img src="https://sep-alumini.github.io/sep/jon/family/jos/muffy/megloLogoMini.gif">
+</td>
+<td>
+<font size=+4><b>What Time Is It?</b></font>
+</td>
+</tr>
+</table>
+
+<div align="center">
+<table>
+<tr>
+<td>
+<img src=https://sep-alumini.github.io/sep/jon/family/jos/muffy/0900.gif></td><td><img src=https://sep-alumini.github.io/sep/jon/family/jos/muffy/secs12.gif name="dana"></td>
+</tr>
+</table>
+</div>
+<BR>
+<p align='center'>
+<font size=+4><b>It's time to get back to work!</b></font>
+</p>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<head>
+<script>
+$(function () {
+
+    /*
+     * Create dummy shape.
+     */
+    var canvas = $('.canvas-shape')[0],
+        ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = 'green';
+    ctx.fillRect(10, 10, 100, 100);
+
+    /*
+     * Set opacity for canvas shape.
+     */
+   // canvas.style.opacity = .4;
+
+
+    /*
+     * Create dummy image.
+     */
+    var originalImg = new Image();
+    originalImg.crossOrigin = 'anonymous';
+    originalImg.src = 'http://lorempixel.com/350/150/abstract/valar-morghulis/';
+    originalImg.onload = function () {
+        canvas = $('.canvas-image')[0];
+        ctx = canvas.getContext('2d');
+        ctx.drawImage(originalImg, 0, 0);
+
+      
+        /*
+         * Set opacity for canvas image.
+         */
+        canvas.style.opacity = .6;
+        console.log(canvas)
+    };
+});
+</script>
+</head>
+<body>
+<div>
+    <canvas class="canvas-shape" width="256" height="256"></canvas>
+</div>
+<div>
+    <canvas class="canvas-image" width="350" height="150"></canvas>
+</div>
+</body>
