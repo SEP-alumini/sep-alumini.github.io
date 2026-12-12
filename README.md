@@ -6,7 +6,7 @@ This repository preserves selected materials from the downloaded SEP website. Or
 
 The new entrance page is separate from the personal archives. Preserve the original wording, layout, colors, images, and navigation of Jon's office (`docs/sep/jon`), his classroom (`docs/sep/prof`), and Jos's site (`docs/sep/jon/family/jos`). Do not apply the new entrance-page styles or navigation banners to those pages. Necessary destination changes for relocated collections, converted PDFs, and video hosting should retain their original link text wherever possible.
 
-Linked audio, historical correspondence, and document downloads are part of these archives. Smaller recordings remain alongside the pages; larger family recordings are release downloads. Videos retain permanent placeholders while YouTube uploads are pending. Historical server-side forms and external services may no longer operate on static hosting.
+Linked audio, historical correspondence, and document downloads are part of these archives. Recordings are hosted in the [jos-audio repository](https://github.com/SEP-alumini/jos-audio), while the original page wording and layout remain intact. Videos retain permanent placeholders while YouTube uploads are pending. Historical server-side forms and external services may no longer operate on static hosting.
 
 - `docs/`: static pages, figures and smaller PDFs, published with GitHub Pages.
 - `source/`: selected original code and typesetting sources, where available.
