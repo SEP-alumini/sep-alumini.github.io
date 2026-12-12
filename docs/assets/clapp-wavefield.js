@@ -9,7 +9,7 @@
   const speed = new Float32Array(size), damping = new Float32Array(size);
   const pixels = ctx.createImageData(width, height);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = reduced.matches, visible = true, step = 0, last = 0, sources = [];
+  let paused = reduced.matches, visible = true, step = 0, nextPulse = 200, last = 0, sources = [];
   const toggle = document.querySelector('[data-wave-toggle]');
   const medium = document.querySelector('[data-wave-medium]');
   function configure() {
@@ -49,7 +49,7 @@
     for (let x = 20; x < width; x += 20) {ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();}
     for (let y = 20; y < height; y += 20) {ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();}
   }
-  function reset() {previous.fill(0); current.fill(0); next.fill(0); sources = []; step = 0; configure(); addSource(); if (!paused) {for(let i=0;i<35;i++)advance();paint();}}
+  function reset() {previous.fill(0); current.fill(0); next.fill(0); sources = []; step = 0; nextPulse = 200; configure(); addSource(); if (!paused) {for(let i=0;i<35;i++)advance();paint();}}
   function syncButton() {toggle.textContent = paused ? 'Play' : 'Pause'; toggle.setAttribute('aria-label', paused ? 'Play wavefield' : 'Pause wavefield');}
   toggle.addEventListener('click', () => {paused = !paused; syncButton();});
   document.querySelector('[data-wave-reset]').addEventListener('click', reset);
@@ -59,7 +59,7 @@
   reduced.addEventListener('change', event => {if (event.matches) {paused = true; syncButton();}});
   if ('IntersectionObserver' in window) new IntersectionObserver(entries => {visible = entries[0].isIntersecting;}).observe(canvas);
   function frame(now) {
-    if (!paused && visible && !document.hidden && now - last > 32) {if (step % 200 === 0) addSource(); advance(); advance(); paint(); last = now;}
+    if (!paused && visible && !document.hidden && now - last > 32) {if (step >= nextPulse) {addSource(); nextPulse = step + 200;} advance(); advance(); paint(); last = now;}
     requestAnimationFrame(frame);
   }
   reset(); syncButton(); canvas.dataset.ready = 'true'; canvas.closest('.wavefield-panel').classList.add('wavefield-ready'); requestAnimationFrame(frame);
